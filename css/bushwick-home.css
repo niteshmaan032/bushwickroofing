@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Bushwick Roofing: homepage layout (index.html)
+   Loads after css/bushwick.css. Prefix bw-.
+
+    1. At-a-glance band
+    2. Services grid + "beyond the roof" row
+    3. Why Bushwick Roofing (principles)
+    4. Emergency banner variant
+    5. Flat vs shingle + buildings
+    6. Reviews: Google + Yelp scores beside the widget
+    7. Service area
+    8. FAQ layout + help card
+    9. Contact block
+   ========================================================================== */
+
+
+/* 1. At-a-glance band: big type, facts only -------------------------------- */
+.bw-stats { background: #fff; border-bottom: 1px solid var(--bw-line); }
+.bw-stats__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; }
+.bw-stat { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 18px clamp(12px, 1.6vw, 26px); }
+.bw-stat:first-child { padding-left: 0; }
+.bw-stat:last-child { padding-right: 0; }
+.bw-stat + .bw-stat { border-left: 1px solid var(--bw-line); }
+.bw-stat__fig {
+  flex: none; display: inline-flex; align-items: flex-start;
+  color: var(--bw-navy); font-size: clamp(2rem, 1.5rem + 1.3vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.04em;
+}
+.bw-stat__star { margin-left: 3px; color: var(--bw-orange); font-size: .55em; line-height: 1; }
+.bw-stat__slash { color: var(--bw-orange); }
+.bw-stat__fig--icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--bw-radius); background: var(--bw-orange-wash); color: var(--bw-orange-600); font-size: 24px; letter-spacing: 0; }
+.bw-stat__body { display: grid; gap: 3px; min-width: 0; }
+.bw-stat__label { color: var(--bw-ink); font-size: 15.5px; font-weight: 800; line-height: 1.25; }
+.bw-stat__text { color: var(--bw-text); font-size: 14px; line-height: 1.35; }
+.bw-stat__logos { display: flex; align-items: center; gap: 6px; color: var(--bw-text); font-size: 14px; line-height: 1.35; }
+.bw-stat__logos svg, .bw-stat__logos img { width: 18px; height: 18px; flex: none; border-radius: 50%; }
+.bw-stat__logos span { margin-left: 2px; }
+@media (max-width: 1099px) {
+  .bw-stats__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bw-stat, .bw-stat:first-child, .bw-stat:last-child { padding: 14px 16px; }
+  .bw-stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .bw-stat:nth-child(n+3) { border-top: 1px solid var(--bw-line); }
+}
+@media (max-width: 559px) {
+  .bw-stat, .bw-stat:first-child, .bw-stat:last-child { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 0 14px 14px; }
+  .bw-stat:nth-child(odd) { padding-left: 0; padding-right: 10px; }
+  .bw-stat__fig { font-size: 1.9rem; }
+  .bw-stat__fig--icon { width: 40px; height: 32px; font-size: 20px; }
+  .bw-stat__label { font-size: 14.5px; }
+  .bw-stat__text, .bw-stat__logos { font-size: 13px; }
+  .bw-stat__logos span { display: none; }
+}
+
+
+/* 2. Services grid --------------------------------------------------------- */
+.bw-svc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--bw-gap); }
+.bw-svc-also__title {
+  display: flex; align-items: center; gap: 14px; margin: clamp(1.25rem, 1rem + 1vw, 1.75rem) 0 clamp(.75rem, .6rem + .5vw, 1rem);
+  color: var(--bw-ink); font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); font-weight: 800;
+}
+.bw-svc-also__title::after { content: ""; flex: 1; height: 1px; background: var(--bw-line-strong); }
+.bw-svc-also__photo { grid-column: span 2; }
+@media (max-width: 1199px) {
+  .bw-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Icon beside the text on two-column and phone layouts. */
+  .bw-svc-grid .bw-svc { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-content: start; }
+  .bw-svc-grid .bw-svc > * { grid-column: 2; }
+  .bw-svc-grid .bw-svc__top { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+  .bw-svc-grid .bw-svc__num { display: none; }
+  .bw-svc-grid .bw-svc__more { margin-top: 2px; padding-top: 4px; }
+  .bw-svc-also__photo { grid-column: 1 / -1; min-height: 260px; }
+  .bw-svc-also .bw-callcard { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 20px; }
+  .bw-svc-also .bw-callcard .bw-btn { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+@media (max-width: 699px) {
+  .bw-svc-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bw-svc-grid .bw-svc { padding: 16px 14px 14px; column-gap: 14px; }
+  .bw-svc__icon { width: 42px; height: 42px; font-size: 17px; }
+  .bw-svc-also__photo { min-height: 250px; }
+  .bw-svc-also .bw-callcard { grid-template-columns: 1fr; }
+  .bw-svc-also .bw-callcard .bw-btn { grid-column: 1; grid-row: auto; margin-top: 6px; }
+}
+
+
+/* 3. Why Bushwick Roofing -------------------------------------------------- */
+.bw-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: clamp(1.5rem, 3vw, 3.5rem); align-items: start; }
+.bw-why__intro { position: sticky; top: calc(var(--bw-header-h) + 1.25rem); }
+.bw-why__intro .bw-actions { margin-top: 18px; }
+.bw-why__card {
+  display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 14px 16px;
+  border: 1px solid var(--bw-line); border-left: 4px solid var(--bw-orange); border-radius: var(--bw-radius); background: var(--bw-pale);
+}
+.bw-why__logo { flex: none; display: grid; place-items: center; width: 64px; height: 64px; padding: 4px; border-radius: var(--bw-radius-sm); background: #fff; border: 1px solid var(--bw-line); }
+.bw-why__logo img { width: 100%; height: auto; }
+.bw-why__card-name { color: var(--bw-ink); font-weight: 800; font-size: 16px; line-height: 1.3; }
+.bw-why__card-line { display: flex; align-items: center; gap: 8px; color: var(--bw-text); font-size: 14.5px; line-height: 1.45; }
+
+.bw-why__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; border-top: 1px solid var(--bw-line); border-left: 1px solid var(--bw-line); }
+.bw-why__item { display: grid; align-content: start; gap: 8px; padding: 22px 20px 22px; border-right: 1px solid var(--bw-line); border-bottom: 1px solid var(--bw-line); transition: background-color .2s ease; }
+.bw-why__item:hover { background: var(--bw-orange-wash); }
+.bw-why__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.bw-why__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--bw-orange); color: var(--bw-orange-600); font-size: 17px; }
+.bw-why__num { color: transparent; -webkit-text-stroke: 1.5px var(--bw-line-strong); font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.bw-why__item:hover .bw-why__num { -webkit-text-stroke-color: var(--bw-orange); }
+.bw-why__title { font-size: 1.125rem; font-weight: 800; line-height: 1.3; color: var(--bw-ink); }
+.bw-why__text { font-size: 15px; line-height: 1.55; color: var(--bw-text); }
+@media (max-width: 1199px) {
+  .bw-why { grid-template-columns: 1fr; }
+  .bw-why__intro { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: end; }
+  .bw-why__intro > :not(.bw-why__card):not(.bw-actions) { grid-column: 1; }
+  .bw-why__intro .bw-actions { grid-column: 1; }
+  .bw-why__card { grid-column: 2; grid-row: 2 / span 3; align-self: end; margin: 0; }
+}
+@media (max-width: 859px) {
+  .bw-why__intro { display: block; }
+  .bw-why__card { margin-top: 16px; }
+  .bw-why__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .bw-why__list { grid-template-columns: 1fr; }
+  .bw-why__item { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 16px 14px; }
+  .bw-why__top { grid-row: 1 / span 2; align-self: start; margin: 0; }
+  .bw-why__num { display: none; }
+  .bw-why__icon { width: 40px; height: 40px; font-size: 15px; }
+}
+
+
+/* 4. Emergency banner ------------------------------------------------------ */
+.bw-banner--alert::before {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 110%, rgba(249, 115, 22, .28) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(0, 21, 43, .82) 0%, rgba(0, 31, 61, .74) 55%, rgba(0, 21, 43, .86) 100%);
+}
+.bw-banner__eyebrow { margin-bottom: 4px; }
+.bw-banner__eyebrow::before { display: none; }
+.bw-banner--alert .bw-banner__quote { max-width: 18em; }
+.bw-banner--alert .bw-banner__quote em { white-space: nowrap; }   /* "We pick up at 2 a.m." stays on one line */
+.bw-banner__sublink { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: #fff; font-weight: 700; font-size: 15.5px; border-bottom: 1px solid rgba(255, 255, 255, .4); padding-bottom: 2px; }
+.bw-banner__sublink i { font-size: .85em; transition: transform .18s ease; }
+.bw-banner__sublink:hover { color: var(--bw-orange-300); border-color: var(--bw-orange-300); }
+.bw-banner__sublink:hover i { transform: translateX(3px); }
+@media (max-width: 559px) {
+  .bw-banner .bw-actions { width: 100%; }
+  .bw-banner .bw-btn--xl { padding-inline: 18px; }
+}
+
+
+/* 5. Flat vs shingle + buildings ------------------------------------------ */
+.bw-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+.bw-compare__vs {
+  align-self: center; z-index: 1; display: grid; place-items: center; width: 54px; height: 54px; margin-inline: -14px;
+  border-radius: 50%; background: var(--bw-orange); color: var(--bw-on-orange);
+  font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: 0 0 0 6px #fff;
+}
+.bw-roofcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--bw-line); border-radius: var(--bw-radius); background: #fff; box-shadow: var(--bw-shadow-sm); }
+.bw-roofcard__head { display: flex; align-items: center; gap: 18px; padding: 18px 22px; background: var(--bw-navy); color: #fff; }
+.bw-roofcard__art { width: 76px; height: 52px; color: var(--bw-orange); stroke-width: 2.4; }
+.bw-roofcard__title { color: #fff; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+.bw-roofcard__sub { margin-top: 2px; color: var(--bw-on-dark); font-size: 14.5px; }
+.bw-roofcard__rows { margin: 0; padding: 4px 22px 8px; }
+.bw-roofcard__rows > div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 4px 18px; padding: 14px 0; }
+.bw-roofcard__rows > div + div { border-top: 1px solid var(--bw-line); }
+.bw-roofcard__rows dt { color: var(--bw-orange-700); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; padding-top: 2px; }
+.bw-roofcard__rows dd { margin: 0; color: var(--bw-text); font-size: 15.5px; line-height: 1.55; }
+.bw-compare .bw-roofcard:last-child .bw-roofcard__head { padding-left: 34px; }
+.bw-compare .bw-roofcard:first-child .bw-roofcard__head { padding-right: 34px; }
+
+.bw-buildings__title {
+  display: flex; align-items: center; gap: 14px; margin: clamp(1.25rem, 1rem + 1vw, 1.75rem) 0 clamp(.75rem, .6rem + .5vw, 1rem);
+  color: var(--bw-ink); font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); font-weight: 800;
+}
+.bw-buildings__title::after { content: ""; flex: 1; height: 1px; background: var(--bw-line-strong); }
+.bw-buildings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bw-gap); list-style: none; }
+.bw-building { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: var(--bw-radius); background: var(--bw-pale); border: 1px solid var(--bw-line); }
+.bw-building__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--bw-radius); background: #fff; border: 1px solid var(--bw-line); color: var(--bw-orange-600); font-size: 18px; }
+.bw-building__name { color: var(--bw-ink); font-weight: 800; font-size: 16px; line-height: 1.3; }
+.bw-building__text { margin-top: 3px; color: var(--bw-text); font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 1099px) {
+  .bw-roofcard__rows > div { grid-template-columns: 1fr; }
+  .bw-buildings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 859px) {
+  .bw-compare { grid-template-columns: 1fr; }
+  .bw-compare__vs { justify-self: center; margin: -14px 0; }
+  .bw-compare .bw-roofcard:last-child .bw-roofcard__head { padding-left: 22px; padding-top: 26px; }
+  .bw-compare .bw-roofcard:first-child .bw-roofcard__head { padding-right: 22px; }
+}
+@media (max-width: 559px) {
+  .bw-roofcard__head { gap: 14px; padding: 16px; }
+  .bw-roofcard__art { width: 60px; height: 42px; }
+  .bw-roofcard__rows { padding: 2px 16px 6px; }
+  .bw-compare .bw-roofcard:last-child .bw-roofcard__head { padding-left: 16px; }
+  .bw-buildings { grid-template-columns: 1fr; gap: 8px; }
+  .bw-building { padding: 12px 14px; }
+}
+
+
+/* 6. Reviews: Google + Yelp scores beside the Trustindex widget ------------ */
+.bw-reviews { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--bw-gap) clamp(1.25rem, 2.5vw, 2.5rem); align-items: start; }
+.bw-reviews__scores { display: grid; gap: 12px; list-style: none; }
+.bw-score {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+  border: 1px solid var(--bw-line); border-left: 4px solid var(--bw-orange); border-radius: var(--bw-radius);
+  background: #fff; box-shadow: var(--bw-shadow-sm); color: var(--bw-ink);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+a.bw-score:hover { color: var(--bw-ink); box-shadow: var(--bw-shadow); border-color: var(--bw-line-strong); border-left-color: var(--bw-orange); }
+.bw-score__logo { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 1px solid var(--bw-line); overflow: hidden; }
+.bw-score__logo svg { width: 30px; height: 30px; }
+.bw-score__logo--yelp { border: 0; }
+.bw-score__logo--yelp img { width: 56px; height: 56px; }
+.bw-score__body { display: grid; gap: 2px; }
+.bw-score__value { font-size: 1.35rem; }
+.bw-score__value .bw-rating__label { font-size: .7em; font-weight: 700; }
+.bw-score__name { display: inline-flex; align-items: center; gap: 6px; color: var(--bw-text); font-size: 14px; font-weight: 600; }
+.bw-score__name i { font-size: 11px; color: var(--bw-orange-700); }
+.bw-reviews .bw-ti-slot { min-width: 0; }
+@media (max-width: 959px) {
+  .bw-reviews { grid-template-columns: 1fr; }
+  .bw-reviews__scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 479px) {
+  .bw-reviews__scores { gap: 8px; }
+  .bw-score { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .bw-score__logo { width: 44px; height: 44px; }
+  .bw-score__logo svg { width: 24px; height: 24px; }
+  .bw-score__logo--yelp img { width: 44px; height: 44px; }
+  .bw-score__value { font-size: 1.2rem; }
+}
+
+
+/* 7. Service area ---------------------------------------------------------- */
+.bw-areas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); align-items: center; }
+.bw-areas__group { margin-top: 14px; }
+.bw-areas__group:first-of-type { margin-top: 18px; }
+.bw-areas__label { margin-bottom: 8px; color: var(--bw-ink); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.bw-chip--more { border-style: dashed; background: transparent; font-style: italic; }
+.bw-chip--more::before { display: none; }
+.bw-areas__contact { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--bw-line-strong); grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start; gap: 12px 28px; }
+@media (max-width: 959px) {
+  .bw-areas { grid-template-columns: 1fr; }
+}
+@media (max-width: 559px) {
+  .bw-areas__contact { grid-template-columns: 1fr; }
+}
+
+
+/* 8. FAQ layout + help card ----------------------------------------------- */
+.bw-faqwrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: clamp(1.25rem, 3vw, 3.5rem); align-items: start; }
+.bw-faqwrap__intro { position: sticky; top: calc(var(--bw-header-h) + 1.25rem); }
+.bw-helpcard { display: grid; gap: 6px; margin-top: 20px; padding: 20px; border-radius: var(--bw-radius); background: var(--bw-navy); color: var(--bw-on-dark); }
+.bw-helpcard__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: var(--bw-radius); background: var(--bw-orange); color: var(--bw-on-orange); font-size: 18px; }
+.bw-helpcard__title { color: #fff; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+.bw-helpcard__text { color: var(--bw-on-dark); font-size: 15px; }
+.bw-helpcard .bw-btn { margin-top: 8px; }
+@media (max-width: 959px) {
+  /* One column: heading, then the questions, then the help card. */
+  .bw-faqwrap { grid-template-columns: 1fr; row-gap: 0; }
+  .bw-faqwrap__intro { display: contents; }
+  .bw-faqwrap .bw-faq { order: 1; margin-top: 16px; }
+  .bw-helpcard { order: 2; margin-top: 14px; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .bw-helpcard__icon { grid-row: span 2; margin: 0; }
+  .bw-helpcard .bw-btn { grid-column: 1 / -1; }
+}
+
+
+/* 9. Contact block: navy panel | form ------------------------------------- */
+.bw-contact {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  overflow: hidden; border-radius: var(--bw-radius); background: #fff;
+  border-top: 6px solid var(--bw-orange); box-shadow: var(--bw-shadow);
+}
+.bw-contact__panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(22px, 2.6vw, 40px); background: var(--bw-navy); color: var(--bw-on-dark);
+}
+.bw-contact__panel::after {      /* the logo's roof line, oversized and faint */
+  content: ""; position: absolute; z-index: -1; right: -70px; top: -24px; width: 260px; height: 150px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 170'%3E%3Cpath d='M10 165 150 20l140 145' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='22'/%3E%3Cpath d='M205 78V30h34v83' fill='none' stroke='%23F97316' stroke-opacity='.16' stroke-width='16'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.bw-contact__panel .bw-lede { margin-bottom: 18px; }
+.bw-contact__panel .bw-contact-list { gap: 12px; }
+.bw-contact__badges { margin-top: 20px; }
+.bw-contact__form { padding: clamp(20px, 2.4vw, 36px); }
+@media (max-width: 959px) {
+  .bw-contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 479px) {
+  .bw-contact__panel, .bw-contact__form { padding: 18px 16px; }
+}
+
+
+/* Yelp round badge inside small rating badges: crop in on the wordmark. */
+.bw-badge__logo--yelp img { transform: scale(1.35); }
