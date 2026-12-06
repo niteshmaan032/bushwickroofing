@@ -1,25 +1,27 @@
 /* ==========================================================================
    Bushwick Roofing: shared behaviour (every page)
    No dependencies. Each block looks for its own hooks and does nothing on
-   pages that do not have them. Same behaviour as the Goldenberg header.
+   pages without them.
 
-     1. Desktop dropdowns             .bw-nav__link[aria-controls]
-     2. Mobile drawer                 .bw-burger / #bw-drawer
-     3. Quote forms                   form[data-bw-form] + [data-bw-form-done]
-     4. FAQ one open at a time        details.bw-faq__item[name]
+     1. Desktop dropdowns      .bw-nav__link[aria-controls] (1280px and up)
+     2. Drawer                 .bw-burger + #bw-drawer (below 1280px)
+     3. Quote forms            form[data-bw-form] + [data-bw-form-done]
+     4. FAQ, one open at once  [data-accordion] > details
+     5. Hero video             .bw-hero__video (paused for reduced motion)
    ========================================================================== */
 (function () {
   'use strict';
 
-  var DESKTOP = window.matchMedia('(min-width: 88.01rem)');   // full nav shows above 1408px
+  var DESKTOP = window.matchMedia('(min-width: 80rem)');
   var HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)');
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var onChange = function (mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else mq.addListener(fn); };
 
 
   /* 1. Desktop dropdowns ---------------------------------------------------
-     Click/keyboard toggle through aria-expanded + hidden. With a mouse,
-     hovering the item opens it too. Escape, a click outside or tabbing out
-     closes it. */
+     Click or keyboard toggles a panel; with a mouse, hovering the item opens
+     it too. Escape, a click outside or tabbing out closes it. */
   (function dropdowns() {
     var triggers = $$('.bw-nav__link[aria-controls]');
     if (!triggers.length) return;
@@ -52,7 +54,9 @@
         if (!HOVER.matches || !DESKTOP.matches) return;
         timer = window.setTimeout(function () { set(trigger, false); }, 140);
       });
-      // Choosing a link inside the panel closes it.
+      item.addEventListener('focusout', function (event) {
+        if (!item.contains(event.relatedTarget)) set(trigger, false);
+      });
       var panel = panelOf(trigger);
       if (panel) $$('a[href]', panel).forEach(function (a) { a.addEventListener('click', function () { set(trigger, false); }); });
     });
@@ -63,26 +67,20 @@
     document.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape') return;
       triggers.forEach(function (t) {
+        if (t.getAttribute('aria-expanded') !== 'true') return;
         var inside = t.closest('.bw-nav__item').contains(document.activeElement);
-        if (t.getAttribute('aria-expanded') === 'true') {
-          set(t, false);
-          if (inside) t.focus();
-        }
+        set(t, false);
+        if (inside) t.focus();
       });
     });
-    document.addEventListener('focusin', function (event) {
-      triggers.forEach(function (t) {
-        if (!t.closest('.bw-nav__item').contains(event.target)) set(t, false);
-      });
-    });
-    DESKTOP.addEventListener('change', function () { closeAll(); });
+    onChange(DESKTOP, function () { closeAll(); });
   }());
 
 
-  /* 2. Mobile drawer -------------------------------------------------------
-     Sits inside the header and drops down under it. The "Menu" button's bars
-     turn into an X while it is open. Escape, a click outside the header or
-     any link inside closes it. */
+  /* 2. Drawer --------------------------------------------------------------
+     Drops down under the header. The "Menu" bars turn into an X while it is
+     open. Groups (Services, Siding, Neighborhoods) open one at a time.
+     Escape, a click outside the header or any link inside closes it. */
   (function drawer() {
     var toggle = document.querySelector('.bw-burger');
     var root = document.getElementById('bw-drawer');
@@ -104,12 +102,11 @@
     });
     $$('a[href]', root).forEach(function (link) { link.addEventListener('click', function () { set(false); }); });
 
-    // Roofing / Siding groups: collapsed by default, one open at a time.
-    var groupBtns = $$('.bw-drawer__link[aria-controls]', root);
-    groupBtns.forEach(function (btn) {
+    var groups = $$('.bw-drawer__link[aria-controls]', root);
+    groups.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var willOpen = btn.getAttribute('aria-expanded') !== 'true';
-        groupBtns.forEach(function (other) {
+        groups.forEach(function (other) {
           other.setAttribute('aria-expanded', 'false');
           var sub = document.getElementById(other.getAttribute('aria-controls'));
           if (sub) sub.hidden = true;
@@ -122,16 +119,17 @@
       });
     });
 
-    DESKTOP.addEventListener('change', function (e) { if (e.matches) set(false); });
+    onChange(DESKTOP, function (e) { if (e.matches) set(false); });
   }());
 
 
   /* 3. Quote forms ---------------------------------------------------------
      Every field is required. Errors appear under the field; a valid form is
-     swapped for the thank-you block that sits right after it. */
+     swapped for the thank-you block that sits next to it
+     (form.parentElement > [data-bw-form-done]). */
   (function forms() {
-    var forms = $$('form[data-bw-form]');
-    if (!forms.length) return;
+    var list = $$('form[data-bw-form]');
+    if (!list.length) return;
 
     var MESSAGES = {
       name: 'Please enter your name.',
@@ -143,10 +141,6 @@
       message: 'Please tell us a little about the job.'
     };
 
-    function errorEl(field) {
-      var wrap = field.closest('.bw-field');
-      return wrap ? wrap.querySelector('.bw-field__error') : null;
-    }
     function problem(field) {
       var v = field.value.trim();
       if (!v) return MESSAGES[field.name] || 'Please fill in this field.';
@@ -155,7 +149,8 @@
       return '';
     }
     function show(field, msg) {
-      var err = errorEl(field);
+      var wrap = field.closest('.bw-field');
+      var err = wrap ? wrap.querySelector('.bw-field__error') : null;
       if (!err) return;
       if (!err.id) err.id = field.id + '-error';
       if (msg) {
@@ -171,7 +166,7 @@
       }
     }
 
-    forms.forEach(function (form) {
+    list.forEach(function (form) {
       var fields = $$('input[required], textarea[required], select[required]', form);
       var done = form.parentElement.querySelector('[data-bw-form-done]');
 
@@ -199,21 +194,33 @@
   }());
 
 
-  /* 4. FAQ: one open at a time --------------------------------------------
-     <details name="..."> already does this in current browsers; this is the
-     fallback for browsers without exclusive accordions. */
-  (function faq() {
-    var items = $$('details.bw-faq__item[name]');
-    if (!items.length) return;
-    items.forEach(function (item) {
-      item.addEventListener('toggle', function () {
-        if (!item.open) return;
-        var name = item.getAttribute('name');
-        items.forEach(function (other) {
-          if (other !== item && other.open && other.getAttribute('name') === name) other.open = false;
+  /* 4. FAQ: one answer open at a time --------------------------------------
+     <details name="..."> already does this in current browsers; this covers
+     the rest. Opt in with data-accordion on the element holding the details. */
+  (function accordions() {
+    $$('[data-accordion]').forEach(function (list) {
+      var items = $$('details', list);
+      items.forEach(function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          items.forEach(function (other) { if (other !== d && other.open) other.open = false; });
         });
       });
     });
+  }());
+
+
+  /* 5. Hero video -----------------------------------------------------------
+     Reduced motion: stop the video (CSS hides it and the poster shows). */
+  (function heroVideo() {
+    var video = document.querySelector('.bw-hero__video');
+    if (!video) return;
+    function apply() {
+      if (REDUCE.matches) { video.removeAttribute('autoplay'); video.pause(); }
+      else if (video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    apply();
+    onChange(REDUCE, apply);
   }());
 
 }());

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Bushwick Roofing: Contact page (contact-us.html)
+   The approved v3 contact pattern in Bushwick colours. Loads after
+   css/bushwick.css and uses only its tokens. Prefix bw-ct-.
+
+    1. Navy band: centred heading + text, rating badges under it
+    2. Photo + call/hours cards | estimate form (+ privacy line, Google 5-Stars)
+    3. Orange 3-step strip
+    4. Get In Touch + map in a row
+    5. Responsive
+   Reviews and FAQs use the kit blocks (.bw-reviews, .bw-faq) unchanged.
+   ========================================================================== */
+
+
+/* 1. Navy band ---------------------------------------------------------------- */
+.bw-ct-band {
+  padding-block: clamp(1rem, .8rem + .8vw, 1.5rem) clamp(1.1rem, .9rem + .8vw, 1.5rem);
+  background-color: var(--bw-navy-900);
+  background-image: linear-gradient(90deg, var(--bw-navy-900) 0%, #0B3361 100%);
+  border-bottom: 3px solid var(--bw-orange);
+  color: #fff; text-align: center;
+}
+.bw-ct-band :focus-visible { outline-color: #fff; }
+.bw-ct-band h1 { color: #fff; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.875rem); line-height: 1.15; letter-spacing: -.03em; }
+/* The description reads in full white, not a muted grey (Sean). */
+.bw-ct-band p { max-width: 90ch; margin: .6rem auto 0; color: #fff; font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
+.bw-ct-band p a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; white-space: nowrap; }
+.bw-ct-band p a:hover { text-decoration-color: var(--bw-orange); }
+
+/* Badges: Google | full Yelp badge | Licensed & Insured. */
+.bw-ct-proof {
+  display: flex; justify-content: center; align-items: center;
+  width: fit-content; max-width: 100%; margin: 1rem auto 0; padding: .35rem;
+  border: 1px solid var(--bw-line-dark); border-radius: 10px; background: rgba(255, 255, 255, .06);
+  text-align: left;
+}
+.bw-ct-proof li { display: flex; align-items: center; gap: .75rem; min-width: 0; padding: .3rem 1.5rem; }
+.bw-ct-proof li + li { border-left: 1px solid var(--bw-line-dark); }
+.bw-ct-proof__icon { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; background: #fff; }
+.bw-ct-proof__icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--bw-orange-600); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bw-ct-proof__icon svg[role="img"] { width: 1.65rem; height: 1.65rem; stroke: none; }     /* Google G keeps its own colours */
+.bw-ct-proof__yelp { width: 4rem; height: 4rem; flex: none; margin-block: -.5rem; object-fit: contain; }
+.bw-ct-proof strong { display: block; color: #fff; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
+.bw-ct-proof small { display: block; margin-top: .2rem; color: var(--bw-star); font-size: .875rem; letter-spacing: .08em; line-height: 1.1; }
+
+
+/* 2. Photo + cards | form ------------------------------------------------------ */
+.bw-ct-main { padding-block: clamp(1rem, .8rem + .8vw, 1.5rem); background: #fff; }
+.bw-ct-main__inner { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(1rem, .75rem + 1vw, 1.5rem); align-items: stretch; }
+.bw-ct-main__media { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .9rem; min-width: 0; }
+.bw-ct-photo { position: relative; min-height: 16rem; margin: 0; overflow: hidden; border-radius: 10px; background: var(--bw-sky); }
+.bw-ct-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+
+.bw-ct-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.bw-ct-cards li { display: flex; align-items: center; gap: .9rem; min-width: 0; padding: .85rem 1.1rem; border: 1px solid var(--bw-line); border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(0, 31, 61, .06); }
+.bw-ct-cards__icon { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; background: var(--bw-orange); color: var(--bw-ink); }
+.bw-ct-cards__icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* "Prefer to talk?" reads in black, not grey (Sean). */
+.bw-ct-cards__label { color: var(--bw-text); font-size: .75rem; font-weight: 700; letter-spacing: .1em; line-height: 1.25; text-transform: uppercase; }
+.bw-ct-cards__value { display: block; margin-top: .15rem; color: var(--bw-navy); font-size: clamp(1.2rem, 1.05rem + .4vw, 1.4rem); font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+a.bw-ct-cards__value:hover { color: var(--bw-orange-700); text-decoration: underline; text-underline-offset: .18em; }
+
+/* The form card and the "Google 5-Stars" line share the right column. */
+.bw-ct-side { display: flex; flex-direction: column; min-width: 0; }
+.bw-ct-form {
+  flex: 1; align-content: start; gap: .75rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border: 1px solid var(--bw-line); border-radius: 10px;
+  background: #F3F6F9; box-shadow: 0 14px 40px rgba(0, 31, 61, .07);
+}
+.bw-ct-form .bw-quote__title { padding: 0 0 .15rem; border-bottom: 0; text-align: left; font-size: clamp(1.6rem, 1.25rem + .9vw, 2.125rem); letter-spacing: -.02em; }
+.bw-ct-form .bw-form { gap: .75rem; }
+.bw-ct-form .bw-form__row { gap: .75rem; }
+.bw-ct-form .bw-field__label { color: var(--bw-navy); font-size: .8125rem; letter-spacing: 0; text-transform: none; }
+.bw-ct-form .bw-field__input { border-color: rgba(0, 31, 61, .18); border-radius: 6px; background: #fff; }
+.bw-ct-form input.bw-field__input { min-height: 2.875rem; }
+.bw-ct-form__msg .bw-field__input--area { height: auto; min-height: 5rem; }
+.bw-ct-form__submit { min-height: 3.25rem; }
+.bw-ct-form__submit .bw-btn__icon { width: 1.15rem; height: 1.15rem; stroke-width: 2.2; }
+
+/* Under the button: call-back line (phone icon), then the privacy line (lock). */
+.bw-ct-form__callback, .bw-ct-form__private { display: flex; align-items: center; justify-content: center; gap: .45rem; text-align: center; }
+.bw-ct-form__callback { margin-top: -.2rem; color: var(--bw-text); font-size: .875rem; font-weight: 700; line-height: 1.3; }
+.bw-ct-form__private { margin-top: -.55rem; color: var(--bw-text); font-size: .75rem; font-weight: 500; line-height: 1.3; }
+.bw-ct-form__callback svg, .bw-ct-form__private svg { flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-ct-form__callback svg { width: .875rem; height: .875rem; }
+.bw-ct-form__private svg { width: .75rem; height: .75rem; }
+
+/* "Google 5-Stars ★★★★★" right under the card. */
+.bw-ct-google {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .6rem;
+  margin-top: 1rem; color: var(--bw-navy);
+  font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
+}
+.bw-ct-google__stars { color: var(--bw-star); font-size: .95em; letter-spacing: .08em; }
+
+
+/* 3. Orange 3-step strip -------------------------------------------------------- */
+.bw-ct-steps { background: var(--bw-orange); color: var(--bw-ink); }
+.bw-ct-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: .85rem; }
+.bw-ct-steps__list li { display: flex; align-items: center; justify-content: center; gap: .85rem; min-width: 0; padding: .3rem 1rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; }
+.bw-ct-steps__list li + li { border-left: 1px solid rgba(11, 15, 20, .3); }
+.bw-ct-steps__num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none; border: 2px solid var(--bw-ink); border-radius: 50%; font-size: 1.0625rem; font-weight: 700; line-height: 1; }
+
+
+/* 4. Get In Touch + map ---------------------------------------------------------- */
+.bw-ct-visit__card { flex-direction: row; box-shadow: 0 14px 40px rgba(0, 31, 61, .06); }
+.bw-ct-visit__card .bw-contact__details { flex: 0 0 min(27rem, 40%); padding: 1.5rem clamp(1.5rem, 1.1rem + 1vw, 2rem); }
+.bw-ct-visit__card .bw-contact__details h2 { margin-bottom: 1rem; font-size: clamp(1.625rem, 1.25rem + .9vw, 2rem); }
+.bw-ct-visit__card .bw-contact__info > a, .bw-ct-visit__card .bw-contact__info > div { min-height: 3.2rem; padding: .7rem 0; }
+.bw-ct-visit__card .bw-contact__info svg { width: 2.35rem; height: 2.35rem; padding: .55rem; }
+/* Business-name map, 400px tall so Google's place card shows. */
+.bw-ct-visit__card .bw-contact__map { flex: 1; min-height: 25rem; }
+
+
+/* 5. Responsive -------------------------------------------------------------------- */
+@media (max-width: 60rem) {
+  .bw-ct-proof li { padding-inline: 1rem; }
+}
+/* Laptops: the two small cards stack so the phone number never runs out of room. */
+@media (min-width: 48.01rem) and (max-width: 75rem) {
+  .bw-ct-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .bw-ct-band { padding-top: 1.25rem; }
+  .bw-ct-band p { font-size: 1rem; }
+  .bw-ct-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; padding: .5rem .15rem; }
+  .bw-ct-proof li { flex-direction: column; justify-content: flex-start; gap: .45rem; padding: .25rem .5rem; text-align: center; }
+  .bw-ct-proof__icon { width: 2.5rem; height: 2.5rem; }
+  .bw-ct-proof__icon svg { width: 1.3rem; height: 1.3rem; }
+  .bw-ct-proof__icon svg[role="img"] { width: 1.4rem; height: 1.4rem; }
+  .bw-ct-proof__yelp { width: 3.25rem; height: 3.25rem; margin-block: -.375rem; }
+  .bw-ct-proof strong { font-size: .8125rem; white-space: normal; }
+  .bw-ct-proof small { font-size: .75rem; }
+
+  /* Phones: form first, then the photo and the call/hours cards. */
+  .bw-ct-main__inner { grid-template-columns: minmax(0, 1fr); }
+  .bw-ct-side { order: -1; }
+  .bw-ct-photo { min-height: 0; aspect-ratio: 16 / 10; }
+
+  .bw-ct-steps__list li { flex-direction: column; gap: .4rem; padding: .2rem .4rem; font-size: .875rem; text-align: center; }
+  .bw-ct-steps__num { width: 2.1rem; height: 2.1rem; font-size: .9375rem; }
+
+  .bw-ct-visit__card { flex-direction: column; }
+  .bw-ct-visit__card .bw-contact__details { flex: none; padding: 1.5rem; }
+  .bw-ct-visit__card .bw-contact__map { flex: none; height: 25rem; min-height: 0; }
+}
+@media (max-width: 40rem) {
+  .bw-ct-cards { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .bw-ct-cards li { padding: .7rem .9rem; }
+  .bw-ct-form .bw-ct-form__row-addr { grid-template-columns: minmax(0, 1fr); }   /* full-width address so the placeholder isn't cut off */
+}

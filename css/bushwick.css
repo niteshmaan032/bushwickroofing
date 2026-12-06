@@ -1,227 +1,191 @@
 /* ==========================================================================
    Bushwick Roofing: shared kit (every page)
-   Prefix bw-. Inter only. Logo orange #F97316 + deep navy #001F3D + black.
+   Prefix bw-. Inter. Logo orange #F97316 + navy #001F3D + black body text.
+
+   Every block below is a port of an approved section (source map in
+   BUILD-NOTES.md, not published). Only colours, logo, photos and copy
+   changed; spacing and proportions are the source's.
 
     1. Tokens
     2. Base and helpers
-    3. Buttons and action rows
-    4. Header, 4px strip, dropdowns   (same build as Goldenberg Brooklyn/Bronx)
-    5. Mobile drawer
-    6. Section shells (alternating backgrounds)
-    7. Eyebrow, title, lede, section head
-    8. Rating badges (Google + Yelp) and trust badges
-    9. Quote form card
-   10. Photo hero (home) + page hero (inner pages) + breadcrumb
-   11. Cards: service card, photo card, call card
-   12. Reviews: Trustindex slot + fallback card
-   13. FAQ accordion
-   14. Process steps (house-shaped numbers)
-   15. Photo banner with a centred quote
-   16. Map, chips, contact list, check list
-   17. Footer
+    3. Icons: sprite sizing, icon box
+    4. Buttons (brooklyn .btn sweep)
+    5. Header, dropdown panels
+    6. Drawer (phones and tablets)
+    7. Section shells, eyebrow tag, title, lede, heads
+    8. Rating marks (Google / Yelp) and stars
+    9. Quote form card + thank-you
+   10. Swipe rows on phones
+   11. Service cards            (brooklyn .service-card)
+   12. Flat / shingle cards     (brooklyn .roof-system)
+   13. CTA band, photo          (brooklyn .cta-band)
+   14. Photo banner, centred    (bronx .nb-banner)
+   15. Building type cards      (brooklyn .bk-types)
+   16. Areas panel              (brooklyn .areas)
+   17. FAQ, navy intro + list   (brooklyn .faq)
+   18. Reviews + Trustindex     (brooklyn .bk-reviews)
+   19. Contact: details, map, form (brooklyn .contact--compact)
+   20. Inner page hero + crumbs (brooklyn-projects .bk-phero)
+   21. Footer                   (brooklyn .bkf)
+   22. Reduced motion
    ========================================================================== */
 
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
-  --bw-orange: #F97316;        /* logo chimney orange: call buttons, strip, accents */
-  --bw-orange-600: #EA580C;    /* hover + large orange words in headings */
-  --bw-orange-700: #C2410C;    /* small orange text on white (eyebrows, links): AA contrast */
+  --bw-orange: #F97316;        /* logo orange: call buttons, strip, tags, icon boxes */
+  --bw-orange-600: #EA580C;    /* hover */
+  --bw-orange-700: #C2410C;    /* small orange text on white (AA) */
   --bw-orange-300: #FDBA74;    /* orange text on navy */
-  --bw-orange-soft: #FFEDD5;
-  --bw-orange-wash: #FFF7ED;   /* nav hover, icon tiles */
-  --bw-navy: #001F3D;          /* dark bands, footer, estimate buttons */
+  --bw-orange-wash: #FFF4EA;   /* tints */
+  --bw-navy: #001F3D;          /* headings, dark panels, navy buttons */
   --bw-navy-700: #0A3157;
-  --bw-navy-900: #00152B;
-  --bw-ink: #0B0F14;           /* headings */
+  --bw-navy-900: #00152B;      /* deepest: hero, CTA band, footer */
+  --bw-ink: #0B0F14;           /* text on orange */
   --bw-text: #0B0F14;          /* body copy: black, never grey (Sean, Nov 27) */
-  --bw-muted: #1F252D;         /* secondary copy: still near-black */
-  --bw-line: #E2E4E8;
-  --bw-line-strong: #C9CED6;
-  --bw-pale: #F6F5F2;          /* warm off-white surface */
-  --bw-pale-2: #FAFAF8;        /* field fill */
-  --bw-white: #FFFFFF;
-  --bw-on-dark: #EEF2F7;       /* body copy on navy: near-white */
-  --bw-on-orange: #0B0F14;     /* text on orange buttons (white on #F97316 fails contrast) */
-  --bw-star: #F97316;          /* the one rating star */
-
-  --bw-radius: 6px;
-  --bw-radius-sm: 4px;
-  --bw-shadow-sm: 0 1px 2px rgba(0, 31, 61, .06), 0 3px 10px rgba(0, 31, 61, .06);
-  --bw-shadow: 0 14px 34px -16px rgba(0, 31, 61, .34);
-  --bw-shadow-lg: 0 28px 60px -24px rgba(0, 21, 43, .6);
+  --bw-line: rgba(0, 31, 61, .14);
+  --bw-line-strong: rgba(0, 31, 61, .3);
+  --bw-line-dark: rgba(255, 255, 255, .16);
+  --bw-pale: #F7F7F5;          /* light section (brooklyn #fafafa) */
+  --bw-sky: #EDF1F6;           /* cool section (brooklyn --sky) */
+  --bw-field: #FBFCFD;
+  --bw-on-dark: #EEF2F7;       /* copy on navy */
+  --bw-star: #F5A623;
 
   --bw-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --bw-max: 92rem;                                   /* 1472px, same as Goldenberg Brooklyn/Bronx */
-  --bw-edge: clamp(1.25rem, 4vw, 4.375rem);          /* 20px at 412, 57.6px at 1440, 70px max */
+  --bw-fs-body: clamp(1rem, .955rem + .19vw, 1.125rem);
+  --bw-max: 92rem;                                   /* same container as the other sites */
+  --bw-edge: clamp(1.25rem, 4vw, 4.375rem);
   --bw-pad: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);    /* section padding (Sean: tight) */
-  --bw-gap: clamp(.875rem, .7rem + .6vw, 1.25rem);   /* inner grid gaps */
-  --bw-nav-h: 6.25rem;                               /* header bar: 100px */
-  --bw-header-h: calc(var(--bw-nav-h) + 4px);        /* bar + 4px orange strip */
-  --bw-nav-ink: #001F3D;                             /* header/nav text */
-  --bw-nav-line: rgba(0, 31, 61, .12);
-  --bw-nav-line-strong: rgba(0, 31, 61, .24);
+  --bw-nav-h: 6.25rem;                               /* white bar: 100 / 92 / 76px */
+  --bw-header-h: calc(var(--bw-nav-h) + 4px);        /* + 4px orange strip */
+  --bw-radius: 8px;
+  --bw-shadow-menu: 0 18px 44px rgba(0, 21, 43, .18);
+  --bw-shadow: 0 14px 34px -16px rgba(0, 31, 61, .34);   /* cards and the split CTA */
 }
-@media (max-width: 88rem) { :root { --bw-nav-h: 5.75rem; } }   /* 92px at 1408px and below */
-@media (max-width: 48rem) { :root { --bw-nav-h: 4.75rem; } }   /* 76px at 768px and below */
+@media (max-width: 88rem) { :root { --bw-nav-h: 5.75rem; } }
+@media (max-width: 48rem) { :root { --bw-nav-h: 4.75rem; } }
 
 
 /* 2. Base and helpers ------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bw-header-h) + 8px); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; }
+section[id], [id="contact-form"] { scroll-margin-top: calc(var(--bw-header-h) + 1rem); }
 body {
   margin: 0;
-  font-family: var(--bw-font);
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--bw-text);
-  background: var(--bw-white);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  font-family: var(--bw-font); font-size: var(--bw-fs-body); font-weight: 400; line-height: 1.6;
+  color: var(--bw-text); background: #fff;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
-img, svg, video, iframe { display: block; max-width: 100%; }
+img, video, iframe { display: block; max-width: 100%; }
 img { height: auto; }
-a { color: var(--bw-orange-700); text-decoration: none; }
-a:hover { color: var(--bw-orange-600); }
-h1, h2, h3, h4 { margin: 0; color: var(--bw-ink); font-weight: 800; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+svg { display: inline-block; }
+h1, h2, h3, h4 { margin: 0; color: var(--bw-navy); font-weight: 700; line-height: 1.15; text-wrap: balance; }
 p { margin: 0; }
-ul, ol { margin: 0; padding: 0; }
-blockquote, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure, blockquote, dl, dd { margin: 0; }
+a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--bw-orange); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--bw-orange); outline-offset: 3px; }
 
-.bw-skip {
-  position: absolute; left: 12px; top: -60px; z-index: 200;
-  padding: 10px 16px; border-radius: var(--bw-radius);
-  background: var(--bw-orange); color: var(--bw-on-orange); font-weight: 700;
-}
-.bw-skip:focus { top: 12px; }
+.bw-skip { position: absolute; left: -999px; top: 0; z-index: 200; padding: .5rem 1rem; background: var(--bw-navy); color: #fff; }
+.bw-skip:focus { left: 1rem; top: 1rem; }
 .bw-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.bw-nowrap, .bw-tel { white-space: nowrap; }
+/* Phone numbers never wrap. */
+.bw-tel, a[href^="tel:"] { white-space: nowrap; }
 
-/* One container for header, every section and footer (identical to the Goldenberg sites). */
-.bw-container { width: 100%; margin-inline: auto; max-width: var(--bw-max); padding-inline: var(--bw-edge); }
-
-.bw-grid { display: grid; gap: var(--bw-gap); }
-.bw-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bw-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.bw-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-/* Highlighted words in headings. */
-.bw-hl { color: var(--bw-orange-600); }
-.bw-on-dark .bw-hl, .bw-hl--light { color: var(--bw-orange); }
-
-/* Outline SVG icons from the sprite at the top of each page. */
-.bw-ico { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-container { width: 100%; max-width: var(--bw-max); margin-inline: auto; padding-inline: var(--bw-edge); }
+.bw-accent { color: var(--bw-orange); }
 
 
-/* 3. Buttons and action rows ---------------------------------------------- */
-.bw-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 0 22px;
-  border: 2px solid transparent; border-radius: var(--bw-radius-sm);
-  font-family: var(--bw-font); font-size: 15.5px; font-weight: 700; line-height: 1.1; letter-spacing: -.005em;
-  text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+/* 3. Icons ------------------------------------------------------------------
+   Outline icons come from the sprite at the top of each page:
+   <svg><use href="#bw-i-NAME"/></svg>. */
+svg use { pointer-events: none; }
+.bw-iconbox {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 10px; background: var(--bw-orange); color: #fff;
 }
-.bw-btn i { font-size: .95em; }
-.bw-btn:hover { transform: translateY(-1px); }
-.bw-btn:active { transform: none; }
+.bw-iconbox svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Call: always orange with black text, always the right-hand button, always says "Call". */
-.bw-btn--call { background: var(--bw-orange); border-color: var(--bw-orange); color: var(--bw-on-orange); box-shadow: 0 6px 16px -8px rgba(234, 88, 12, .85); }
-.bw-btn--call:hover { background: var(--bw-orange-600); border-color: var(--bw-orange-600); color: var(--bw-on-orange); }
-/* Estimate on light sections: navy. */
-.bw-btn--primary { background: var(--bw-navy); border-color: var(--bw-navy); color: #fff; }
-.bw-btn--primary:hover { background: var(--bw-navy-700); border-color: var(--bw-navy-700); color: #fff; }
-/* Estimate on dark sections: white. */
-.bw-btn--white { background: #fff; border-color: #fff; color: var(--bw-navy); }
-.bw-btn--white:hover { background: var(--bw-orange-wash); border-color: var(--bw-orange-wash); color: var(--bw-navy); }
-/* Secondary. */
-.bw-btn--outline { background: transparent; border-color: var(--bw-navy); color: var(--bw-navy); }
-.bw-btn--outline:hover { background: var(--bw-navy); color: #fff; }
-.bw-btn--outline-light { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
-.bw-btn--outline-light:hover { background: #fff; border-color: #fff; color: var(--bw-navy); }
 
-.bw-btn--sm { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
-.bw-btn--lg { min-height: 54px; padding: 0 26px; font-size: 16.5px; }
-.bw-btn--xl { min-height: 62px; padding: 0 32px; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); gap: 12px; }
+/* 4. Buttons ----------------------------------------------------------------
+   brooklyn .btn: 52px tall, 6px radius, a circle sweeps in from the corner
+   on hover. Call buttons are orange with black text and always sit on the
+   right of a pair. */
+.bw-btn {
+  --c: var(--bw-orange); --c-ink: var(--bw-ink);       /* resting fill + text */
+  --h: var(--bw-navy); --h-ink: #fff;                  /* sweep fill + text */
+  position: relative; isolation: isolate; z-index: 1; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.25rem; margin: 0; padding: .72rem 1.75rem;
+  border: 2px solid var(--c); border-radius: 6px; background: var(--c); color: var(--c-ink);
+  font-family: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color .5s, border-color .25s;
+}
+.bw-btn::before {
+  content: ""; position: absolute; z-index: -1; top: 100%; left: 100%;
+  width: max(320px, 300%); aspect-ratio: 1 / 1; border-radius: 50%; background: var(--h);
+  transition: top .7s, left .7s;
+}
+.bw-btn:hover, .bw-btn:focus-visible { color: var(--h-ink); border-color: var(--h); }
+.bw-btn:hover::before, .bw-btn:focus-visible::before { top: -180%; left: -120%; }
+.bw-btn__icon { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.bw-btn--call, .bw-btn--accent { --c: var(--bw-orange); --c-ink: var(--bw-ink); --h: var(--bw-navy); --h-ink: #fff; }
+.bw-btn--white { --c: #fff; --c-ink: var(--bw-navy); --h: var(--bw-orange); --h-ink: var(--bw-ink); }
+.bw-btn--navy { --c: var(--bw-navy); --c-ink: #fff; --h: var(--bw-orange); --h-ink: var(--bw-ink); }
+/* On navy surfaces the call button sweeps to white so it never disappears */
+:is(.bw-hero, .bw-ctaband, .bw-banner, .bw-phero, .bw-splitcta, .bw-faq__intro, .bw-contact__details, .bw-areas__bar, .bw-footer) .bw-btn--call { --h: #fff; --h-ink: var(--bw-navy); }
+/* On navy panels give an orange button `--h: #fff; --h-ink: var(--bw-navy);`
+   so it sweeps to white, not to the navy behind it (see FAQ intro, areas bar). */
 .bw-btn--block { display: flex; width: 100%; }
 
-.bw-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.bw-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .bw-actions--center { justify-content: center; }
+/* Estimate + Call pair: both buttons the same size (Sean), call on the right;
+   stacked full width on phones. */
+.bw-actions.bw-actions--pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; max-width: 100%; }
+.bw-actions--center.bw-actions--pair { margin-inline: auto; }
+@media (max-width: 40rem) { .bw-actions.bw-actions--pair { grid-auto-flow: row; width: 100%; } }
 
-/* Arrow text link */
-.bw-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--bw-orange-700); }
-.bw-link i { font-size: .85em; transition: transform .18s ease; }
-.bw-link:hover { color: var(--bw-orange-600); }
-.bw-link:hover i { transform: translateX(3px); }
 
-
-/* 4. Header, 4px strip, dropdowns -----------------------------------------
-   Same build as the Goldenberg Brooklyn/Bronx header: white bar 100px
-   (92px at 1408px and below, 76px at 768px and below) + 4px orange strip,
-   square logo 72px, 17px/500 nav with thin dividers, flat orange
-   "Call ..." button on the right. Sticky. The drawer lives inside it. */
-.bw-header {
-  position: sticky; top: 0; z-index: 60;
-  background: #fff;
-  border-bottom: 4px solid var(--bw-orange);         /* the 4px brand strip */
-  box-shadow: 0 2px 14px rgba(0, 21, 43, .10);
-}
+/* 5. Header -----------------------------------------------------------------
+   White bar 100px (92px from 1408px down, 76px from 768px down) on a 4px
+   orange strip, square logo left, nav with thin dividers, flat orange call
+   button right. Sticky. The full nav shows from 1280px up; below that the
+   "Menu" button opens the drawer. */
+.bw-header { position: sticky; top: 0; z-index: 60; background: #fff; border-bottom: 4px solid var(--bw-orange); box-shadow: 0 2px 14px rgba(0, 21, 43, .12); }
 .bw-header__inner { position: relative; display: flex; align-items: center; gap: 1rem; height: var(--bw-nav-h); }
 .bw-header__brand { flex: none; display: block; line-height: 0; }
-.bw-header__brand img { width: auto; height: 4.5rem; }   /* 72px; the logo is square */
+.bw-header__brand img { width: auto; height: 4.5rem; }
 
 .bw-nav { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; }
-.bw-nav__list { display: flex; align-items: stretch; gap: .5rem; height: var(--bw-nav-h); list-style: none; }
+.bw-nav__list { display: flex; align-items: stretch; height: var(--bw-nav-h); }
 .bw-nav__item { position: relative; display: flex; }
-.bw-nav__item + .bw-nav__item { background: linear-gradient(var(--bw-nav-line), var(--bw-nav-line)) left center / 1px 1.5rem no-repeat; }
+.bw-nav__item + .bw-nav__item { background: linear-gradient(var(--bw-line), var(--bw-line)) left center / 1px 1.5rem no-repeat; }
 .bw-nav__link {
   display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
-  height: 100%; padding-inline: 1.1875rem; border: 0; background: none; cursor: pointer;
-  color: var(--bw-nav-ink); font-family: var(--bw-font); font-size: 1.0625rem; font-weight: 500; letter-spacing: .005em; white-space: nowrap;
-  transition: color .2s, background-color .2s, box-shadow .2s;
+  height: 100%; padding-inline: .95rem; border: 0; background: none; cursor: pointer;
+  color: var(--bw-navy); font-family: inherit; font-size: 1.0625rem; font-weight: 500; letter-spacing: .005em;
+  text-decoration: none; white-space: nowrap; transition: color .2s, background-color .2s, box-shadow .2s;
 }
-.bw-nav__link:hover, .bw-nav__link[aria-expanded="true"] { color: var(--bw-nav-ink); background: var(--bw-orange-wash); box-shadow: inset 0 -3px 0 var(--bw-orange); }
-.bw-nav__link[aria-current="page"], .bw-nav__link.is-current { color: var(--bw-nav-ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--bw-orange); }
+.bw-nav__link:hover, .bw-nav__link[aria-expanded="true"] { background: var(--bw-orange-wash); box-shadow: inset 0 -3px 0 var(--bw-orange); }
+.bw-nav__link[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--bw-orange); }
 .bw-nav__chev { width: .75rem; height: .75rem; fill: none; stroke: currentColor; stroke-width: 2.5; transition: transform .2s; }
 .bw-nav__link[aria-expanded="true"] .bw-nav__chev { transform: rotate(180deg); }
 
-.bw-drop {
-  position: absolute; top: 100%; left: 0; z-index: 70; min-width: 14rem; padding: .75rem;
-  border: 1px solid var(--bw-nav-line); border-radius: var(--bw-radius-sm); background: #fff;
-  box-shadow: 0 18px 44px rgba(0, 21, 43, .18);
-}
-.bw-drop::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--bw-orange); }
-.bw-drop__list { list-style: none; }
-.bw-drop--cols { width: max-content; }
-.bw-drop--cols .bw-drop__list { display: grid; grid-template-columns: repeat(2, max-content); column-gap: .25rem; }
-.bw-drop__link {
-  display: flex; align-items: center; gap: .75rem; padding: .55rem .75rem; border-radius: var(--bw-radius-sm);
-  color: var(--bw-nav-ink); font-size: 1.0625rem; font-weight: 500; white-space: nowrap;
-  transition: background-color .15s, color .15s;
-}
-.bw-drop__icon { width: 1.125rem; flex: none; color: var(--bw-orange-600); font-size: 1rem; text-align: center; }
-.bw-drop__link:hover { background: var(--bw-orange-wash); color: var(--bw-nav-ink); }
-
 .bw-header__actions { flex: none; display: flex; align-items: center; gap: 1rem; }
-/* Flat orange "Call (718) 285-7841" rectangle with an outline phone icon. */
-.bw-header__call {
-  min-height: 3.125rem; padding: .7rem 1.1rem; gap: .55rem;
-  border-radius: var(--bw-radius-sm); box-shadow: none;
-  color: var(--bw-on-orange); font-size: 1.0625rem; font-weight: 700; letter-spacing: .005em;
-}
-.bw-header__call:hover { transform: none; color: var(--bw-on-orange); }
-.bw-header__call-icon { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-header__call { min-height: 3.125rem; padding: .7rem 1.1rem; font-size: 1.0625rem; }
+.bw-header__call .bw-btn__icon { width: 1.05rem; height: 1.05rem; }
 
-/* Menu button: three bars + the word "Menu" (Sean, Nov 27). Bars turn into an X. */
+/* "Menu" button: three bars + the word (Sean, Nov 27). Bars turn into an X. */
 .bw-burger {
-  display: none; align-items: center; gap: .5rem;
-  height: 2.75rem; padding: 0 .8rem 0 .7rem;
-  border: 1px solid var(--bw-nav-line-strong); border-radius: var(--bw-radius-sm); background: #fff; cursor: pointer;
-  color: var(--bw-nav-ink); font-size: 1rem; font-weight: 700; line-height: 1;
+  display: none; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 .8rem 0 .7rem;
+  border: 1px solid var(--bw-line-strong); border-radius: 6px; background: #fff; cursor: pointer;
+  color: var(--bw-navy); font-size: 1rem; font-weight: 700; line-height: 1;
 }
 .bw-burger__bars { display: grid; gap: 5px; width: 1.25rem; }
 .bw-burger__bars span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
@@ -230,458 +194,553 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .bw-burger[aria-expanded="true"] .bw-burger__bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .bw-burger:hover { border-color: var(--bw-orange); }
 
-@media (max-width: 88rem) {      /* 1408px: same switch point as Goldenberg */
-  .bw-nav { display: none; }
+/* 1280-1407px: the same nav, tightened so all nine items and the call button fit. */
+@media (max-width: 88rem) {
   .bw-header__brand img { height: 4.25rem; }
+  .bw-header__inner { gap: .75rem; }
+  .bw-nav__link { padding-inline: .7rem; font-size: .9688rem; }
+  .bw-header__call { min-height: 3rem; padding: .6rem .95rem; font-size: .9688rem; gap: .45rem; }
+}
+@media (max-width: 79.99rem) {
+  .bw-nav { display: none; }
   .bw-header__actions { margin-left: auto; }
   .bw-burger { display: inline-flex; }
-  .bw-header__call { min-height: 3rem; padding: .6rem 1.2rem; font-size: 1rem; }
+  .bw-header__call { padding-inline: 1.2rem; font-size: 1rem; }
 }
 @media (max-width: 48rem) {
   .bw-header__brand img { height: 3.75rem; }
-  /* Phones: the call button becomes an orange square icon button (the only icon-only call button). */
+  .bw-header__actions { gap: .5rem; }
+  /* Phones: an orange square icon button (the only icon-only call button). */
   .bw-header__call { width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; }
   .bw-header__call-label { display: none; }
-  .bw-header__call-icon { width: 1.25rem; height: 1.25rem; }
-  .bw-header__actions { gap: .5rem; }
+  .bw-header__call .bw-btn__icon { width: 1.25rem; height: 1.25rem; }
 }
 
+/* Dropdown panels -----------------------------------------------------------
+   Approved mega panel (column heads, shaded "All Other Roofing" row, foot
+   strip with a Free Estimate button) + approved context dropdown (icon
+   tile, name, one line of context under each link). */
+.bw-drop {
+  position: absolute; top: 100%; left: 0; z-index: 70;
+  display: grid; gap: 0 1.75rem; padding: 1.1rem 1.25rem 0;
+  border: 1px solid var(--bw-line); border-top: 3px solid var(--bw-orange); border-radius: 0 0 12px 12px;
+  background: #fff; color: var(--bw-text);
+  box-shadow: 0 26px 60px -24px rgba(0, 21, 43, .45), 0 8px 22px -14px rgba(0, 21, 43, .25);
+}
+.bw-drop--two { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 42rem; }
+.bw-drop--one { grid-template-columns: minmax(0, 1fr); width: 21.5rem; }
+.bw-drop--areas { width: 24rem; }
+.bw-drop__col { min-width: 0; }
+.bw-drop__head {
+  margin: 0 0 .45rem; padding-bottom: .55rem; border-bottom: 2px solid var(--bw-orange);
+  color: var(--bw-navy); font-size: .6875rem; font-weight: 800; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase;
+}
+.bw-drop__list { display: grid; gap: 2px; }
+.bw-drop__link {
+  display: flex; align-items: center; gap: .75rem; margin-inline: -.5rem; padding: .45rem .5rem;
+  border-radius: 8px; color: var(--bw-text); text-decoration: none; transition: background-color .15s;
+}
+.bw-drop__icon { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 8px; background: var(--bw-orange-wash); color: var(--bw-orange-600); transition: background-color .15s, color .15s; }
+.bw-drop__icon svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bw-drop__text { display: grid; min-width: 0; }
+.bw-drop__text strong { color: var(--bw-navy); font-size: .9688rem; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.bw-drop__link:hover, .bw-drop__link:focus-visible { background: var(--bw-orange-wash); }
+.bw-drop__link:hover strong, .bw-drop__link:focus-visible strong { color: var(--bw-orange-700); }
+.bw-drop__link:hover .bw-drop__icon, .bw-drop__link:focus-visible .bw-drop__icon { background: var(--bw-orange); color: #fff; }
+.bw-drop__link.is-urgent strong { color: var(--bw-orange-700); font-weight: 700; }
+/* Shaded portal row ("All Other Roofing", "Neighborhoods We Serve"). */
+.bw-drop__all {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  margin: .3rem -.5rem 0; padding: .6rem .75rem; border-radius: 8px;
+  background: var(--bw-sky); color: var(--bw-navy); font-size: .9375rem; font-weight: 700; text-decoration: none;
+  transition: background-color .15s;
+}
+.bw-drop__all svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2.2; transition: transform .2s; }
+.bw-drop__all:hover, .bw-drop__all:focus-visible { background: #E0E7F0; }
+.bw-drop__all:hover svg { transform: translateX(3px); }
+/* Foot strip: 24/7 | licensed | Free Estimate (desktop panels use estimate, not call). */
+.bw-drop__foot {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem;
+  margin: 1rem -1.25rem 0; padding: .75rem 1.25rem;
+  border-top: 1px solid var(--bw-line); border-radius: 0 0 11px 11px; background: var(--bw-pale);
+  color: var(--bw-navy); font-size: .875rem; font-weight: 600; white-space: nowrap;
+}
+.bw-drop__foot-icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bw-orange); color: #fff; }
+.bw-drop__foot-icon svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.bw-drop__foot-mark { display: inline-flex; align-items: center; gap: .45rem; padding-left: .8rem; border-left: 1px solid var(--bw-line-strong); font-weight: 700; }
+.bw-drop__foot-mark--first { padding-left: 0; border-left: 0; }
+.bw-drop__foot-mark svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-drop__estimate {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.35rem; margin-left: auto; padding: .45rem .9rem;
+  border-radius: 6px; background: var(--bw-navy); color: #fff; font-weight: 800; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.bw-drop__estimate svg { width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.bw-drop__estimate:hover, .bw-drop__estimate:focus-visible { background: var(--bw-orange); color: var(--bw-ink); }
 
-/* 5. Mobile drawer (drops down under the header) --------------------------- */
+
+/* 6. Drawer -----------------------------------------------------------------
+   Drops down under the header below 1280px. Groups open as accordions.
+   Rows are compact so About Us and Contact Us show without scrolling at
+   375 x 560. */
 .bw-drawer {
   position: absolute; top: 100%; left: 0; right: 0;
-  max-height: calc(100vh - var(--bw-nav-h)); max-height: calc(100dvh - var(--bw-nav-h));
+  max-height: calc(100vh - var(--bw-header-h)); max-height: calc(100dvh - var(--bw-header-h));
   overflow-y: auto; overscroll-behavior: contain;
-  padding: .5rem var(--bw-edge) 1.25rem;
-  border-top: 4px solid var(--bw-orange); background: #fff; box-shadow: 0 18px 44px rgba(0, 21, 43, .18);
+  padding: .25rem var(--bw-edge) 1rem; background: #fff; box-shadow: var(--bw-shadow-menu);
 }
-.bw-drawer__list { list-style: none; }
-.bw-drawer__list > li + li { border-top: 1px solid var(--bw-nav-line); }
+.bw-drawer__list > li + li { border-top: 1px solid var(--bw-line); }
 .bw-drawer__link {
-  display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .875rem 0;
-  border: 0; background: none; color: var(--bw-nav-ink); font-size: 1.125rem; font-weight: 500; text-align: left; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .7rem 0;
+  border: 0; background: none; text-align: left; cursor: pointer;
+  color: var(--bw-navy); font-size: 1.0625rem; font-weight: 500; line-height: 1.35; text-decoration: none;
 }
 .bw-drawer__link[aria-current="page"] { font-weight: 700; }
+/* Current page inside a dropdown: highlight the link and its parent menu item */
+.bw-nav__item:has(.bw-drop__link[aria-current="page"]) > .bw-nav__link { font-weight: 700; box-shadow: inset 0 -3px 0 var(--bw-orange); }
+.bw-drop__link[aria-current="page"] { background: var(--bw-orange-wash); }
+.bw-drop__link[aria-current="page"] strong { color: var(--bw-orange-700); font-weight: 700; }
+.bw-drawer__sub a[aria-current="page"] { color: var(--bw-orange-700); font-weight: 700; }
+.bw-drawer__list > li:has(.bw-drawer__sub a[aria-current="page"]) > .bw-drawer__link { font-weight: 700; }
 .bw-drawer__chev { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform .2s; }
 .bw-drawer__link[aria-expanded="true"] .bw-drawer__chev { transform: rotate(180deg); }
-.bw-drawer__sub { list-style: none; padding: 0 0 .75rem .75rem; }
-.bw-drawer__sub a { display: block; padding: .45rem 0; color: var(--bw-text); font-size: 1.0625rem; font-weight: 400; }
+.bw-drawer__sub { padding: 0 0 .6rem .75rem; }
+.bw-drawer__sub a { display: block; padding: .42rem 0; color: var(--bw-text); font-size: 1rem; text-decoration: none; }
 .bw-drawer__sub a:hover { color: var(--bw-orange-700); }
-.bw-drawer__actions { display: grid; gap: .75rem; margin-top: 1rem; }
-.bw-drawer__actions .bw-btn { border-radius: var(--bw-radius-sm); box-shadow: none; }
-@media (min-width: 88.01rem) { .bw-drawer { display: none; } }
-@media (max-width: 48rem) {
-  /* Compact rows so About Us and Contact Us show without scrolling at 375 x 560. */
-  .bw-drawer { padding-top: .25rem; padding-bottom: .9rem; }
-  .bw-drawer__link { padding: .7rem 0; font-size: 1.0625rem; }
-  .bw-drawer__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .75rem; }
-  .bw-drawer__actions .bw-btn { min-height: 2.9rem; padding-inline: .5rem; font-size: .95rem; gap: .45rem; }
-}
+.bw-drawer__sub a.is-urgent { color: var(--bw-orange-700); font-weight: 700; }
+.bw-drawer__sub a.bw-drawer__all { margin-top: .25rem; padding: .5rem .75rem; border-radius: 6px; background: var(--bw-sky); color: var(--bw-navy); font-weight: 700; }
+.bw-drawer__label { margin-top: .4rem; padding: .25rem 0; color: var(--bw-navy); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.bw-drawer__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .75rem; }
+.bw-drawer__actions .bw-btn { min-height: 2.9rem; padding-inline: .5rem; font-size: 1rem; }
+@media (min-width: 80rem) { .bw-drawer { display: none; } }
 
 
-/* 6. Section shells -------------------------------------------------------- */
-/* Alternate white / pale, and never two dark sections in a row. */
+/* 7. Sections, eyebrow, title, lede ---------------------------------------- */
 .bw-section { padding-block: var(--bw-pad); }
-.bw-section--white { background: var(--bw-white); }
+.bw-section--white { background: #fff; }
 .bw-section--pale { background: var(--bw-pale); }
-.bw-section--navy { background: var(--bw-navy); color: var(--bw-on-dark); }
-.bw-section--navy h2, .bw-section--navy h3 { color: #fff; }
+.bw-section--sky { background: var(--bw-sky); }
 
-
-/* 7. Eyebrow, title, lede, section head ----------------------------------- */
-/* Eyebrow marker = the roof line from the logo. */
+/* brooklyn .eyebrow: a slanted tag. Orange with black text (white fails on orange). */
 .bw-eyebrow {
-  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px;
-  color: var(--bw-orange-700); font-size: 12.5px; font-weight: 800; line-height: 1.2;
-  letter-spacing: .14em; text-transform: uppercase;
+  display: inline-block; margin: 0 0 .75rem; padding: .42rem 1.15rem .42rem .75rem;
+  background: var(--bw-orange); color: var(--bw-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .55rem) 100%, 0 100%);
+  font-size: .8125rem; font-weight: 700; line-height: 1.2; letter-spacing: .11em; text-transform: uppercase;
 }
-.bw-eyebrow::before {
-  content: ""; flex: none; width: 22px; height: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1.5 11 11 2.2l9.5 8.8' fill='none' stroke='%23F97316' stroke-width='2.8'/%3E%3C/svg%3E") no-repeat center / contain;
-}
-.bw-eyebrow--light { color: var(--bw-orange-300); }
-.bw-title { font-size: clamp(1.6rem, 1.15rem + 1.5vw, 2.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: var(--bw-ink); }
-.bw-title--sm { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
-.bw-title--light { color: #fff; }
-.bw-lede { margin-top: 10px; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; color: var(--bw-text); }
-.bw-lede--light { color: var(--bw-on-dark); }
+.bw-eyebrow--light { background: #fff; color: var(--bw-orange-700); }
 
-.bw-head { margin-bottom: clamp(1rem, .8rem + .8vw, 1.5rem); }
-.bw-head--split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px 40px; align-items: end; }
-.bw-head--split .bw-lede { margin-top: 0; }
-.bw-head__side { display: grid; gap: 12px; justify-items: start; }
+.bw-title { max-width: 26ch; font-size: clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem); line-height: 1.22; letter-spacing: -.02em; }
+.bw-lede { max-width: 62ch; margin-top: 1.5rem; color: var(--bw-text); font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+
+.bw-head { margin-bottom: 1.5rem; }
 .bw-head--center { text-align: center; }
-.bw-head--center .bw-lede { margin-inline: auto; }
-@media (max-width: 859px) { .bw-head--split { grid-template-columns: 1fr; } }
-
-
-/* 8. Rating badges and trust badges ----------------------------------------
-   Ratings: [logo] ★ 5.0 Reviews on one line, for Google and for Yelp.
-   One star. Never a review count. */
-.bw-rating { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; line-height: 1.2; }
-.bw-rating__star { color: var(--bw-star); font-size: 1.1em; line-height: 1; }
-.bw-rating strong { font-size: 1.05em; font-weight: 800; color: inherit; }
-.bw-rating__label { font-weight: 600; }
-
-.bw-badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.bw-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 38px; padding: 6px 12px;
-  border: 1px solid var(--bw-line); border-radius: var(--bw-radius);
-  background: #fff; color: var(--bw-ink); font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+.bw-head--center .bw-title { max-width: none; margin-inline: auto; }
+.bw-head--center .bw-lede { margin: .75rem auto 0; }
+.bw-head--split { display: grid; grid-template-columns: 1.1fr .9fr; gap: .75rem 3rem; align-items: end; }
+.bw-head--split .bw-lede { justify-self: end; max-width: 52ch; margin: 0; }
+@media (max-width: 75rem) {
+  .bw-head--split { grid-template-columns: 1fr; }
+  .bw-head--split .bw-lede { justify-self: start; }
 }
-.bw-badge > i { color: var(--bw-orange-600); font-size: 14px; }
-.bw-badge__logo { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; overflow: hidden; }
-.bw-badge__logo svg { width: 16px; height: 16px; }
-.bw-badge__logo img { width: 24px; height: 24px; object-fit: cover; }
-.bw-badge--lg { min-height: 46px; padding: 8px 14px; font-size: 15px; }
-.bw-badge--lg .bw-badge__logo { width: 28px; height: 28px; }
-.bw-badge--lg .bw-badge__logo svg { width: 19px; height: 19px; }
-.bw-badge--lg .bw-badge__logo img { width: 28px; height: 28px; }
-a.bw-badge:hover { border-color: var(--bw-orange); color: var(--bw-ink); }
-.bw-badges--on-dark .bw-badge { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .24); color: #fff; }
-.bw-badges--on-dark .bw-badge > i { color: var(--bw-orange); }
-.bw-badges--on-dark a.bw-badge:hover { border-color: #fff; color: #fff; background: rgba(255, 255, 255, .14); }
+
+/* Check list (brooklyn .checks) */
+.bw-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1rem; width: 100%; margin: 1.5rem 0; }
+.bw-checks li { display: flex; align-items: center; gap: .5rem; min-width: 0; color: var(--bw-navy); font-size: 1.125rem; font-weight: 500; white-space: nowrap; }
+.bw-checks svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Photo with a white caption chip (brooklyn .media-frame) */
+.bw-frame { position: relative; margin: 0; overflow: hidden; border-radius: var(--bw-radius); }
+.bw-frame img { width: 100%; height: 100%; object-fit: cover; }
+.bw-frame figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .5rem .875rem; border-radius: 4px; background: #fff; color: var(--bw-navy); font-size: .8125rem; font-weight: 700; }
 
 
-/* 9. Quote form card ------------------------------------------------------- */
-.bw-quote {
-  position: relative;
-  padding: 20px 22px 18px;
-  background: #fff; color: var(--bw-text);
-  border-radius: var(--bw-radius);
-  border-top: 6px solid var(--bw-orange);
-  box-shadow: var(--bw-shadow-lg);
+/* 8. Rating marks -----------------------------------------------------------
+   brooklyn .rating-mark: [logo] 5.0 ★★★★★ / GOOGLE RATING. No review counts. */
+.bw-stars { color: var(--bw-star); font-size: .875rem; letter-spacing: .05em; }
+.bw-rating {
+  display: inline-flex; align-items: center; gap: .625rem; padding: .5rem .875rem;
+  border: 1px solid var(--bw-line); border-radius: 10px; background: #fff; color: var(--bw-navy); line-height: 1.1;
 }
-.bw-quote--flat { border-top: 0; border-radius: 0; box-shadow: none; padding: 0; background: transparent; }
-.bw-quote__title { margin-bottom: 12px; font-size: 1.375rem; font-weight: 800; line-height: 1.2; color: var(--bw-ink); letter-spacing: -.015em; }
+.bw-rating__logo { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.bw-rating strong { font-size: 1.125rem; font-weight: 700; }
+.bw-rating small { display: block; margin-top: .15rem; color: var(--bw-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.bw-rating--dark { border-color: var(--bw-line-dark); background: rgba(255, 255, 255, .08); color: #fff; }
+.bw-rating--dark small { color: var(--bw-on-dark); }
 
-.bw-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
-.bw-field { display: grid; gap: 5px; min-width: 0; align-content: start; }
-.bw-field--full { grid-column: 1 / -1; }
-.bw-field__label { font-size: 13px; font-weight: 700; color: var(--bw-ink); line-height: 1.2; }
+
+/* 9. Quote form card (brooklyn .quote-card) -------------------------------- */
+.bw-quote { display: grid; gap: .875rem; padding: 1.25rem 1.25rem 1.375rem; border-radius: 14px; background: #fff; color: var(--bw-text); box-shadow: 0 20px 55px rgba(0, 21, 43, .12); }
+.bw-quote__title { padding-bottom: .75rem; border-bottom: 1px solid var(--bw-line); color: var(--bw-navy); font-size: 1.25rem; text-align: center; }
+.bw-form { display: grid; gap: .875rem; }
+.bw-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; align-items: start; }
+.bw-field { display: grid; gap: .3rem; min-width: 0; }
+.bw-field__label { color: var(--bw-navy); font-size: .6875rem; font-weight: 700; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
 .bw-field__input {
-  width: 100%; height: 44px; padding: 0 12px;
-  border: 1px solid var(--bw-line-strong); border-radius: var(--bw-radius-sm);
-  background: var(--bw-pale-2); color: var(--bw-ink); font-size: 15px;
-  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  width: 100%; min-height: 2.75rem; padding: .6rem .85rem;
+  border: 1px solid var(--bw-line); border-radius: 8px; background: var(--bw-field);
+  color: var(--bw-text); font: inherit; font-size: 1rem; font-weight: 500;
 }
-.bw-field__input::placeholder { color: #6B7380; }
-.bw-field__input:focus { outline: none; border-color: var(--bw-navy); background: #fff; box-shadow: 0 0 0 3px rgba(249, 115, 22, .25); }
-.bw-field__input--area { height: 6rem; min-height: 6rem; padding: 10px 12px; resize: vertical; line-height: 1.45; }
-.bw-field__input[aria-invalid="true"] { border-color: #C62828; background: #FFF7F7; }
-.bw-field__error { font-size: 12.5px; font-weight: 600; color: #B42318; line-height: 1.3; }
-.bw-form__submit { margin-top: 14px; }
-.bw-form__note {
-  display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 8px;
-  font-size: 13.5px; font-weight: 600; color: var(--bw-ink);
-}
-.bw-form__note i { color: var(--bw-orange-600); }
+.bw-field__input--area { min-height: 6rem; height: 6rem; resize: vertical; line-height: 1.45; }
+.bw-field__input::placeholder { color: #6B7480; font-size: .875rem; font-weight: 500; }
+.bw-field__input:focus { outline: 2px solid var(--bw-navy); outline-offset: 0; border-color: var(--bw-navy); background: #fff; }
+.bw-field__input[aria-invalid="true"] { border-color: #B42318; background: #FFF7F7; }
+.bw-field__error { color: #B42318; font-size: .8125rem; font-weight: 700; line-height: 1.3; }
+.bw-form__note { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: -.35rem; color: var(--bw-navy); font-size: .8125rem; line-height: 1.3; text-align: center; }
+.bw-form__note > svg { width: .875rem; height: .875rem; flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-.bw-quote__done { display: grid; justify-items: center; gap: 8px; padding: 24px 6px 14px; text-align: center; }
-.bw-quote__done-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--bw-orange-wash); color: var(--bw-orange-600); font-size: 28px; }
-.bw-quote__done-title { font-size: 1.3rem; font-weight: 800; color: var(--bw-ink); }
+.bw-quote__done { display: grid; justify-items: center; gap: .5rem; padding: 1.5rem .5rem 1rem; text-align: center; }
+.bw-quote__done:focus { outline: none; }
+.bw-quote__done-icon { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--bw-orange-wash); color: var(--bw-orange-600); }
+.bw-quote__done-icon svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bw-quote__done-title { color: var(--bw-navy); font-size: 1.3rem; font-weight: 700; }
 .bw-quote__done-text { max-width: 36ch; color: var(--bw-text); }
-.bw-quote__done-text a { font-weight: 700; white-space: nowrap; }
-@media (max-width: 479px) {
-  .bw-quote { padding: 18px 16px 16px; }
-  .bw-quote--flat { padding: 0; }
-  .bw-form__grid { gap: 9px 10px; }
-  .bw-field__input { padding: 0 10px; font-size: 14.5px; }
+.bw-quote__done-text a { color: var(--bw-orange-700); font-weight: 700; }
+@media (max-width: 40rem) {
+  .bw-form__row { gap: .65rem; }
+  .bw-field__input::placeholder { font-size: .8125rem; }
 }
-@media (max-width: 359px) { .bw-form__grid { grid-template-columns: 1fr; } }
+@media (max-width: 22rem) { .bw-form__row { grid-template-columns: 1fr; } }
 
 
-/* 10. Photo hero + page hero ----------------------------------------------
-   A full-bleed job photo under a navy overlay. Put img.bw-hero__bg first.
-   Home: .bw-hero--form (copy | quote card). Inner pages: .bw-pagehero. */
-.bw-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--bw-navy); color: #fff; }
-.bw-hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.bw-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(0, 31, 61, .95) 0%, rgba(0, 31, 61, .88) 36%, rgba(0, 31, 61, .62) 68%, rgba(0, 31, 61, .5) 100%);
+/* 10. Swipe rows on phones (brooklyn .slider) ------------------------------
+   Add .bw-slider to a card grid and put <p class="bw-swipe-hint"> after it. */
+.bw-swipe-hint { display: none; margin-top: .75rem; color: var(--bw-navy); font-size: .8125rem; text-align: center; }
+@media (max-width: 40rem) {
+  .bw-slider {
+    display: flex !important; gap: 1rem; margin-inline: calc(-1 * var(--bw-edge)); padding: 0 var(--bw-edge) .25rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bw-edge);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .bw-slider::-webkit-scrollbar { display: none; }
+  .bw-slider > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .bw-swipe-hint { display: block; }
 }
-.bw-hero__eyebrow {
-  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
-  padding: 6px 12px 6px 10px; border-radius: var(--bw-radius);
-  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22);
-  color: #fff; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; line-height: 1.2;
+
+
+/* 11. Service cards (brooklyn .service-card) ------------------------------- */
+.bw-svccards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, .75rem + 1vw, 1.5rem); }
+.bw-svccard { position: relative; display: grid; grid-template-columns: minmax(0, .39fr) minmax(0, .61fr); min-width: 0; min-height: 17rem; overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; cursor: pointer; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.bw-svccard:hover, .bw-svccard:focus-within { transform: translateY(-3px); border-color: var(--bw-line-strong); box-shadow: 0 16px 34px rgba(0, 31, 61, .1); }
+.bw-svccard:focus-within { outline: 3px solid var(--bw-orange); outline-offset: 3px; }
+.bw-svccard__media { position: relative; min-height: 0; overflow: hidden; background: var(--bw-navy); }
+.bw-svccard__media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgba(0, 21, 43, .2)); }
+.bw-svccard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.bw-svccard:hover .bw-svccard__media img { transform: scale(1.04); }
+.bw-svccard__body { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: clamp(1.25rem, 1rem + .75vw, 1.75rem); }
+.bw-svccard h3 { font-size: clamp(1.4rem, 1.15rem + .65vw, 1.7rem); letter-spacing: -.025em; }
+.bw-svccard__summary { color: var(--bw-text); font-size: .9375rem; line-height: 1.55; }
+.bw-svccard__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .65rem; width: 100%; margin-top: .2rem; padding-top: .7rem; border-top: 1px solid var(--bw-line); }
+.bw-svccard__points li { display: flex; align-items: center; gap: .45rem; min-width: 0; color: var(--bw-navy); font-size: .8125rem; font-weight: 600; line-height: 1.35; }
+.bw-svccard__points li::before { content: ""; width: .45rem; height: .45rem; flex: none; border-radius: 50%; background: var(--bw-orange); }
+.bw-svccard__link { display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 3rem; margin-top: auto; padding-top: .5rem; color: var(--bw-navy); font-size: .875rem; font-weight: 700; text-decoration: none; }
+.bw-svccard__link::after { content: ""; position: absolute; z-index: 2; inset: 0; }
+.bw-svccard__arrow { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; flex: none; border-radius: 4px; background: var(--bw-orange); color: #fff; transition: background-color .2s ease, transform .2s ease; }
+.bw-svccard__arrow svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.bw-svccard__link:hover .bw-svccard__arrow, .bw-svccard__link:focus-visible .bw-svccard__arrow { background: var(--bw-navy); transform: translateX(2px); }
+@media (max-width: 64rem) {
+  .bw-svccards { grid-template-columns: 1fr; }
+  .bw-svccard { min-height: 15rem; grid-template-columns: minmax(0, .3fr) minmax(0, .7fr); }
 }
-.bw-pulse { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--bw-orange); }
-.bw-pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--bw-orange); opacity: .6; animation: bw-pulse 1.8s ease-out infinite; }
-@keyframes bw-pulse { from { transform: scale(.6); opacity: .8; } to { transform: scale(1.8); opacity: 0; } }
-.bw-hero__title { color: #fff; font-size: clamp(2.1rem, 1.25rem + 2.7vw, 3.4rem); font-weight: 800; line-height: 1.06; letter-spacing: -.025em; }
-.bw-hero__title em { font-style: normal; color: var(--bw-orange); }
-.bw-hero__lede { margin-top: 14px; max-width: 34em; color: var(--bw-on-dark); font-size: clamp(1.02rem, .95rem + .3vw, 1.15rem); line-height: 1.55; }
-.bw-hero .bw-actions { margin-top: 22px; }
-.bw-hero .bw-badges { margin-top: 18px; }
+@media (max-width: 40rem) {
+  .bw-svccards.bw-slider > .bw-svccard { flex: 0 0 84%; grid-template-columns: 1fr; min-height: 0; }
+  .bw-svccard__media { aspect-ratio: 16 / 8; }
+  .bw-svccard__body { padding: 1.25rem; }
+}
+
+
+/* 12. Flat / shingle cards (brooklyn .roof-system) ------------------------- */
+.bw-roofsys-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.bw-roofsys { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--bw-line); border-radius: 10px; background: #fff; box-shadow: 0 10px 28px rgba(0, 31, 61, .05); }
+.bw-roofsys__media { position: relative; overflow: hidden; aspect-ratio: 16 / 7; background: var(--bw-navy); }
+.bw-roofsys__media::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0, 21, 43, .72)); }
+.bw-roofsys__media img { width: 100%; height: 100%; object-fit: cover; }
+.bw-roofsys__media span { position: absolute; z-index: 1; left: 1.5rem; bottom: 1rem; color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bw-roofsys__body { display: flex; flex-direction: column; flex: 1; gap: .75rem; padding: clamp(1.35rem, 1rem + 1.2vw, 2rem); }
+.bw-roofsys__type { color: var(--bw-orange-700); font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.bw-roofsys__body h3 { font-size: clamp(1.65rem, 1.25rem + 1vw, 2.2rem); letter-spacing: -.025em; }
+.bw-roofsys__body > p:not(.bw-roofsys__type) { max-width: 56ch; color: var(--bw-text); font-size: .98rem; }
+.bw-roofsys__body dl { display: grid; margin: .3rem 0 .4rem; border-top: 1px solid var(--bw-line); }
+.bw-roofsys__body dl div { display: grid; grid-template-columns: minmax(6.5rem, .32fr) minmax(0, .68fr); gap: .5rem; padding: .65rem 0; border-bottom: 1px solid var(--bw-line); }
+.bw-roofsys__body dt { color: var(--bw-navy); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.bw-roofsys__body dd { color: var(--bw-text); font-size: .9rem; }
+.bw-roofsys__body .bw-btn { align-self: flex-start; margin-top: auto; }
+@media (max-width: 48rem) { .bw-roofsys-grid { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) {
+  .bw-roofsys-grid.bw-slider > .bw-roofsys { flex: 0 0 86%; }
+  .bw-roofsys__media { aspect-ratio: 16 / 8; }
+  .bw-roofsys__body dl div { grid-template-columns: 1fr; gap: .15rem; }
+}
+
+
+
+/* Split CTA banner (ported from the approved Goldenberg Brooklyn About CTA):
+   navy card, copy on the left, a real crew photo on the right with a slanted
+   cut and an orange edge along the cut. Sits on a light section so it never
+   touches the navy footer. No patterns. */
+.bw-splitcta {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  border-radius: 8px; background: linear-gradient(130deg, var(--bw-navy-700) 0%, var(--bw-navy) 50%, var(--bw-navy-900) 100%);
+  box-shadow: var(--bw-shadow);
+}
+.bw-splitcta__copy { padding: clamp(22px, 1rem + 2vw, 40px); color: #fff; }
+.bw-splitcta__title { margin-top: .75rem; color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+.bw-splitcta__title em { font-style: normal; color: var(--bw-orange); }
+.bw-splitcta__text { margin-top: 10px; max-width: 52ch; color: var(--bw-on-dark); font-size: 1.0625rem; }
+.bw-splitcta .bw-actions { margin-top: 20px; }
+.bw-splitcta__badges { display: flex; flex-wrap: wrap; gap: .5rem; margin: 18px 0 0; padding: 0; list-style: none; }
+.bw-splitcta__icon { padding: .2rem; fill: none; stroke: var(--bw-orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-splitcta__photo { position: relative; overflow: hidden; margin: 0; min-height: 100%; }
+.bw-splitcta__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
+.bw-splitcta__photo::before {
+  content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  background: var(--bw-orange); clip-path: polygon(calc(16% - 9px) 0, 16% 0, 0 100%, -9px 100%);
+}
 @media (max-width: 959px) {
-  .bw-hero::before { background: linear-gradient(180deg, rgba(0, 31, 61, .92) 0%, rgba(0, 31, 61, .85) 50%, rgba(0, 31, 61, .8) 100%); }
+  .bw-splitcta { grid-template-columns: minmax(0, 1fr); }
+  .bw-splitcta__photo { order: -1; height: 220px; min-height: 0; }
+  .bw-splitcta__photo img { clip-path: none; }
+  .bw-splitcta__photo::before { inset: auto 0 0 0; height: 4px; clip-path: none; }
 }
 
-/* Hero with the quote form. 1440x630 fold holds the copy and the whole form. */
-.bw-hero--form { padding-block: 32px 36px; }
-.bw-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: clamp(32px, 4.5vw, 72px); align-items: center; }
-@media (max-width: 1239px) { .bw-hero__grid { grid-template-columns: minmax(0, 1fr) 410px; column-gap: 36px; } }
-@media (max-width: 959px) {
-  .bw-hero--form { padding-block: 22px 26px; }
-  .bw-hero__grid { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
-  .bw-hero__side { max-width: 640px; }
-}
-@media (max-width: 559px) {
-  .bw-hero__copy .bw-actions .bw-btn { flex: 1 1 100%; }
-  .bw-hero .bw-badges { gap: 6px; }
-  .bw-hero .bw-badge { min-height: 34px; padding: 5px 10px; font-size: 13px; }
-}
-
-/* Inner page hero: same photo + overlay, shorter, with breadcrumb. */
-.bw-pagehero { padding-block: clamp(1.75rem, 1.3rem + 2vw, 3rem); }
-.bw-pagehero .bw-hero__title { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3rem); }
-.bw-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; list-style: none; font-size: 13.5px; font-weight: 600; color: var(--bw-on-dark); }
-.bw-crumbs li { display: inline-flex; align-items: center; gap: 6px; }
-.bw-crumbs li + li::before { content: "/"; color: rgba(255, 255, 255, .5); }
-.bw-crumbs a { color: #fff; }
-.bw-crumbs a:hover { color: var(--bw-orange); }
+/* 13. CTA band with a photo (brooklyn .cta-band) --------------------------- */
+.bw-ctaband { position: relative; isolation: isolate; overflow: hidden; background: var(--bw-navy-900); color: #fff; }
+.bw-ctaband__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.bw-ctaband::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 31, 61, .82); }
+.bw-ctaband__inner { display: grid; justify-items: center; padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem); text-align: center; }
+.bw-ctaband__title { max-width: 22ch; margin-top: .25rem; color: #fff; font-size: clamp(2.125rem, 1.35rem + 2.6vw, 4rem); line-height: 1.12; letter-spacing: -.02em; }
+.bw-ctaband__text { max-width: 62ch; margin-top: .75rem; color: var(--bw-on-dark); font-size: 1.0625rem; }
+.bw-ctaband__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2.5rem; }
+.bw-ctaband__note { display: flex; flex-wrap: wrap; justify-content: center; gap: .375rem 1rem; margin-top: 2rem; color: var(--bw-on-dark); font-size: clamp(.75rem, .71rem + .16vw, .8125rem); letter-spacing: .1em; text-transform: uppercase; }
+.bw-ctaband__note li + li::before { content: "\00B7"; margin-right: 1rem; }
 
 
-/* 11. Cards ---------------------------------------------------------------- */
-/* 11a. Service card: navy icon tile, title, text, "Learn more" link.
-   An orange bar grows along the top on hover. */
-.bw-svc {
-  position: relative; display: flex; flex-direction: column; gap: 8px;
-  padding: 20px 18px 16px; overflow: hidden;
-  background: #fff; border: 1px solid var(--bw-line); border-radius: var(--bw-radius);
-  box-shadow: var(--bw-shadow-sm);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-}
-.bw-svc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--bw-orange); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-.bw-svc:hover { transform: translateY(-3px); box-shadow: var(--bw-shadow); border-color: var(--bw-line-strong); }
-.bw-svc:hover::before { transform: scaleX(1); }
-.bw-svc__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
-.bw-svc__icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: var(--bw-radius); background: var(--bw-navy); color: var(--bw-orange); font-size: 19px; }
-.bw-svc__num { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--bw-line-strong); }
-.bw-svc__title { font-size: 1.1rem; font-weight: 800; line-height: 1.25; color: var(--bw-ink); }
-.bw-svc__text { font-size: 15px; line-height: 1.55; color: var(--bw-text); }
-.bw-svc__more { margin-top: auto; padding-top: 6px; font-size: 14.5px; }
-/* Dark variant (e.g. emergency) */
-.bw-svc--dark { background: var(--bw-navy); border-color: var(--bw-navy); }
-.bw-svc--dark .bw-svc__icon { background: var(--bw-orange); color: var(--bw-ink); }
-.bw-svc--dark .bw-svc__title { color: #fff; }
-.bw-svc--dark .bw-svc__text { color: var(--bw-on-dark); }
-.bw-svc--dark .bw-svc__num { color: rgba(255, 255, 255, .35); }
-.bw-svc--dark .bw-link { color: var(--bw-orange-300); }
-.bw-svc--dark .bw-link:hover { color: #fff; }
-
-/* 11b. Photo card: real job photo, navy fade, white text on top */
-.bw-pcard { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 240px; padding: 20px; overflow: hidden; border-radius: var(--bw-radius); background: var(--bw-navy); color: #fff; }
-.bw-pcard__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.bw-pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0, 21, 43, .95) 0%, rgba(0, 21, 43, .7) 48%, rgba(0, 21, 43, .1) 100%); }
-.bw-pcard:hover .bw-pcard__img { transform: scale(1.04); }
-.bw-pcard__tag { align-self: flex-start; padding: 3px 8px; border-radius: var(--bw-radius-sm); background: var(--bw-orange); color: var(--bw-on-orange); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
-.bw-pcard__title { color: #fff; font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
-.bw-pcard__text { color: var(--bw-on-dark); font-size: 15px; line-height: 1.5; max-width: 46ch; }
-.bw-pcard .bw-link { color: var(--bw-orange-300); }
-.bw-pcard .bw-link:hover { color: #fff; }
-
-/* 11c. Call card: orange-tinted prompt with a call button */
-.bw-callcard { display: flex; flex-direction: column; gap: 8px; padding: 20px 18px; border-radius: var(--bw-radius); background: var(--bw-orange-wash); border: 1px solid var(--bw-orange-soft); }
-.bw-callcard__title { font-size: 1.1rem; font-weight: 800; color: var(--bw-ink); line-height: 1.25; }
-.bw-callcard__text { font-size: 15px; color: var(--bw-text); }
-.bw-callcard .bw-btn { margin-top: auto; }
-
-
-/* 12. Reviews: Trustindex slot + fallback card ----------------------------- */
-/* About 18rem tall from the start so the page does not jump when the widget loads.
-   Once the widget renders, the fallback card hides. */
-.bw-ti-slot { display: flex; flex-direction: column; justify-content: center; min-height: 18rem; }
-.bw-ti-slot:has([class*="ti-widget"]) { justify-content: flex-start; }
-.bw-ti-slot:has([class*="ti-widget"]) .bw-gcard { display: none; }
-.bw-gcard {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 22px;
-  padding: 20px 22px; background: #fff;
-  border: 1px solid var(--bw-line); border-left: 6px solid var(--bw-orange); border-radius: var(--bw-radius);
-  box-shadow: var(--bw-shadow-sm);
-}
-.bw-gcard__logo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 1px solid var(--bw-line); }
-.bw-gcard__logo svg { width: 34px; height: 34px; }
-.bw-gcard__title { font-size: 1.2rem; font-weight: 800; color: var(--bw-ink); line-height: 1.25; }
-.bw-gcard__text { margin-top: 4px; font-size: 15px; color: var(--bw-text); }
-@media (max-width: 759px) {
-  .bw-gcard { grid-template-columns: auto minmax(0, 1fr); padding: 18px 16px; }
-  .bw-gcard__logo { width: 52px; height: 52px; }
-  .bw-gcard__logo svg { width: 28px; height: 28px; }
-  .bw-gcard .bw-btn { grid-column: 1 / -1; }
-}
-
-
-/* 13. FAQ accordion (details[name] = one open at a time) ------------------ */
-.bw-faq { display: grid; gap: 10px; }
-.bw-faq__item { background: #fff; border: 1px solid var(--bw-line); border-radius: var(--bw-radius); transition: border-color .2s ease, box-shadow .2s ease; }
-.bw-faq__item[open] { border-color: var(--bw-line-strong); box-shadow: inset 4px 0 0 var(--bw-orange), var(--bw-shadow-sm); }
-.bw-faq__q {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 14px 16px 14px 18px; cursor: pointer; list-style: none;
-  color: var(--bw-ink); font-size: 1.05rem; font-weight: 700; line-height: 1.4;
-}
-.bw-faq__q::-webkit-details-marker { display: none; }
-.bw-faq__q:hover { color: var(--bw-orange-700); }
-.bw-faq__icon { position: relative; flex: none; width: 30px; height: 30px; border-radius: var(--bw-radius-sm); background: var(--bw-orange-wash); border: 1px solid var(--bw-orange-soft); transition: background-color .2s ease; }
-.bw-faq__icon::before, .bw-faq__icon::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2.5px; border-radius: 2px;
-  background: var(--bw-orange-700); transform: translate(-50%, -50%);
-}
-.bw-faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
-.bw-faq__item[open] .bw-faq__icon { background: var(--bw-navy); border-color: var(--bw-navy); }
-.bw-faq__item[open] .bw-faq__icon::before, .bw-faq__item[open] .bw-faq__icon::after { background: #fff; }
-.bw-faq__item[open] .bw-faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
-.bw-faq__a { padding: 0 18px 16px; color: var(--bw-text); font-size: 15.5px; line-height: 1.65; }
-.bw-faq__a p + p { margin-top: 8px; }
-
-
-/* 14. Process steps --------------------------------------------------------
-   House-shaped orange numbers (the logo's roof) on a dashed line,
-   each step in a white card. Vertical timeline on phones. */
-.bw-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bw-gap); list-style: none; }
-.bw-steps::before { content: ""; position: absolute; left: 28px; right: 28px; top: 31px; border-top: 2px dashed var(--bw-line-strong); }
-.bw-step { position: relative; display: grid; align-content: start; gap: 12px; }
-.bw-step__num {
-  position: relative; display: grid; place-items: center; width: 56px; height: 60px; padding-top: 12px;
-  background: var(--bw-orange); color: var(--bw-on-orange); font-size: 20px; font-weight: 800; line-height: 1;
-  clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
-}
-.bw-step__body { display: grid; gap: 6px; height: 100%; padding: 16px 18px 18px; background: #fff; border: 1px solid var(--bw-line); border-radius: var(--bw-radius); }
-.bw-step__tag { justify-self: start; padding: 3px 8px; border-radius: var(--bw-radius-sm); background: var(--bw-orange-wash); color: var(--bw-orange-700); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
-.bw-step__title { font-size: 1.1rem; font-weight: 800; color: var(--bw-ink); line-height: 1.3; }
-.bw-step__text { font-size: 15px; line-height: 1.55; color: var(--bw-text); }
-@media (max-width: 959px) {
-  .bw-steps { grid-template-columns: 1fr; gap: 12px; }
-  .bw-steps::before { left: 27px; right: auto; top: 30px; bottom: 30px; border-top: 0; border-left: 2px dashed var(--bw-line-strong); }
-  .bw-step { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; }
-}
-
-
-/* 15. Photo banner with a centred quote ------------------------------------ */
+/* 14. Photo banner, centred (bronx .nb-banner) ----------------------------- */
 .bw-banner {
   position: relative; isolation: isolate; overflow: hidden;
-  display: grid; align-items: center; min-height: clamp(360px, 24vw + 120px, 460px);
-  padding-block: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem); color: #fff; text-align: center; background: var(--bw-navy);
+  display: grid; place-items: center; min-height: clamp(340px, 20vw + 150px, 440px);
+  padding-block: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); background: var(--bw-navy-900); color: #fff; text-align: center;
 }
-.bw-banner__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.bw-banner__img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .bw-banner::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(0, 31, 61, .66) 0%, rgba(0, 21, 43, .8) 75%);
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 21, 43, .58) 0%, rgba(0, 21, 43, .8) 75%), linear-gradient(rgba(0, 21, 43, .35), rgba(0, 21, 43, .35));
 }
-.bw-banner__inner { display: grid; justify-items: center; }
-.bw-banner__mark { color: var(--bw-orange); font-size: clamp(2rem, 1.6rem + 1.4vw, 2.9rem); line-height: 1; }
-.bw-banner__quote {
-  max-width: 22em; margin-top: 14px; color: #fff;
-  font-size: clamp(1.7rem, 1.05rem + 2.6vw, 3.2rem); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance;
-}
-.bw-banner__quote em { font-style: normal; color: var(--bw-orange); }
-.bw-banner__cite {
-  display: block; margin-top: 18px;
-  color: var(--bw-orange-300); font-size: 13px; font-weight: 800; font-style: normal; letter-spacing: .16em; text-transform: uppercase;
-}
-.bw-banner__text { max-width: 50ch; margin-top: 14px; color: var(--bw-on-dark); font-size: 1.1rem; text-wrap: balance; }
-.bw-banner .bw-actions { margin-top: 24px; }
-.bw-banner .bw-eyebrow { color: var(--bw-orange-300); }
+.bw-banner__inner { display: grid; justify-items: center; gap: .85rem; max-width: 52rem; }
+.bw-banner .bw-eyebrow { margin: 0; }
+.bw-banner__title { color: #fff; font-size: clamp(1.85rem, 1.25rem + 2vw, 2.85rem); font-weight: 800; line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; }
+.bw-banner__title .bw-accent { white-space: nowrap; }
+.bw-banner__text { max-width: 44ch; color: var(--bw-on-dark); font-size: clamp(1rem, .94rem + .35vw, 1.16rem); line-height: 1.55; }
+.bw-banner .bw-actions { margin-top: .4rem; }
 
 
-/* 16. Map, chips, contact list, check list -------------------------------- */
-/* Business-name embed; 380-420px tall so Google's place card shows. */
-.bw-map { position: relative; overflow: hidden; height: 420px; border-radius: var(--bw-radius); border: 1px solid var(--bw-line); background: var(--bw-pale); }
-.bw-map iframe { width: 100%; height: 100%; border: 0; }
-.bw-map__link {
-  position: absolute; right: 12px; bottom: 12px; z-index: 1;
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
-  border-radius: var(--bw-radius-sm); background: #fff; color: var(--bw-navy);
-  font-size: 13.5px; font-weight: 700; box-shadow: var(--bw-shadow);
+/* 15. Building type cards (brooklyn .bk-types) ----------------------------- */
+.bw-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.bw-types__card { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; min-width: 0; padding: 1.35rem 1.5rem 1.5rem; border: 1px solid var(--bw-line); border-top: 3px solid var(--bw-orange); border-radius: 8px; background: #fff; }
+.bw-types__card .bw-iconbox { margin-bottom: .25rem; }
+.bw-types__tag { color: var(--bw-orange-700); font-size: .75rem; font-weight: 700; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+.bw-types__title { font-size: clamp(1.2rem, 1.05rem + .4vw, 1.4rem); letter-spacing: -.015em; }
+.bw-types__text { color: var(--bw-text); font-size: .9375rem; line-height: 1.55; }
+@media (max-width: 75rem) { .bw-types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* 16. Areas panel (brooklyn .areas) ---------------------------------------- */
+.bw-areas { overflow: hidden; border: 1px solid var(--bw-line); border-radius: 10px; background: #fff; }
+.bw-areas__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding: 1.25rem; }
+.bw-areas__item { display: flex; align-items: center; gap: .65rem; min-height: 3.2rem; padding: .65rem .75rem; border-radius: 5px; background: #F3F6F9; color: var(--bw-navy); font-size: .94rem; font-weight: 700; line-height: 1.25; }
+.bw-areas__item svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2; }
+.bw-areas__item small { display: block; color: var(--bw-text); font-size: .78rem; font-weight: 500; }
+.bw-areas__item--main { background: var(--bw-orange-wash); box-shadow: inset 3px 0 0 var(--bw-orange); }
+.bw-areas .bw-swipe-hint { margin: 0; padding-bottom: .75rem; }
+.bw-areas__bar { display: flex; align-items: center; justify-content: center; padding: .85rem 2rem; background: var(--bw-navy); }
+.bw-areas__bar .bw-btn { --h: #fff; --h-ink: var(--bw-navy); min-height: 2.75rem; }
+@media (max-width: 48rem) { .bw-areas__list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .75rem; } }
+@media (max-width: 40rem) {
+  .bw-areas__list.bw-slider { margin-inline: 0; padding: .75rem; gap: .6rem; scroll-padding-inline: .75rem; }
+  .bw-areas__list.bw-slider > .bw-areas__item { flex: 0 0 62%; }
+  .bw-areas__bar { padding: .85rem 1rem; }
+  .bw-areas__bar .bw-btn { width: 100%; }
 }
-.bw-map__link:hover { color: var(--bw-orange-700); }
-@media (max-width: 559px) { .bw-map { height: 380px; } }
 
-.bw-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.bw-chip {
-  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
-  border-radius: var(--bw-radius); background: #fff; border: 1px solid var(--bw-line-strong);
-  color: var(--bw-ink); font-size: 14.5px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+
+/* 17. FAQ: navy intro card + one-at-a-time list (brooklyn .faq) ------------
+   <div class="bw-faq__list" data-accordion> holds <details name="...">. */
+.bw-faq { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(1rem, 1rem + 2vw, 3rem); align-items: start; }
+.bw-faq__intro { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: 8px; background: var(--bw-navy); color: #fff; }
+.bw-faq__intro .bw-title { color: #fff; }
+.bw-faq__intro .bw-lede { margin-top: 1rem; color: #fff; font-size: 1rem; }
+.bw-faq__intro .bw-btn { --h: #fff; --h-ink: var(--bw-navy); margin-top: 1.5rem; }
+.bw-faq__list { display: grid; gap: .7rem; }
+.bw-faq__list details { overflow: hidden; border: 1px solid var(--bw-line); border-radius: 7px; background: #fff; }
+.bw-faq__list details[open] { border-color: var(--bw-line-strong); box-shadow: 0 8px 25px rgba(0, 31, 61, .07); }
+.bw-faq__list summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .9rem 1.2rem; cursor: pointer; list-style: none; color: var(--bw-navy); font-size: 1rem; font-weight: 700; }
+.bw-faq__list summary::-webkit-details-marker { display: none; }
+.bw-faq__list summary::after { content: "+"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bw-sky); color: var(--bw-navy); font-size: 1.3rem; line-height: 1; }
+.bw-faq__list details[open] summary::after { content: "\2212"; background: var(--bw-navy); color: #fff; }
+.bw-faq__list summary:hover { color: var(--bw-orange-700); }
+.bw-faq__list details p { padding: 0 3.5rem 1.25rem 1.2rem; color: var(--bw-text); font-size: .94rem; }
+.bw-faq__list details a { color: var(--bw-orange-700); font-weight: 700; }
+@media (max-width: 60rem) { .bw-faq { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) { .bw-faq__list details p { padding-right: 1.2rem; } }
+
+
+/* 18. Reviews (brooklyn .bk-reviews) + Trustindex fallback ------------------
+   The Trustindex widget only draws on the real domain. Until it does, the
+   "Read our Google reviews" card shows; it hides once the widget renders. */
+.bw-reviews { border-top: 1px solid var(--bw-line); }
+.bw-reviews__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; margin-bottom: 1rem; }
+.bw-reviews__head .bw-title { max-width: none; }
+.bw-reviews__badges { display: flex; flex-wrap: wrap; gap: .6rem; }
+.bw-reviews__badges .bw-rating { padding: .45rem .9rem .45rem .6rem; }
+.bw-ti-slot { display: flex; flex-direction: column; justify-content: center; min-height: 12rem; }
+.bw-ti-slot:has([class*="ti-widget"]) { justify-content: flex-start; }
+.bw-ti-slot:has([class*="ti-widget"]) .bw-gcard { display: none; }
+.bw-gcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--bw-line); border-left: 4px solid var(--bw-orange); border-radius: 8px; background: #fff; }
+.bw-gcard__logo { display: grid; place-items: center; width: 4rem; height: 4rem; border: 1px solid var(--bw-line); border-radius: 50%; background: #fff; }
+.bw-gcard__logo svg { width: 2.1rem; height: 2.1rem; }
+.bw-gcard__title { color: var(--bw-navy); font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.bw-gcard__title .bw-stars { font-size: 1rem; }
+.bw-gcard__text { margin-top: .25rem; color: var(--bw-text); font-size: .9688rem; }
+@media (max-width: 48rem) {
+  .bw-reviews__head { grid-template-columns: minmax(0, 1fr); }
+  .bw-gcard { grid-template-columns: auto minmax(0, 1fr); padding: 1.1rem 1rem; }
+  .bw-gcard__logo { width: 3.25rem; height: 3.25rem; }
+  .bw-gcard .bw-btn { grid-column: 1 / -1; }
 }
-.bw-chip::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 2px; background: var(--bw-orange); }
-.bw-chip--main { padding: 9px 16px; background: var(--bw-navy); border-color: var(--bw-navy); color: #fff; font-size: 16px; font-weight: 700; }
+@media (max-width: 40rem) { .bw-reviews__badges .bw-rating { flex: 1 1 9.5rem; justify-content: center; } }
 
-.bw-contact-list { display: grid; gap: 8px; list-style: none; }
-.bw-contact-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
-.bw-contact-list__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--bw-radius); background: var(--bw-navy); color: var(--bw-orange); font-size: 15px; }
-.bw-contact-list small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--bw-muted); line-height: 1.3; }
-.bw-contact-list strong, .bw-contact-list a { display: block; color: var(--bw-ink); font-size: 16px; font-weight: 700; line-height: 1.35; }
-.bw-contact-list a:hover { color: var(--bw-orange-700); }
-.bw-on-dark .bw-contact-list__icon { background: var(--bw-orange); color: var(--bw-on-orange); }
-.bw-on-dark .bw-contact-list small { color: var(--bw-orange-300); }
-.bw-on-dark .bw-contact-list strong, .bw-on-dark .bw-contact-list a { color: #fff; }
-.bw-on-dark .bw-contact-list a:hover { color: var(--bw-orange-300); }
 
-.bw-checks { display: grid; gap: 9px; list-style: none; }
-.bw-checks li { position: relative; padding-left: 32px; color: var(--bw-ink); font-weight: 600; line-height: 1.4; }
-.bw-checks li::before {
-  content: "\f00c"; position: absolute; left: 0; top: -1px;
-  display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--bw-radius-sm);
-  background: var(--bw-orange); color: var(--bw-on-orange);
-  font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 11px;
+/* 19. Contact: navy details + map | form card (brooklyn .contact--compact) - */
+.bw-contact__inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.25rem; align-items: stretch; }
+.bw-contact__location { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; }
+.bw-contact__details { padding: 1.1rem clamp(1.5rem, 1.1rem + 1vw, 2rem); background: var(--bw-navy); color: #fff; }
+.bw-contact__details h2 { margin-bottom: .4rem; color: #fff; font-size: 1.75rem; }
+.bw-contact__info { display: grid; }
+.bw-contact__info > a, .bw-contact__info > div { display: flex; align-items: center; gap: .875rem; min-height: 2.75rem; padding: .35rem 0; border-top: 1px solid var(--bw-line-dark); color: var(--bw-on-dark); font-size: .9375rem; line-height: 1.45; text-decoration: none; }
+.bw-contact__info a:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.bw-contact__info svg { width: 2.1rem; height: 2.1rem; flex: none; padding: .5rem; border-radius: 50%; background: #fff; fill: none; stroke: var(--bw-orange-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-contact__phone span { color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+/* Business-name map, 380px+ so Google's place card (name, stars, address) shows. */
+.bw-contact__map { position: relative; flex: 1; min-height: 23.75rem; background: #D9E2ED; }
+.bw-contact__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.bw-quote--contact { display: flex; flex-direction: column; gap: .875rem; height: 100%; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border: 1px solid var(--bw-line); border-radius: 8px; box-shadow: 0 14px 40px rgba(0, 31, 61, .08); }
+.bw-quote--contact .bw-quote__title { padding: 0 0 .85rem; font-size: clamp(1.4rem, 1.2rem + .5vw, 1.65rem); }
+/* The map column sets the row height (380px map); the message box grows to
+   fill the form card so neither card carries dead space. */
+.bw-quote--contact .bw-form { flex: 1; display: flex; flex-direction: column; }
+.bw-quote--contact .bw-field--grow { flex: 1; grid-template-rows: auto minmax(6rem, 1fr) auto; }
+.bw-quote--contact .bw-field--grow .bw-field__input--area { height: 100%; }
+@media (max-width: 48rem) {
+  .bw-contact__inner { grid-template-columns: 1fr; }
+  .bw-contact__details { padding: 1.5rem; }
+  .bw-contact__details h2 { margin-bottom: 1rem; font-size: 1.625rem; }
+  .bw-contact__info > a, .bw-contact__info > div { min-height: 3.2rem; padding: .7rem 0; }
+  .bw-contact__map { flex: none; height: 23.75rem; }
 }
-.bw-on-dark .bw-checks li { color: #fff; }
 
 
-/* 17. Footer --------------------------------------------------------------- */
-.bw-footer { background: var(--bw-navy); color: var(--bw-on-dark); border-top: 4px solid var(--bw-orange); font-size: 15px; }
-.bw-footer__top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr) minmax(0, .75fr) minmax(0, 1.1fr); gap: 32px; padding-block: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); }
-.bw-footer__brand { display: grid; justify-items: start; align-content: start; gap: 14px; }
-.bw-footer__logo { display: inline-grid; place-items: center; padding: 8px; border-radius: var(--bw-radius); background: #fff; line-height: 0; }   /* white chip */
-.bw-footer__logo img { width: auto; height: 84px; }
-.bw-footer__about { max-width: 42ch; line-height: 1.6; color: var(--bw-on-dark); }
-.bw-footer__head { position: relative; margin-bottom: 14px; padding-bottom: 10px; color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 0; }
-.bw-footer__head::after { content: ""; position: absolute; left: 0; bottom: 0; width: 26px; height: 3px; border-radius: 2px; background: var(--bw-orange); }
-.bw-footer__links { display: grid; gap: 8px; list-style: none; }
-.bw-footer__links a { color: var(--bw-on-dark); font-weight: 500; }
-.bw-footer__links a:hover { color: var(--bw-orange-300); }
-.bw-footer__contact { display: grid; gap: 12px; list-style: none; }
-.bw-footer__contact li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
-.bw-footer__icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--bw-radius-sm); background: var(--bw-orange); color: var(--bw-on-orange); font-size: 14px; }
-.bw-footer__contact small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--bw-orange-300); line-height: 1.3; }
-.bw-footer__contact a, .bw-footer__contact strong { color: #fff; font-weight: 700; line-height: 1.4; }
-.bw-footer__contact a:hover { color: var(--bw-orange-300); }
-.bw-footer__social { display: flex; gap: 8px; margin-top: 16px; list-style: none; }
-.bw-footer__social a {
-  display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--bw-radius-sm);
-  border: 1px solid rgba(255, 255, 255, .24); color: #fff; font-size: 15px;
+/* 20. Inner page hero + breadcrumb (brooklyn-projects/-faqs/-blog .bk-phero)
+   Not used on the homepage; ready for the inner pages. */
+.bw-phero {
+  padding-block: 1.5rem;
+  background-color: var(--bw-navy-900);
+  background-image: linear-gradient(90deg, var(--bw-navy-900) 0%, #0B3361 100%);
+  color: #fff;
 }
-.bw-footer__social a:hover { background: var(--bw-orange); border-color: var(--bw-orange); color: var(--bw-on-orange); }
-.bw-footer__base { border-top: 1px solid rgba(255, 255, 255, .12); background: var(--bw-navy-900); }
-.bw-footer__base-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; font-size: 13.5px; }
-.bw-footer__base .bw-badge { min-height: 34px; padding: 4px 10px; font-size: 13px; }
-@media (max-width: 1023px) {
-  .bw-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+.bw-phero h1 { margin-top: .6rem; color: #fff; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.875rem); line-height: 1.15; letter-spacing: -.03em; }
+.bw-phero__lede { max-width: 80ch; margin-top: .5rem; color: var(--bw-on-dark); font-size: 1.125rem; }
+.bw-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; color: var(--bw-on-dark); font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.bw-crumbs li + li::before { content: "/"; margin-right: .5rem; color: rgba(255, 255, 255, .45); }
+.bw-crumbs a { color: #fff; text-decoration: none; }
+.bw-crumbs a:hover, .bw-crumbs a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 40rem) {
+  .bw-phero { padding-block: 1.25rem; background-size: 70% 100%, 100% 100%; }
+  .bw-phero__lede { font-size: 1rem; }
+}
+
+
+/* 21. Footer (brooklyn .bkf, navy) ------------------------------------------ */
+.bw-footer { border-top: 4px solid var(--bw-orange); background: var(--bw-navy-900); color: var(--bw-on-dark); font-size: 1rem; }
+.bw-footer a { text-decoration: none; }
+.bw-footer__top { display: grid; grid-template-columns: minmax(0, 2.6fr) repeat(3, minmax(max-content, 1fr)); gap: 2rem clamp(1.5rem, 1rem + 2vw, 2.85rem); padding-block: 1.5rem .75rem; }
+.bw-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; min-width: 0; }
+.bw-footer__logo { display: inline-flex; padding: .4rem; border-radius: 6px; background: #fff; line-height: 0; }   /* white chip */
+.bw-footer__logo img { width: auto; height: 4.75rem; }
+.bw-footer__about { max-width: 52ch; color: var(--bw-on-dark); font-size: .9375rem; line-height: 1.7; }
+.bw-footer__cta { --h: #fff; --h-ink: var(--bw-navy); margin-top: .25rem; min-height: 3.1rem; padding: .65rem 1.4rem; font-size: 1rem; }
+.bw-footer__col { min-width: 0; }
+.bw-footer .bw-footer__heading { color: var(--bw-orange-300); font-size: 1rem; font-weight: 700; line-height: 1.6; letter-spacing: .01em; }
+.bw-footer__links { display: grid; gap: 2px; margin-top: 1rem; }
+.bw-footer__links a { display: inline-block; padding: .5rem 0; color: var(--bw-on-dark); font-size: .9375rem; line-height: 1.4; }
+.bw-footer__links a:hover, .bw-footer__links a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+
+.bw-footer__contactbar { border-top: 1px solid rgba(255, 255, 255, .12); }
+.bw-footer__midrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding-block: .75rem; }
+.bw-footer__badges { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.bw-footer__badges li { display: flex; align-items: center; gap: .5rem; }
+.bw-footer__rating svg { width: 2rem; height: 2rem; flex: none; }
+.bw-footer__score { display: inline-flex; flex-wrap: nowrap; align-items: baseline; gap: 0 .35rem; color: #fff; white-space: nowrap; }
+.bw-footer__score strong { color: #fff; font-size: 1.125rem; font-weight: 700; }
+.bw-footer__score:hover .bw-footer__source { text-decoration: underline; text-underline-offset: .2em; }
+.bw-footer__star { color: #FFC02E; font-size: 1.125rem; line-height: 1; }
+.bw-footer .bw-footer__source { font-size: 1rem; }
+.bw-footer__yelp img { width: 2.625rem; height: 2.625rem; object-fit: contain; }
+.bw-footer__licensed { gap: .6rem; color: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.25; }
+.bw-footer__shield { display: flex; align-items: center; justify-content: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #fff; }
+.bw-footer__shield svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--bw-orange-600); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bw-footer__contacts { display: grid; grid-auto-flow: column; justify-content: end; gap: 1.5rem; }
+.bw-footer__contacts li { display: grid; grid-template-columns: 2.5rem auto; align-items: start; gap: 1rem; }
+.bw-footer__icon { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bw-orange); color: var(--bw-ink); }
+.bw-footer__icon svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-footer__label { color: var(--bw-orange-300); font-size: .8125rem; letter-spacing: .14em; line-height: 1.6; text-transform: uppercase; }
+.bw-footer__value { margin-top: .25rem; color: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.45; }
+.bw-footer__value a { color: #fff; }
+.bw-footer__value a:hover, .bw-footer__value a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+
+.bw-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: .5rem .75rem; }
+.bw-footer__socials { display: flex; flex-wrap: wrap; gap: .25rem; margin-right: auto; }
+.bw-footer__socials a, .bw-footer__totop { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255, 255, 255, .18); border-radius: 3px; color: #fff; transition: background-color .15s, border-color .15s, color .15s; }
+.bw-footer__socials a:hover, .bw-footer__socials a:focus-visible, .bw-footer__totop:hover, .bw-footer__totop:focus-visible { background: var(--bw-orange); border-color: var(--bw-orange); color: var(--bw-ink); }
+.bw-footer__socials svg, .bw-footer__totop svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bw-footer__socials .bw-footer__fb { width: 1.15rem; height: 1.15rem; fill: currentColor; stroke: none; }
+.bw-footer__totop { margin-left: .75rem; border-color: rgba(255, 255, 255, .22); }
+.bw-footer__copy { margin-left: auto; color: var(--bw-on-dark); font-size: .875rem; line-height: 1.6; }
+
+@media (max-width: 64rem) {
+  .bw-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bw-footer__brand { grid-column: 1 / -1; }
+  .bw-footer__about { max-width: 62ch; }
 }
-@media (max-width: 559px) {
-  .bw-footer__top { gap: 22px 16px; }
-  .bw-footer__contactcol { grid-column: 1 / -1; }
-  .bw-footer__logo img { height: 72px; }
-  .bw-footer__base-inner { justify-content: center; text-align: center; }
-  .bw-footer__base .bw-badges { justify-content: center; }
+@media (max-width: 48rem) {
+  .bw-footer__contacts { grid-auto-flow: row; justify-content: start; gap: 1rem; }
+  .bw-footer__copy { margin-left: 0; }
+}
+@media (max-width: 40rem) {
+  .bw-footer__top { gap: 1.75rem .75rem; padding-top: 1.25rem; }
+  .bw-footer__logo img { height: 4rem; }
+  .bw-footer__links { margin-top: .75rem; }
+  /* Column heads become orange tags so they stand apart from the links. */
+  .bw-footer .bw-footer__heading { display: inline-block; padding: .2rem .5rem; border-radius: 4px; background: var(--bw-orange); color: var(--bw-ink); font-size: .8125rem; letter-spacing: 0; white-space: nowrap; }
+  .bw-footer__midrow { flex-direction: column; align-items: flex-start; gap: 1rem; padding-block: 1rem; }
+  .bw-footer__badges { flex-wrap: nowrap; justify-content: space-between; width: 100%; gap: .5rem; }
+  .bw-footer__badges li { gap: .45rem; }
+  .bw-footer__yelp img { width: 2.75rem; height: 2.75rem; }
+  .bw-footer__shield { width: 2rem; height: 2rem; }
+  .bw-footer__licensed { margin-left: auto; font-size: .875rem; }
+  .bw-footer__licensed > span:last-child { max-width: 5.5rem; }
+  .bw-footer__bottom { padding-block: .25rem 1rem; }
+  .bw-footer__socials, .bw-footer__copy { flex-basis: 100%; }
+  .bw-footer__totop { margin-left: auto; }
 }
 
 
-/* Phone-wide adjustments -------------------------------------------------- */
-@media (max-width: 759px) {
-  .bw-grid--3, .bw-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 559px) {
-  .bw-grid--2, .bw-grid--3, .bw-grid--4 { grid-template-columns: 1fr; }
-  .bw-actions > .bw-btn { flex: 1 1 auto; }
-}
-
+/* 22. Reduced motion -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .bw-btn { transition: none; }
+  .bw-btn::before { display: none; }
+  .bw-btn:hover, .bw-btn:focus-visible { background: var(--h); }
+  .bw-svccard, .bw-svccard__media img, .bw-svccard__arrow, .bw-drop__all svg { transition: none; }
+  .bw-svccard:hover, .bw-svccard:focus-within, .bw-svccard:hover .bw-svccard__media img { transform: none; }
 }

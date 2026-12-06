@@ -10,8 +10,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bushwick Roofing">
-  <meta property="og:title" content="Bushwick Roofing | Bushwick's Roofers, On Call Around the Clock">
-  <meta property="og:description" content="Roof repairs, replacements, and leak calls, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods. Licensed &amp; insured, open 24/7, free estimates.">
+  <meta property="og:title" content="Bushwick Roofing | Roofing Contractor in Bushwick, Brooklyn">
+  <meta property="og:description" content="Roof repairs, replacements, and new roofs, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods. Licensed &amp; insured, open 24/7, free estimates.">
   <meta property="og:url" content="https://niteshmaan032.github.io/bushwickroofing/">
   <meta property="og:image" content="https://niteshmaan032.github.io/bushwickroofing/images/bw-aerial-crew-rowhouses.jpg">
   <meta property="og:image:width" content="1400">
@@ -25,10 +25,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preload" as="image" href="video/bw-hero-poster.jpg" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/bushwick.css?v=1">
-  <link rel="stylesheet" href="css/bushwick-home.css?v=1">
+  <link rel="stylesheet" href="css/bushwick.css?v=8">
+  <link rel="stylesheet" href="css/bushwick-home.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -77,801 +77,688 @@
 </head>
 <body>
 
-  <!-- Icon sprite: header outline icons, Google G, roof profiles. -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="bw-i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="bw-i-phone" viewBox="0 0 24 24"><path d="M6 2h4l1 5-2.5 2c1.5 3 3.5 5 6.5 6.5l2-2.5 5 1v4a3 3 0 0 1-3 3C9.5 21 3 14.5 3 5a3 3 0 0 1 3-3Z"/></symbol>
-    <symbol id="bw-i-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></symbol>
-    <symbol id="bw-i-flatroof" viewBox="0 0 64 44"><path d="M2 42h60M4 11h56v5H4zM8 16v26h48V16M15 23h8v7h-8zM28 23h8v7h-8zM41 23h8v7h-8zM28 42v-6h8v6"/></symbol>
-    <symbol id="bw-i-pitched" viewBox="0 0 64 44"><path d="M2 42h60M4 22 32 4l28 18M10 18v24h44V18M43 11V5h6v10M27 26h10v8H27z"/></symbol>
-  </svg>
+<!-- ===== SHARED: icon sprite (copy verbatim to every page) ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="bw-i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="bw-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="bw-i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="bw-i-phone" viewBox="0 0 24 24"><path d="M6 2h4l1 5-2.5 2c1.5 3 3.5 5 6.5 6.5l2-2.5 5 1v4a3 3 0 0 1-3 3C9.5 21 3 14.5 3 5a3 3 0 0 1 3-3Z"/></symbol>
+  <symbol id="bw-i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="bw-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="bw-i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="bw-i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="bw-i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5.2 3.6 8.4 9 10 5.4-1.6 9-4.8 9-10V6l-9-4Zm-4 10 2.6 2.6L16 9"/></symbol>
+  <symbol id="bw-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="bw-i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></symbol>
+  <symbol id="bw-i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="bw-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="bw-i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="bw-i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3ZM12 10v5M12 18v.5"/></symbol>
+  <symbol id="bw-i-tools" viewBox="0 0 24 24"><path d="m14 7 3-3 3 3-3 3-3-3ZM4 20l9.5-9.5M7 4l13 13M4 7l3-3M17 20l3-3"/></symbol>
+  <symbol id="bw-i-hammer" viewBox="0 0 24 24"><path d="m14 4 6 6-2 2-6-6 2-2ZM12 8l-8 8 3 3 8-8M15 3l3 3"/></symbol>
+  <symbol id="bw-i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+  <symbol id="bw-i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="bw-i-roof" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v11h14V10M9 21v-7h6v7"/></symbol>
+  <symbol id="bw-i-shingle" viewBox="0 0 24 24"><path d="M2 20 12 4l10 16H2Z"/><path d="M5.8 14h12.4M8.9 9.2h6.2"/></symbol>
+  <symbol id="bw-i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+  <symbol id="bw-i-chimney" viewBox="0 0 24 24"><path d="m2 12 10-8 10 8M5 10.5V21h14V10.5M15 6.5V3h3.5v6.3M9.5 21v-5h5v5"/></symbol>
+  <symbol id="bw-i-skylight" viewBox="0 0 24 24"><path d="m2 13 10-9 10 9"/><path d="M8 19.5 12 11l4 8.5H8ZM12 11v8.5M3 21h18"/></symbol>
+  <symbol id="bw-i-siding" viewBox="0 0 24 24"><path d="M3 21V10l9-7 9 7v11H3ZM3 14h18M3 17.5h18M7 10.5h10"/></symbol>
+  <symbol id="bw-i-wall" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v5M15 10v5M9 15v4M15 5v5"/></symbol>
+  <symbol id="bw-i-drop" viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13Zm-3 13c0 2 1 3 3 3"/></symbol>
+  <symbol id="bw-i-building" viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14M3 21h18M8 10h2m4 0h2M8 14h2m4 0h2M10 21v-4h4v4"/></symbol>
+  <symbol id="bw-i-store" viewBox="0 0 24 24"><path d="M3 9 4.5 4h15L21 9M3 9v1.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M3 9h18M5 13v8h14v-8M10 21v-5h4v5"/></symbol>
+  <symbol id="bw-i-row" viewBox="0 0 24 24"><path d="M2 21V6h6v15M8 21V4h8v17M16 21V6h6v15M1 21h22M4.5 10h1M4.5 14h1M11 8h2M11 12h2M11 16h2M18.5 10h1M18.5 14h1"/></symbol>
+  <symbol id="bw-i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+  <symbol id="bw-i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.4 1.6-1.4H18V4c-.4-.1-1.6-.2-2.6-.2-2.6 0-4.4 1.5-4.4 4.4V10H8v3h3v8"/></symbol>
+  <symbol id="bw-i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="bw-i-x" viewBox="0 0 24 24"><path d="M4 3h3.5L20 21h-3.5L4 3ZM20 3 4 21"/></symbol>
+  <symbol id="bw-i-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></symbol>
+</svg>
+<!-- ===== /SHARED: icon sprite ===== -->
 
-  <a class="bw-skip" href="#main">Skip to main content</a>
+<a class="bw-skip" href="#main">Skip to main content</a>
 
+<!-- ===== SHARED: header (copy verbatim to every page; only move aria-current) ===== -->
+<header class="bw-header" id="top">
+  <div class="bw-container bw-header__inner">
 
-  <!-- ================= Header (white, 4px orange strip underneath; drawer inside) ================= -->
-  <header class="bw-header">
-    <div class="bw-container bw-header__inner">
+    <a class="bw-header__brand" href="index.html" aria-label="Bushwick Roofing home">
+      <img src="images/bushwick-roofing-logo.png" alt="Bushwick Roofing" width="355" height="346">
+    </a>
 
-      <a class="bw-header__brand" href="index.html" aria-label="Bushwick Roofing home">
-        <img src="images/bushwick-roofing-logo.png" alt="Bushwick Roofing" width="355" height="346">
-      </a>
+    <nav class="bw-nav" aria-label="Primary">
+      <ul class="bw-nav__list">
+        <li class="bw-nav__item"><a class="bw-nav__link" href="index.html" aria-current="page">Home</a></li>
 
-      <nav class="bw-nav" aria-label="Primary">
-        <ul class="bw-nav__list">
-          <li class="bw-nav__item">
-            <button class="bw-nav__link" type="button" aria-expanded="false" aria-controls="bw-drop-roofing">Roofing <svg class="bw-nav__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
-            <div class="bw-drop bw-drop--cols" id="bw-drop-roofing" hidden>
+        <li class="bw-nav__item">
+          <button class="bw-nav__link" type="button" aria-expanded="false" aria-controls="bw-drop-services">Services <svg class="bw-nav__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
+          <div class="bw-drop bw-drop--two" id="bw-drop-services" hidden>
+            <div class="bw-drop__col">
+              <p class="bw-drop__head">Roofing Services</p>
               <ul class="bw-drop__list">
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-layer-group" aria-hidden="true"></i><span>Flat Roofing</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span>Roof Repair</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>Roof Replacement</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-house" aria-hidden="true"></i><span>Shingle Roofing</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-store" aria-hidden="true"></i><span>Commercial Roofing</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-house-chimney-window" aria-hidden="true"></i><span>Residential Roofing</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-bolt" aria-hidden="true"></i><span>Emergency Roof Repair</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Roof Inspection</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-house-chimney" aria-hidden="true"></i><span>Chimney Flashing Repair</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-sun" aria-hidden="true"></i><span>Skylight Repair</span></a></li>
+                <li><a class="bw-drop__link" href="flat-roofing.html"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-layers"/></svg></span><span class="bw-drop__text"><strong>Flat Roofing</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-shingle"/></svg></span><span class="bw-drop__text"><strong>Shingle Roofing</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-home"/></svg></span><span class="bw-drop__text"><strong>Residential Roofing</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-store"/></svg></span><span class="bw-drop__text"><strong>Commercial Roofing</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-refresh"/></svg></span><span class="bw-drop__text"><strong>Roof Replacement</strong></span></a></li>
+                <li><a class="bw-drop__all" href="index.html#services">All Other Roofing <svg aria-hidden="true"><use href="#bw-i-arrow"/></svg></a></li>
               </ul>
             </div>
-          </li>
-          <li class="bw-nav__item">
-            <button class="bw-nav__link" type="button" aria-expanded="false" aria-controls="bw-drop-siding">Siding <svg class="bw-nav__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
-            <div class="bw-drop" id="bw-drop-siding" hidden>
+            <div class="bw-drop__col">
+              <p class="bw-drop__head">Repairs &amp; Inspections</p>
               <ul class="bw-drop__list">
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-bars-staggered" aria-hidden="true"></i><span>Siding</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-droplet" aria-hidden="true"></i><span>Gutters</span></a></li>
-                <li><a class="bw-drop__link" href="#services"><i class="bw-drop__icon fa-solid fa-trowel-bricks" aria-hidden="true"></i><span>Masonry</span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-tools"/></svg></span><span class="bw-drop__text"><strong>Roof Repair</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-search"/></svg></span><span class="bw-drop__text"><strong>Roof Inspection</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-chimney"/></svg></span><span class="bw-drop__text"><strong>Chimney Flashing Repair</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-skylight"/></svg></span><span class="bw-drop__text"><strong>Skylight Repair</strong></span></a></li>
+                <li><a class="bw-drop__link is-urgent" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-alert"/></svg></span><span class="bw-drop__text"><strong>Emergency Roof Repair</strong></span></a></li>
+                <li><a class="bw-drop__all" href="index.html#areas">Neighborhoods We Serve <svg aria-hidden="true"><use href="#bw-i-arrow"/></svg></a></li>
               </ul>
             </div>
-          </li>
-          <li class="bw-nav__item"><a class="bw-nav__link" href="#reviews">Reviews</a></li>
-          <li class="bw-nav__item"><a class="bw-nav__link" href="#areas">Service Areas</a></li>
-          <li class="bw-nav__item"><a class="bw-nav__link" href="#faqs">FAQ</a></li>
-          <li class="bw-nav__item"><a class="bw-nav__link" href="#about">About Us</a></li>
-          <li class="bw-nav__item"><a class="bw-nav__link" href="#contact-form">Contact Us</a></li>
-        </ul>
-      </nav>
+            <p class="bw-drop__foot">
+              <span class="bw-drop__foot-icon" aria-hidden="true"><svg><use href="#bw-i-zap"/></svg></span>
+              <span>24/7 Emergency</span>
+              <span class="bw-drop__foot-mark"><svg aria-hidden="true"><use href="#bw-i-shield"/></svg>Licensed &amp; insured</span>
+              <a class="bw-drop__estimate" href="contact-us.html">Free Estimate <svg aria-hidden="true"><use href="#bw-i-arrow"/></svg></a>
+            </p>
+          </div>
+        </li>
 
-      <div class="bw-header__actions">
-        <a class="bw-btn bw-btn--call bw-header__call" href="tel:+17182857841" aria-label="Call Bushwick Roofing at (718) 285-7841"><svg class="bw-header__call-icon" aria-hidden="true"><use href="#bw-i-phone"/></svg><span class="bw-header__call-label bw-tel">Call (718) 285-7841</span></a>
-        <button class="bw-burger" type="button" aria-expanded="false" aria-controls="bw-drawer"><span class="bw-burger__bars" aria-hidden="true"><span></span><span></span><span></span></span><span>Menu</span></button>
-      </div>
+        <li class="bw-nav__item">
+          <button class="bw-nav__link" type="button" aria-expanded="false" aria-controls="bw-drop-siding">Siding <svg class="bw-nav__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
+          <div class="bw-drop bw-drop--one" id="bw-drop-siding" hidden>
+            <div class="bw-drop__col">
+              <p class="bw-drop__head">Siding Services</p>
+              <ul class="bw-drop__list">
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-siding"/></svg></span><span class="bw-drop__text"><strong>Siding</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-drop"/></svg></span><span class="bw-drop__text"><strong>Gutters</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#services"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-wall"/></svg></span><span class="bw-drop__text"><strong>Masonry</strong></span></a></li>
+              </ul>
+            </div>
+            <p class="bw-drop__foot">
+              <span class="bw-drop__foot-mark bw-drop__foot-mark--first"><svg aria-hidden="true"><use href="#bw-i-shield"/></svg>Licensed &amp; insured</span>
+              <a class="bw-drop__estimate" href="contact-us.html">Free Estimate <svg aria-hidden="true"><use href="#bw-i-arrow"/></svg></a>
+            </p>
+          </div>
+        </li>
 
+        <li class="bw-nav__item">
+          <button class="bw-nav__link" type="button" aria-expanded="false" aria-controls="bw-drop-areas">Neighborhoods <svg class="bw-nav__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
+          <div class="bw-drop bw-drop--one bw-drop--areas" id="bw-drop-areas" hidden>
+            <div class="bw-drop__col">
+              <ul class="bw-drop__list">
+                <li><a class="bw-drop__link" href="neighborhood-bushwick.html"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-pin"/></svg></span><span class="bw-drop__text"><strong>Bushwick Roofing</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#areas"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-pin"/></svg></span><span class="bw-drop__text"><strong>Ridgewood Roofing</strong></span></a></li>
+                <li><a class="bw-drop__link" href="index.html#areas"><span class="bw-drop__icon" aria-hidden="true"><svg><use href="#bw-i-pin"/></svg></span><span class="bw-drop__text"><strong>Glendale Roofing</strong></span></a></li>
+              </ul>
+            </div>
+            <p class="bw-drop__foot">
+              <span class="bw-drop__foot-mark bw-drop__foot-mark--first"><svg aria-hidden="true"><use href="#bw-i-clock"/></svg>Open 24/7</span>
+              <a class="bw-drop__estimate" href="contact-us.html">Free Estimate <svg aria-hidden="true"><use href="#bw-i-arrow"/></svg></a>
+            </p>
+          </div>
+        </li>
+
+        <li class="bw-nav__item"><a class="bw-nav__link" href="projects.html">Projects</a></li>
+        <li class="bw-nav__item"><a class="bw-nav__link" href="faq.html">FAQ</a></li>
+        <li class="bw-nav__item"><a class="bw-nav__link" href="blog.html">Blog</a></li>
+        <li class="bw-nav__item"><a class="bw-nav__link" href="about-us.html">About Us</a></li>
+        <li class="bw-nav__item"><a class="bw-nav__link" href="contact-us.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="bw-header__actions">
+      <a class="bw-btn bw-btn--call bw-header__call" href="tel:+17182857841" aria-label="Call Bushwick Roofing at (718) 285-7841"><svg class="bw-btn__icon" aria-hidden="true"><use href="#bw-i-phone"/></svg><span class="bw-header__call-label">Call <span class="bw-tel">(718) 285-7841</span></span></a>
+      <button class="bw-burger" type="button" aria-expanded="false" aria-controls="bw-drawer"><span class="bw-burger__bars" aria-hidden="true"><span></span><span></span><span></span></span><span>Menu</span></button>
     </div>
 
-    <!-- Mobile drawer (drops down under the header) -->
-    <div class="bw-drawer" id="bw-drawer" hidden>
-      <nav aria-label="Mobile">
-        <ul class="bw-drawer__list">
-          <li>
-            <button class="bw-drawer__link" type="button" aria-expanded="false" aria-controls="bw-sub-roofing">Roofing <svg class="bw-drawer__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
-            <ul class="bw-drawer__sub" id="bw-sub-roofing" hidden>
-              <li><a href="#services">Flat Roofing</a></li>
-              <li><a href="#services">Roof Repair</a></li>
-              <li><a href="#services">Roof Replacement</a></li>
-              <li><a href="#services">Shingle Roofing</a></li>
-              <li><a href="#services">Commercial Roofing</a></li>
-              <li><a href="#services">Residential Roofing</a></li>
-              <li><a href="#services">Emergency Roof Repair</a></li>
-              <li><a href="#services">Roof Inspection</a></li>
-              <li><a href="#services">Chimney Flashing Repair</a></li>
-              <li><a href="#services">Skylight Repair</a></li>
-            </ul>
-          </li>
-          <li>
-            <button class="bw-drawer__link" type="button" aria-expanded="false" aria-controls="bw-sub-siding">Siding <svg class="bw-drawer__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
-            <ul class="bw-drawer__sub" id="bw-sub-siding" hidden>
-              <li><a href="#services">Siding</a></li>
-              <li><a href="#services">Gutters</a></li>
-              <li><a href="#services">Masonry</a></li>
-            </ul>
-          </li>
-          <li><a class="bw-drawer__link" href="#reviews">Reviews</a></li>
-          <li><a class="bw-drawer__link" href="#areas">Service Areas</a></li>
-          <li><a class="bw-drawer__link" href="#faqs">FAQ</a></li>
-          <li><a class="bw-drawer__link" href="#about">About Us</a></li>
-          <li><a class="bw-drawer__link" href="#contact-form">Contact Us</a></li>
-        </ul>
-        <div class="bw-drawer__actions">
-          <a class="bw-btn bw-btn--primary" href="#contact-form">Free Estimate</a>
-          <a class="bw-btn bw-btn--call" href="tel:+17182857841" aria-label="Call Bushwick Roofing now at (718) 285-7841"><svg class="bw-header__call-icon" aria-hidden="true"><use href="#bw-i-phone"/></svg>Call Now</a>
-        </div>
-      </nav>
+  </div>
+
+  <!-- Phone and tablet drawer: drops down under the header -->
+  <div class="bw-drawer" id="bw-drawer" hidden>
+    <nav aria-label="Mobile">
+      <ul class="bw-drawer__list">
+        <li><a class="bw-drawer__link" href="index.html" aria-current="page">Home</a></li>
+        <li>
+          <button class="bw-drawer__link" type="button" aria-expanded="false" aria-controls="bw-sub-services">Services <svg class="bw-drawer__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
+          <ul class="bw-drawer__sub" id="bw-sub-services" hidden>
+            <li class="bw-drawer__label">Roofing Services</li>
+            <li><a href="flat-roofing.html">Flat Roofing</a></li>
+            <li><a href="index.html#services">Shingle Roofing</a></li>
+            <li><a href="index.html#services">Residential Roofing</a></li>
+            <li><a href="index.html#services">Commercial Roofing</a></li>
+            <li><a href="index.html#services">Roof Replacement</a></li>
+            <li class="bw-drawer__label">Repairs &amp; Inspections</li>
+            <li><a href="index.html#services">Roof Repair</a></li>
+            <li><a href="index.html#services">Roof Inspection</a></li>
+            <li><a href="index.html#services">Chimney Flashing Repair</a></li>
+            <li><a href="index.html#services">Skylight Repair</a></li>
+            <li><a class="is-urgent" href="index.html#services">Emergency Roof Repair</a></li>
+            <li><a class="bw-drawer__all" href="index.html#services">All Other Roofing</a></li>
+          </ul>
+        </li>
+        <li>
+          <button class="bw-drawer__link" type="button" aria-expanded="false" aria-controls="bw-sub-siding">Siding <svg class="bw-drawer__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
+          <ul class="bw-drawer__sub" id="bw-sub-siding" hidden>
+            <li><a href="index.html#services">Siding</a></li>
+            <li><a href="index.html#services">Gutters</a></li>
+            <li><a href="index.html#services">Masonry</a></li>
+          </ul>
+        </li>
+        <li>
+          <button class="bw-drawer__link" type="button" aria-expanded="false" aria-controls="bw-sub-areas">Neighborhoods <svg class="bw-drawer__chev" aria-hidden="true"><use href="#bw-i-chevron"/></svg></button>
+          <ul class="bw-drawer__sub" id="bw-sub-areas" hidden>
+            <li><a href="neighborhood-bushwick.html">Bushwick Roofing</a></li>
+            <li><a href="index.html#areas">Ridgewood Roofing</a></li>
+            <li><a href="index.html#areas">Glendale Roofing</a></li>
+          </ul>
+        </li>
+        <li><a class="bw-drawer__link" href="projects.html">Projects</a></li>
+        <li><a class="bw-drawer__link" href="faq.html">FAQ</a></li>
+        <li><a class="bw-drawer__link" href="blog.html">Blog</a></li>
+        <li><a class="bw-drawer__link" href="about-us.html">About Us</a></li>
+        <li><a class="bw-drawer__link" href="contact-us.html">Contact Us</a></li>
+      </ul>
+      <div class="bw-drawer__actions">
+        <a class="bw-btn bw-btn--navy" href="contact-us.html">Free Estimate</a>
+        <a class="bw-btn bw-btn--call" href="tel:+17182857841" aria-label="Call Bushwick Roofing now at (718) 285-7841"><svg class="bw-btn__icon" aria-hidden="true"><use href="#bw-i-phone"/></svg>Call Now</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- ===== /SHARED: header ===== -->
+
+<main id="main">
+
+  <!-- ===== Hero: drone video under navy, quote form right (brooklyn.html .hero) ===== -->
+  <section class="bw-hero" id="hero" aria-labelledby="bw-hero-title">
+    <div class="bw-hero__visual" aria-hidden="true">
+      <video class="bw-hero__video" autoplay muted loop playsinline preload="metadata" poster="video/bw-hero-poster.jpg" width="1600" height="844" tabindex="-1">
+        <source src="video/bw-hero-drone.mp4" type="video/mp4">
+      </video>
     </div>
-  </header>
-
-
-  <main id="main">
-
-    <!-- ================= 1. Hero: aerial job photo under navy, quote form on the right ================= -->
-    <section class="bw-hero bw-hero--form" aria-labelledby="bw-hero-title">
-      <img class="bw-hero__bg" src="images/bw-aerial-crew-rowhouses.jpg" alt="Bushwick Roofing crew tearing off a flat roof on a row of Brooklyn houses" width="1400" height="700" fetchpriority="high" decoding="async">
-      <div class="bw-container bw-hero__grid">
-
-        <div class="bw-hero__copy">
-          <p class="bw-hero__eyebrow"><span class="bw-pulse" aria-hidden="true"></span>Open now &middot; Bushwick, Brooklyn</p>
-          <h1 class="bw-hero__title" id="bw-hero-title">Bushwick&rsquo;s Roofers,<br> <em>On Call Around <span class="bw-nowrap">the Clock</span></em></h1>
-          <p class="bw-hero__lede">Roof repairs, replacements, and leak calls, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods. Call any hour, any day.</p>
-          <div class="bw-actions">
-            <a class="bw-btn bw-btn--white bw-btn--lg" href="#contact-form">Get a Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="bw-btn bw-btn--call bw-btn--lg" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
-          </div>
-          <ul class="bw-badges bw-badges--on-dark" aria-label="Ratings and credentials">
-            <li>
-              <a class="bw-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">
-                <span class="bw-badge__logo"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg></span>
-                <span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span>
-              </a>
-            </li>
-            <li>
-              <span class="bw-badge">
-                <span class="bw-badge__logo bw-badge__logo--yelp"><img src="images/yelp-badge.png" alt="Yelp" width="540" height="539"></span>
-                <span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span>
-              </span>
-            </li>
-            <li><span class="bw-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Licensed &amp; Insured</span></li>
-            <li><span class="bw-badge"><i class="fa-regular fa-clock" aria-hidden="true"></i>Open 24/7</span></li>
-          </ul>
+    <div class="bw-container bw-hero__inner">
+      <div class="bw-hero__copy">
+        <p class="bw-hero__kicker">Bushwick Roofing</p>
+        <h1 class="bw-hero__title" id="bw-hero-title">Roofing Contractor in Bushwick <span>Flat Roofing &amp; 24/7 Leak Repair</span></h1>
+        <p class="bw-hero__text">Roof repairs, replacements, and new roofs for row houses, brownstones, and storefronts, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods.</p>
+        <div class="bw-hero__actions bw-actions bw-actions--pair">
+          <a class="bw-btn bw-btn--white" href="contact-us.html">Get a Free Estimate</a>
+          <a class="bw-btn bw-btn--call" href="tel:+17182857841"><svg class="bw-btn__icon" aria-hidden="true"><use href="#bw-i-phone"/></svg><span class="bw-tel">Call (718) 285-7841</span></a>
         </div>
-
-        <div class="bw-hero__side">
-          <div class="bw-quote">
-            <h2 class="bw-quote__title">Get a Free Estimate</h2>
-            <form class="bw-form" action="#" method="post" novalidate data-bw-form>
-              <div class="bw-form__grid">
-                <div class="bw-field">
-                  <label class="bw-field__label" for="hq-name">Name</label>
-                  <input class="bw-field__input" id="hq-name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
-                  <p class="bw-field__error" hidden></p>
-                </div>
-                <div class="bw-field">
-                  <label class="bw-field__label" for="hq-phone">Phone</label>
-                  <input class="bw-field__input" id="hq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(718) 555-0123" required>
-                  <p class="bw-field__error" hidden></p>
-                </div>
-                <div class="bw-field bw-field--full">
-                  <label class="bw-field__label" for="hq-address">Address</label>
-                  <input class="bw-field__input" id="hq-address" name="address" type="text" autocomplete="street-address" placeholder="Street address and neighborhood" required>
-                  <p class="bw-field__error" hidden></p>
-                </div>
-                <div class="bw-field bw-field--full">
-                  <label class="bw-field__label" for="hq-message">How can we help?</label>
-                  <textarea class="bw-field__input bw-field__input--area" id="hq-message" name="message" rows="3" placeholder="e.g. A water stain spread across the top-floor ceiling after last night's rain." required></textarea>
-                  <p class="bw-field__error" hidden></p>
-                </div>
-              </div>
-              <button class="bw-btn bw-btn--primary bw-btn--lg bw-btn--block bw-form__submit" type="submit">Request My Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-              <p class="bw-form__note"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i>We&rsquo;ll call you back within the hour</p>
-            </form>
-            <div class="bw-quote__done" role="status" tabindex="-1" hidden data-bw-form-done>
-              <span class="bw-quote__done-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
-              <p class="bw-quote__done-title">Thanks, your request is in.</p>
-              <p class="bw-quote__done-text">We&rsquo;ll call you back within the hour. Water coming in right now? <a href="tel:+17182857841">Call (718) 285-7841</a>.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ================= 2. At a glance: facts only ================= -->
-    <section class="bw-stats" aria-label="Bushwick Roofing at a glance">
-      <div class="bw-container">
-        <ul class="bw-stats__list">
-          <li class="bw-stat">
-            <span class="bw-stat__fig">5.0<span class="bw-stat__star" aria-hidden="true">&#9733;</span></span>
-            <span class="bw-stat__body">
-              <strong class="bw-stat__label">Rated on Google &amp; Yelp</strong>
-              <span class="bw-stat__logos"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg><img src="images/yelp-badge.png" alt="Yelp" width="540" height="539" loading="lazy"><span>Read the reviews below</span></span>
-            </span>
-          </li>
-          <li class="bw-stat">
-            <span class="bw-stat__fig">24<span class="bw-stat__slash">/</span>7</span>
-            <span class="bw-stat__body">
-              <strong class="bw-stat__label">Open every hour</strong>
-              <span class="bw-stat__text">Nights and weekends included</span>
-            </span>
-          </li>
-          <li class="bw-stat">
-            <span class="bw-stat__fig bw-stat__fig--icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
-            <span class="bw-stat__body">
-              <strong class="bw-stat__label">Licensed &amp; Insured</strong>
-              <span class="bw-stat__text">On every job, big or small</span>
-            </span>
-          </li>
-          <li class="bw-stat">
-            <span class="bw-stat__fig">Free</span>
-            <span class="bw-stat__body">
-              <strong class="bw-stat__label">Estimates</strong>
-              <span class="bw-stat__text">Know the price before work starts</span>
-            </span>
-          </li>
+        <ul class="bw-hero__proof" aria-label="Ratings and credentials">
+          <li class="bw-rating bw-rating--dark"><svg class="bw-rating__logo" role="img" aria-label="Google"><use href="#bw-i-google"/></svg><span><strong>5.0</strong> <span class="bw-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Google rating</small></span></li>
+          <li class="bw-rating bw-rating--dark"><img class="bw-rating__logo" src="images/yelp-badge.png" alt="Yelp" width="540" height="539"><span><strong>5.0</strong> <span class="bw-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Yelp rating</small></span></li>
+          <li class="bw-hero__stat"><strong>24/7</strong><small>Emergency repair</small></li>
+          <li class="bw-hero__stat"><strong>Licensed</strong><small>&amp; insured</small></li>
         </ul>
       </div>
-    </section>
 
-
-    <!-- ================= 3. Services ================= -->
-    <section class="bw-section bw-section--pale" id="services" aria-labelledby="bw-services-title">
-      <div class="bw-container">
-        <div class="bw-head bw-head--split">
-          <div>
-            <p class="bw-eyebrow">What we do</p>
-            <h2 class="bw-title" id="bw-services-title">Roof work for every building <span class="bw-hl">on a Brooklyn block</span></h2>
+      <div class="bw-quote bw-quote--hero" id="contact-form">
+        <h2 class="bw-quote__title">Get a Free Estimate</h2>
+        <form class="bw-form" action="#" method="post" novalidate data-bw-form>
+          <div class="bw-form__row">
+            <div class="bw-field"><label class="bw-field__label" for="hq-name">Name</label><input class="bw-field__input" id="hq-name" name="name" type="text" autocomplete="name" placeholder="Full name" required><p class="bw-field__error" hidden></p></div>
+            <div class="bw-field"><label class="bw-field__label" for="hq-phone">Phone</label><input class="bw-field__input" id="hq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 000-0000" required><p class="bw-field__error" hidden></p></div>
           </div>
-          <div class="bw-head__side">
-            <p class="bw-lede">From one cracked seam to a full tear-off, Bushwick Roofing handles the roofs over Bushwick, the rest of Brooklyn, and the Queens blocks next door.</p>
-          </div>
-        </div>
-
-        <div class="bw-svc-grid">
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><span class="bw-svc__num" aria-hidden="true">01</span></div>
-            <h3 class="bw-svc__title">Flat Roofing</h3>
-            <p class="bw-svc__text">Tear-offs, new flat roofs, and seam repairs for the row houses, brownstones, and storefronts that line Brooklyn blocks.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about flat roofing">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></span><span class="bw-svc__num" aria-hidden="true">02</span></div>
-            <h3 class="bw-svc__title">Roof Repair</h3>
-            <p class="bw-svc__text">Leaks, blisters, open seams, and storm damage traced to the source and fixed, not just covered over.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about roof repair">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-arrows-rotate"></i></span><span class="bw-svc__num" aria-hidden="true">03</span></div>
-            <h3 class="bw-svc__title">Roof Replacement</h3>
-            <p class="bw-svc__text">When patching no longer makes sense, we strip the old roof down to the deck and build a new one.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about roof replacement">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-house"></i></span><span class="bw-svc__num" aria-hidden="true">04</span></div>
-            <h3 class="bw-svc__title">Shingle Roofing</h3>
-            <p class="bw-svc__text">Shingle repairs and full shingle roofs for pitched houses, dormers, and garages in Brooklyn and nearby Queens.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about shingle roofing">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span><span class="bw-svc__num" aria-hidden="true">05</span></div>
-            <h3 class="bw-svc__title">Commercial Roofing</h3>
-            <p class="bw-svc__text">Roof repairs and replacements for shops, mixed-use buildings, and multi-family rentals.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about commercial roofing">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-house-chimney-window"></i></span><span class="bw-svc__num" aria-hidden="true">06</span></div>
-            <h3 class="bw-svc__title">Residential Roofing</h3>
-            <p class="bw-svc__text">Repairs and new roofs for the place you live, from a Bushwick row house to a frame home in Glendale.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about residential roofing">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc bw-svc--dark">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span><span class="bw-svc__num" aria-hidden="true">07</span></div>
-            <h3 class="bw-svc__title">Emergency Roof Repair</h3>
-            <p class="bw-svc__text">Water coming through the ceiling? Call any hour. We stop the leak first and plan the lasting fix after.</p>
-            <a class="bw-link bw-svc__more" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><span class="bw-svc__num" aria-hidden="true">08</span></div>
-            <h3 class="bw-svc__title">Roof Inspection</h3>
-            <p class="bw-svc__text">A close look at the surface, seams, drains, flashing, and parapets, explained in plain English.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about roof inspection">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span><span class="bw-svc__num" aria-hidden="true">09</span></div>
-            <h3 class="bw-svc__title">Chimney Flashing Repair</h3>
-            <p class="bw-svc__text">Where the chimney meets the roof is a classic leak point. We reseal the joint or replace the flashing outright.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about chimney flashing repair">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-sun"></i></span><span class="bw-svc__num" aria-hidden="true">10</span></div>
-            <h3 class="bw-svc__title">Skylight Repair</h3>
-            <p class="bw-svc__text">Leaking curbs, failed seals, and worn flashing around skylights, put right so the light gets in and the rain doesn&rsquo;t.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about skylight repair">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-        </div>
-
-        <h3 class="bw-svc-also__title">Beyond the roof: siding, gutters, and masonry</h3>
-        <div class="bw-svc-grid bw-svc-also">
-          <article class="bw-pcard bw-svc-also__photo">
-            <img class="bw-pcard__img" src="images/bw-siding-repair.jpg" alt="Siding repair on a house, with a ladder against the wall" width="1024" height="768" loading="lazy">
-            <span class="bw-pcard__tag">Siding</span>
-            <h4 class="bw-pcard__title">Siding repair and replacement</h4>
-            <p class="bw-pcard__text">Cracked, loose, or faded siding panels replaced, with the trim and corners finished to match.</p>
-            <a class="bw-link" href="#services" aria-label="Learn more about siding">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-droplet"></i></span></div>
-            <h4 class="bw-svc__title">Gutters</h4>
-            <p class="bw-svc__text">New gutters, leaders, and cleanouts that carry roof water off the building and away from the walls.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about gutters">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="bw-svc">
-            <div class="bw-svc__top"><span class="bw-svc__icon" aria-hidden="true"><i class="fa-solid fa-trowel-bricks"></i></span></div>
-            <h4 class="bw-svc__title">Masonry</h4>
-            <p class="bw-svc__text">Parapet walls, chimneys, and brick pointing: the masonry that keeps a roof watertight at its edges.</p>
-            <a class="bw-link bw-svc__more" href="#services" aria-label="Learn more about masonry">Learn more<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <div class="bw-callcard">
-            <p class="bw-callcard__title">Not sure what you need?</p>
-            <p class="bw-callcard__text">Tell us what you&rsquo;re seeing, and we&rsquo;ll point you to the right fix.</p>
-            <a class="bw-btn bw-btn--call" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
-          </div>
+          <div class="bw-field"><label class="bw-field__label" for="hq-address">Address</label><input class="bw-field__input" id="hq-address" name="address" type="text" autocomplete="street-address" placeholder="Street address, Brooklyn or Queens" required><p class="bw-field__error" hidden></p></div>
+          <div class="bw-field"><label class="bw-field__label" for="hq-message">How Can We Help?</label><textarea class="bw-field__input bw-field__input--area" id="hq-message" name="message" rows="3" placeholder="Water is coming through the top-floor ceiling of my row house. Can you take a look?" required></textarea><p class="bw-field__error" hidden></p></div>
+          <button class="bw-btn bw-btn--accent bw-btn--block" type="submit">Request My Free Estimate</button>
+          <p class="bw-form__note"><svg aria-hidden="true"><use href="#bw-i-phone"/></svg>We&rsquo;ll call you back within the hour</p>
+        </form>
+        <div class="bw-quote__done" role="status" tabindex="-1" hidden data-bw-form-done>
+          <span class="bw-quote__done-icon" aria-hidden="true"><svg><use href="#bw-i-check"/></svg></span>
+          <p class="bw-quote__done-title">Thanks, your request is in.</p>
+          <p class="bw-quote__done-text">We&rsquo;ll call you back within the hour. Water coming in right now? <a href="tel:+17182857841">Call <span class="bw-tel">(718) 285-7841</span></a>.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <!-- ===== Trust strip (brooklyn.html .trust) ===== -->
+  <section class="bw-trust" aria-label="At a glance">
+    <div class="bw-container bw-trust__inner">
+      <div class="bw-trust__item"><span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-map"/></svg></span><div><strong>Based in Bushwick</strong><span>On Knickerbocker Ave</span></div></div>
+      <div class="bw-trust__item"><span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-shield"/></svg></span><div><strong>Licensed &amp; Insured</strong><span>Covered on every job</span></div></div>
+      <div class="bw-trust__item"><span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-building"/></svg></span><div><strong>All Building Types</strong><span>Row houses to storefronts</span></div></div>
+      <div class="bw-trust__item"><span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-clock"/></svg></span><div><strong>Open 24/7</strong><span>24 hours, 7 days a week</span></div></div>
+    </div>
+  </section>
 
-    <!-- ================= 4. Why Bushwick Roofing: principles ================= -->
-    <section class="bw-section bw-section--white" id="about" aria-labelledby="bw-why-title">
-      <div class="bw-container bw-why">
-        <div class="bw-why__intro">
-          <p class="bw-eyebrow">Why Bushwick Roofing</p>
-          <h2 class="bw-title" id="bw-why-title">Six rules we work by on <span class="bw-hl">every Brooklyn roof</span></h2>
-          <p class="bw-lede">Bushwick Roofing is a licensed and insured roofing contractor on Knickerbocker Ave. These habits go into every job, from a single drip to a full tear-off.</p>
-          <div class="bw-actions">
-            <a class="bw-btn bw-btn--primary" href="#contact-form">Get a Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="bw-btn bw-btn--call" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
-          </div>
-          <div class="bw-why__card">
-            <span class="bw-why__logo"><img src="images/bushwick-roofing-logo.png" alt="Bushwick Roofing logo" width="355" height="346" loading="lazy"></span>
-            <div>
-              <p class="bw-why__card-name">Bushwick Roofing</p>
-              <p class="bw-why__card-line">519 Knickerbocker Ave, Brooklyn, NY 11221</p>
-              <p class="bw-why__card-line"><span class="bw-pulse" aria-hidden="true"></span>Open 24 hours, 7 days a week</p>
-            </div>
-          </div>
+  <!-- ===== Services (brooklyn.html #services) ===== -->
+  <section class="bw-section bw-section--pale" id="services" aria-labelledby="bw-services-title">
+    <div class="bw-container">
+      <div class="bw-head bw-head--split">
+        <div>
+          <p class="bw-eyebrow">What we do</p>
+          <h2 class="bw-title" id="bw-services-title">Roofing Services in Bushwick</h2>
         </div>
-
-        <ol class="bw-why__list">
-          <li class="bw-why__item">
-            <div class="bw-why__top"><span class="bw-why__icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><span class="bw-why__num" aria-hidden="true">01</span></div>
-            <h3 class="bw-why__title">Inspection comes first</h3>
-            <p class="bw-why__text">We get up on the roof and find the cause before we quote a fix. No guessing from the sidewalk.</p>
-          </li>
-          <li class="bw-why__item">
-            <div class="bw-why__top"><span class="bw-why__icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span><span class="bw-why__num" aria-hidden="true">02</span></div>
-            <h3 class="bw-why__title">A straight answer on repair or replace</h3>
-            <p class="bw-why__text">If a repair will do the job, we say so. If the roof has reached the end, we show you why.</p>
-          </li>
-          <li class="bw-why__item">
-            <div class="bw-why__top"><span class="bw-why__icon" aria-hidden="true"><i class="fa-solid fa-receipt"></i></span><span class="bw-why__num" aria-hidden="true">03</span></div>
-            <h3 class="bw-why__title">Pricing you can follow</h3>
-            <p class="bw-why__text">You see what the work includes and what it costs, and you agree to it before anything starts.</p>
-          </li>
-          <li class="bw-why__item">
-            <div class="bw-why__top"><span class="bw-why__icon" aria-hidden="true"><i class="fa-solid fa-broom"></i></span><span class="bw-why__num" aria-hidden="true">04</span></div>
-            <h3 class="bw-why__title">A clean site at the end of the day</h3>
-            <p class="bw-why__text">Old material bagged and hauled off, and the sidewalk swept before the crew packs up.</p>
-          </li>
-          <li class="bw-why__item">
-            <div class="bw-why__top"><span class="bw-why__icon" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></span><span class="bw-why__num" aria-hidden="true">05</span></div>
-            <h3 class="bw-why__title">Answered 24/7</h3>
-            <p class="bw-why__text">Leaks don&rsquo;t keep office hours, so neither do we. Call day or night, weekends included.</p>
-          </li>
-          <li class="bw-why__item">
-            <div class="bw-why__top"><span class="bw-why__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><span class="bw-why__num" aria-hidden="true">06</span></div>
-            <h3 class="bw-why__title">Neighbors, not strangers</h3>
-            <p class="bw-why__text">Our office is in Bushwick, a short drive from jobs across Brooklyn and in nearby Queens.</p>
-          </li>
-        </ol>
+        <p class="bw-lede">Bushwick Roofing installs, repairs, and replaces roofs on homes, apartment buildings, and storefronts. Siding, gutters, and masonry round out the work we take on.</p>
       </div>
-    </section>
 
+      <div class="bw-svccards bw-slider">
+        <article class="bw-svccard">
+          <div class="bw-svccard__media"><img src="images/bw-svc-flat.jpg" alt="Bushwick Roofing crew laying a new white cap sheet on a Brooklyn flat roof" width="900" height="676" loading="lazy"></div>
+          <div class="bw-svccard__body">
+            <h3>Flat Roofing</h3>
+            <p class="bw-svccard__summary">New flat roofs and flat roof repairs for row houses and brownstones, sealed at the seams, drains, and parapet walls.</p>
+            <ul class="bw-svccard__points" aria-label="Flat roofing services"><li>Seams &amp; flashing</li><li>Drains &amp; parapets</li></ul>
+            <a class="bw-svccard__link" href="contact-us.html" aria-label="Request a free estimate for flat roofing">Request an estimate <span class="bw-svccard__arrow" aria-hidden="true"><svg><use href="#bw-i-arrow"/></svg></span></a>
+          </div>
+        </article>
 
-    <!-- ================= 5. Banner 1: centred quote over a real job photo ================= -->
-    <section class="bw-banner" aria-label="The Bushwick Roofing promise">
-      <img class="bw-banner__img" src="images/bw-aerial-flat-roofs.jpg" alt="Aerial view of a row of Brooklyn flat roofs, one of them being replaced" width="1280" height="720" loading="lazy">
-      <div class="bw-container bw-banner__inner">
-        <i class="fa-solid fa-quote-left bw-banner__mark" aria-hidden="true"></i>
-        <blockquote>
-          <p class="bw-banner__quote">A roof should be the last thing you worry about when a storm rolls over <em>Brooklyn</em>.</p>
-          <footer class="bw-banner__cite">&mdash; The Bushwick Roofing promise</footer>
-        </blockquote>
-        <div class="bw-actions bw-actions--center">
-          <a class="bw-btn bw-btn--white bw-btn--lg" href="#contact-form">Get a Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="bw-btn bw-btn--call bw-btn--lg" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
-        </div>
+        <article class="bw-svccard">
+          <div class="bw-svccard__media"><img src="images/bw-svc-shingle.jpg" alt="Bushwick Roofing roofer on a pitched shingle roof as new underlayment goes down" width="900" height="676" loading="lazy"></div>
+          <div class="bw-svccard__body">
+            <h3>Shingle Roofing</h3>
+            <p class="bw-svccard__summary">New shingle roofs and shingle repairs for houses with pitched roofs in Bushwick, Ridgewood, and Glendale.</p>
+            <ul class="bw-svccard__points" aria-label="Shingle roofing services"><li>Shingle repairs</li><li>New shingle roofs</li></ul>
+            <a class="bw-svccard__link" href="contact-us.html" aria-label="Request a free estimate for shingle roofing">Request an estimate <span class="bw-svccard__arrow" aria-hidden="true"><svg><use href="#bw-i-arrow"/></svg></span></a>
+          </div>
+        </article>
+
+        <article class="bw-svccard">
+          <div class="bw-svccard__media"><img src="images/bw-svc-residential.jpg" alt="Bushwick Roofing crew with ladders up to the roof of a Brooklyn brownstone" width="900" height="674" loading="lazy"></div>
+          <div class="bw-svccard__body">
+            <h3>Residential Roofing</h3>
+            <p class="bw-svccard__summary">Roof repairs and replacements for row houses, brownstones, and family homes, planned around the people living inside.</p>
+            <ul class="bw-svccard__points" aria-label="Residential roofing services"><li>Leak repairs</li><li>Full replacements</li></ul>
+            <a class="bw-svccard__link" href="contact-us.html" aria-label="Request a free estimate for residential roofing">Request an estimate <span class="bw-svccard__arrow" aria-hidden="true"><svg><use href="#bw-i-arrow"/></svg></span></a>
+          </div>
+        </article>
+
+        <article class="bw-svccard">
+          <div class="bw-svccard__media"><img src="images/bw-svc-commercial.jpg" alt="Aerial view of a Bushwick Roofing crew tearing off the roof of an apartment building" width="900" height="674" loading="lazy"></div>
+          <div class="bw-svccard__body">
+            <h3>Commercial Roofing</h3>
+            <p class="bw-svccard__summary">Flat roofs for stores, warehouses, and mixed-use buildings, with the work scheduled so your business can stay open.</p>
+            <ul class="bw-svccard__points" aria-label="Commercial roofing services"><li>Storefronts</li><li>Mixed-use buildings</li></ul>
+            <a class="bw-svccard__link" href="contact-us.html" aria-label="Request a free estimate for commercial roofing">Request an estimate <span class="bw-svccard__arrow" aria-hidden="true"><svg><use href="#bw-i-arrow"/></svg></span></a>
+          </div>
+        </article>
+
+        <article class="bw-svccard">
+          <div class="bw-svccard__media"><img src="images/bw-siding-repair.jpg" alt="Bushwick Roofing siding repair on a house, with a ladder against the wall" width="1024" height="768" loading="lazy"></div>
+          <div class="bw-svccard__body">
+            <h3>Siding</h3>
+            <p class="bw-svccard__summary">Siding repair and replacement that keeps the walls dry and gives the building a clean, finished look.</p>
+            <ul class="bw-svccard__points" aria-label="Siding services"><li>Siding repair</li><li>New siding</li></ul>
+            <a class="bw-svccard__link" href="contact-us.html" aria-label="Request a free estimate for siding">Request an estimate <span class="bw-svccard__arrow" aria-hidden="true"><svg><use href="#bw-i-arrow"/></svg></span></a>
+          </div>
+        </article>
+
+        <article class="bw-svccard">
+          <div class="bw-svccard__media"><img src="images/bw-svc-masonry.jpg" alt="Bushwick Roofing crew member finishing a rebuilt chimney on a flat roof" width="900" height="676" loading="lazy"></div>
+          <div class="bw-svccard__body">
+            <h3>Masonry</h3>
+            <p class="bw-svccard__summary">Chimney, parapet, and brick repairs that keep water out where the walls meet the roof.</p>
+            <ul class="bw-svccard__points" aria-label="Masonry services"><li>Chimneys</li><li>Parapet walls</li></ul>
+            <a class="bw-svccard__link" href="contact-us.html" aria-label="Request a free estimate for masonry">Request an estimate <span class="bw-svccard__arrow" aria-hidden="true"><svg><use href="#bw-i-arrow"/></svg></span></a>
+          </div>
+        </article>
       </div>
-    </section>
+      <p class="bw-swipe-hint" aria-hidden="true">&larr; Swipe to see more &rarr;</p>
+    </div>
+  </section>
 
-
-    <!-- ================= 6. How we work ================= -->
-    <section class="bw-section bw-section--pale" id="process" aria-labelledby="bw-process-title">
-      <div class="bw-container">
-        <div class="bw-head bw-head--split">
-          <div>
-            <p class="bw-eyebrow">How we work</p>
-            <h2 class="bw-title" id="bw-process-title">From your first call to a <span class="bw-hl">finished roof</span></h2>
-          </div>
-          <div class="bw-head__side">
-            <p class="bw-lede">Here&rsquo;s what happens after you reach Bushwick Roofing, start to finish.</p>
-          </div>
-        </div>
-        <ol class="bw-steps">
-          <li class="bw-step">
-            <span class="bw-step__num" aria-hidden="true">1</span>
-            <div class="bw-step__body">
-              <span class="bw-step__tag">Any hour</span>
-              <h3 class="bw-step__title">You call or send the form</h3>
-              <p class="bw-step__text">Tell us what&rsquo;s going on. We answer 24/7 and set a time to come out and take a look.</p>
-            </div>
-          </li>
-          <li class="bw-step">
-            <span class="bw-step__num" aria-hidden="true">2</span>
-            <div class="bw-step__body">
-              <span class="bw-step__tag">On the roof</span>
-              <h3 class="bw-step__title">We inspect the roof</h3>
-              <p class="bw-step__text">A roofer checks the surface, seams, drains, and flashing, then walks you through what we found.</p>
-            </div>
-          </li>
-          <li class="bw-step">
-            <span class="bw-step__num" aria-hidden="true">3</span>
-            <div class="bw-step__body">
-              <span class="bw-step__tag">Free</span>
-              <h3 class="bw-step__title">You get a clear estimate</h3>
-              <p class="bw-step__text">A plain-English price with our repair-or-replace advice. Nothing starts until you say yes.</p>
-            </div>
-          </li>
-          <li class="bw-step">
-            <span class="bw-step__num" aria-hidden="true">4</span>
-            <div class="bw-step__body">
-              <span class="bw-step__tag">Done right</span>
-              <h3 class="bw-step__title">We do the work and clean up</h3>
-              <p class="bw-step__text">The crew finishes the job, clears the debris, and goes over the roof with you before we leave.</p>
-            </div>
-          </li>
-        </ol>
+  <!-- ===== About (brooklyn.html .about) ===== -->
+  <section class="bw-section bw-about" id="about" aria-labelledby="bw-about-title">
+    <div class="bw-container bw-about__inner">
+      <div class="bw-about__media">
+        <figure class="bw-about__photo bw-about__photo--main"><img src="images/jobs/bw-job-aerial-crew-rowhouse-install.jpg" alt="Bushwick Roofing crew installing a new flat roof on a Brooklyn row house" width="1600" height="1200" loading="lazy"><figcaption>On a Brooklyn row house roof</figcaption></figure>
+        <figure class="bw-about__photo bw-about__photo--small"><img src="images/jobs/bw-job-crew-cap-sheet-rolls.jpg" alt="Bushwick Roofing crew laying cap sheet rolls on a flat roof" width="1200" height="1600" loading="lazy"></figure>
+        <div class="bw-about__stat"><strong>24/7</strong><span>emergency roof repair</span></div>
       </div>
-    </section>
+      <div class="bw-about__copy">
+        <p class="bw-eyebrow">About us</p>
+        <h2 class="bw-title" id="bw-about-title">About Bushwick Roofing</h2>
+        <p class="bw-lede">Bushwick Roofing is a licensed and insured roofing contractor at 519 Knickerbocker Ave, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods.</p>
+        <p>Most of our work is on row houses, brownstones, walk-ups, and storefronts, many of them with flat roofs behind a parapet wall. We fix leaks, replace roofs that are past saving, and take care of the siding, gutters, and masonry that keep water out of the building.</p>
+        <ul class="bw-checks">
+          <li><svg aria-hidden="true"><use href="#bw-i-check"/></svg>Flat roof repairs</li>
+          <li><svg aria-hidden="true"><use href="#bw-i-check"/></svg>Shingle roofing</li>
+          <li><svg aria-hidden="true"><use href="#bw-i-check"/></svg>Licensed &amp; insured</li>
+          <li><svg aria-hidden="true"><use href="#bw-i-check"/></svg>Open 24/7</li>
+        </ul>
+        <a class="bw-btn bw-btn--accent" href="contact-us.html">Get a Free Estimate</a>
+      </div>
+    </div>
+  </section>
 
-
-    <!-- ================= 7. Flat vs shingle + buildings we work on ================= -->
-    <section class="bw-section bw-section--white" id="roof-types" aria-labelledby="bw-types-title">
-      <div class="bw-container">
-        <div class="bw-head bw-head--split">
-          <div>
-            <p class="bw-eyebrow">Know your roof</p>
-            <h2 class="bw-title" id="bw-types-title">Flat roof or shingle roof? <span class="bw-hl">We work on both.</span></h2>
-          </div>
-          <div class="bw-head__side">
-            <p class="bw-lede">Brooklyn row houses and brownstones usually sit under flat roofs, while many detached homes in nearby Queens have pitched shingle roofs. Each one wears out in its own way.</p>
-          </div>
+  <!-- ===== Flat & shingle (brooklyn.html .flatshingle) ===== -->
+  <section class="bw-section bw-section--pale" id="flat-shingle" aria-labelledby="bw-fs-title">
+    <div class="bw-container">
+      <div class="bw-head bw-head--split">
+        <div>
+          <p class="bw-eyebrow">Flat or shingle</p>
+          <h2 class="bw-title" id="bw-fs-title">Flat &amp; Shingle Roofing in Brooklyn</h2>
         </div>
-
-        <div class="bw-compare">
-          <article class="bw-roofcard">
-            <div class="bw-roofcard__head">
-              <svg class="bw-ico bw-roofcard__art" aria-hidden="true"><use href="#bw-i-flatroof"/></svg>
-              <div>
-                <h3 class="bw-roofcard__title">Flat roofs</h3>
-                <p class="bw-roofcard__sub">Low-slope roofs behind a parapet wall</p>
-              </div>
-            </div>
-            <dl class="bw-roofcard__rows">
-              <div><dt>Where you&rsquo;ll see them</dt><dd>Row houses, brownstones, walk-ups, and corner storefronts.</dd></div>
-              <div><dt>What goes wrong</dt><dd>Ponding water, split seams, clogged drains, and worn flashing where the roof meets the parapet.</dd></div>
-              <div><dt>What we do</dt><dd>Inspections, leak repairs, flashing repairs, and full tear-off and replacement.</dd></div>
+        <p class="bw-lede">Row houses and brownstones in Bushwick mostly have flat roofs, while many houses in Ridgewood and Glendale have pitched shingle roofs. We look at the building first, then recommend the repair or new roof that suits it.</p>
+      </div>
+      <div class="bw-roofsys-grid bw-slider">
+        <article class="bw-roofsys">
+          <div class="bw-roofsys__media"><img src="images/jobs/bw-job-crew-flat-roof-seams.jpg" alt="Bushwick Roofing crew sealing the seams of a new flat roof in Brooklyn" width="1600" height="900" loading="lazy"><span>Low-slope roofs</span></div>
+          <div class="bw-roofsys__body">
+            <p class="bw-roofsys__type">Row houses &middot; brownstones &middot; storefronts</p>
+            <h3>Flat roofing</h3>
+            <p>Flat roofs sealed at the seams, drains, and parapet walls so rain runs off instead of sitting on the roof.</p>
+            <dl>
+              <div><dt>Buildings</dt><dd>Row houses, brownstones, walk-ups, and storefronts</dd></div>
+              <div><dt>Common needs</dt><dd>Leaks, ponding water, worn flashing, and new roofs</dd></div>
             </dl>
-          </article>
-
-          <span class="bw-compare__vs" aria-hidden="true">vs</span>
-
-          <article class="bw-roofcard">
-            <div class="bw-roofcard__head">
-              <svg class="bw-ico bw-roofcard__art" aria-hidden="true"><use href="#bw-i-pitched"/></svg>
-              <div>
-                <h3 class="bw-roofcard__title">Shingle roofs</h3>
-                <p class="bw-roofcard__sub">Sloped roofs covered in overlapping shingles</p>
-              </div>
-            </div>
-            <dl class="bw-roofcard__rows">
-              <div><dt>Where you&rsquo;ll see them</dt><dd>Detached and semi-detached houses, dormers, and garages.</dd></div>
-              <div><dt>What goes wrong</dt><dd>Lifted or missing shingles, worn valleys, and leaks around chimneys and skylights.</dd></div>
-              <div><dt>What we do</dt><dd>Shingle repairs, chimney flashing, skylight repairs, and complete new shingle roofs.</dd></div>
+            <a class="bw-btn bw-btn--accent" href="contact-us.html">Request a Free Estimate</a>
+          </div>
+        </article>
+        <article class="bw-roofsys">
+          <div class="bw-roofsys__media"><img src="images/jobs/bw-job-aerial-shingle-reroof-underlayment.jpg" alt="Aerial view of a Bushwick Roofing crew laying new underlayment on a shingle roof" width="1440" height="1080" loading="lazy"><span>Pitched roofs</span></div>
+          <div class="bw-roofsys__body">
+            <p class="bw-roofsys__type">Detached &middot; semi-detached &middot; two-family</p>
+            <h3>Shingle roofing</h3>
+            <p>Shingle roofs for houses with a pitched roof, with the flashing around chimneys and skylights redone at the same time.</p>
+            <dl>
+              <div><dt>Buildings</dt><dd>Detached and semi-detached houses</dd></div>
+              <div><dt>Common needs</dt><dd>Missing shingles, storm damage, and full re-roofs</dd></div>
             </dl>
-          </article>
-        </div>
+            <a class="bw-btn bw-btn--accent" href="contact-us.html">Request a Free Estimate</a>
+          </div>
+        </article>
+      </div>
+      <p class="bw-swipe-hint" aria-hidden="true">&larr; Swipe to see more &rarr;</p>
+    </div>
+  </section>
 
-        <h3 class="bw-buildings__title">Buildings we work on</h3>
-        <ul class="bw-buildings">
-          <li class="bw-building"><span class="bw-building__icon" aria-hidden="true"><i class="fa-solid fa-city"></i></span><div><p class="bw-building__name">Row houses</p><p class="bw-building__text">Shared walls and flat roofs, block after block.</p></div></li>
-          <li class="bw-building"><span class="bw-building__icon" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></span><div><p class="bw-building__name">Brownstones</p><p class="bw-building__text">Older roofs and parapet walls that need a careful hand.</p></div></li>
-          <li class="bw-building"><span class="bw-building__icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span><div><p class="bw-building__name">Multi-family buildings</p><p class="bw-building__text">Apartment roofs where one leak can reach several homes.</p></div></li>
-          <li class="bw-building"><span class="bw-building__icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span><div><p class="bw-building__name">Storefronts and commercial</p><p class="bw-building__text">Shop and mixed-use roofs, fixed so business can carry on.</p></div></li>
+  <!-- ===== Banner 1: free estimate (brooklyn.html .cta-band) ===== -->
+  <section class="bw-ctaband" id="estimate" aria-labelledby="bw-cta-title">
+    <img class="bw-ctaband__bg" src="images/bw-aerial-crew-rowhouses.jpg" alt="" width="1400" height="700" loading="lazy">
+    <div class="bw-container bw-ctaband__inner">
+      <p class="bw-eyebrow bw-eyebrow--light">Free &middot; No obligation</p>
+      <h2 class="bw-ctaband__title" id="bw-cta-title">Free Roof Estimates From Bushwick Roofing</h2>
+      <p class="bw-ctaband__text">Tell us what&rsquo;s going on with your roof. We&rsquo;ll come out, take a look, and give you a clear price before any work starts.</p>
+      <div class="bw-ctaband__actions bw-actions bw-actions--center bw-actions--pair">
+        <a class="bw-btn bw-btn--white" href="contact-us.html">Get a Free Estimate</a>
+        <a class="bw-btn bw-btn--call" href="tel:+17182857841"><svg class="bw-btn__icon" aria-hidden="true"><use href="#bw-i-phone"/></svg><span class="bw-tel">Call (718) 285-7841</span></a>
+      </div>
+      <ul class="bw-ctaband__note"><li>Licensed &amp; insured</li><li>Google 5.0 rated</li><li>Open 24/7</li></ul>
+    </div>
+  </section>
+
+  <!-- ===== Building types (brooklyn.html .bk-types) ===== -->
+  <section class="bw-section bw-section--sky" id="building-types" aria-labelledby="bw-types-title">
+    <div class="bw-container">
+      <div class="bw-head bw-head--center">
+        <p class="bw-eyebrow">Building types</p>
+        <h2 class="bw-title" id="bw-types-title">Roofing for Row Houses, Walk-Ups, and Storefronts</h2>
+        <p class="bw-lede">A row house roof and a storefront roof leak in different places. We plan each job around the building, how water drains off it, and the people inside.</p>
+      </div>
+      <ul class="bw-types bw-slider" aria-label="Building types we roof">
+        <li class="bw-types__card">
+          <span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-row"/></svg></span>
+          <p class="bw-types__tag">Flat roof &middot; parapet walls</p>
+          <h3 class="bw-types__title">Row Houses &amp; Brownstones</h3>
+          <p class="bw-types__text">Long rows of attached houses with flat roofs. We pay close attention to the parapet walls and the joint with the roof next door.</p>
+        </li>
+        <li class="bw-types__card">
+          <span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-building"/></svg></span>
+          <p class="bw-types__tag">Flat roof &middot; bulkheads &amp; hatches</p>
+          <h3 class="bw-types__title">Walk-Ups &amp; Apartment Buildings</h3>
+          <p class="bw-types__text">Bigger roofs with bulkheads, roof hatches, and skylights to seal. Residents get notice before the work starts.</p>
+        </li>
+        <li class="bw-types__card">
+          <span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-store"/></svg></span>
+          <p class="bw-types__tag">Flat roof &middot; rooftop units</p>
+          <h3 class="bw-types__title">Storefronts &amp; Mixed-Use Buildings</h3>
+          <p class="bw-types__text">Apartments over a shop on Knickerbocker Ave or Myrtle Ave. We schedule the work so the store can stay open.</p>
+        </li>
+        <li class="bw-types__card">
+          <span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-home"/></svg></span>
+          <p class="bw-types__tag">Shingle roof &middot; flat extensions</p>
+          <h3 class="bw-types__title">Detached &amp; Semi-Detached Houses</h3>
+          <p class="bw-types__text">Pitched roofs in Ridgewood and Glendale, often with a flat roof over the back extension. We fix both and seal where they meet.</p>
+        </li>
+        <li class="bw-types__card">
+          <span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-siding"/></svg></span>
+          <p class="bw-types__tag">Roof &middot; siding &middot; gutters</p>
+          <h3 class="bw-types__title">Frame Houses With Siding</h3>
+          <p class="bw-types__text">Wood-frame houses where the roof, gutters, and siding all keep water out. We check all three on the same visit.</p>
+        </li>
+        <li class="bw-types__card">
+          <span class="bw-iconbox"><svg aria-hidden="true"><use href="#bw-i-layers"/></svg></span>
+          <p class="bw-types__tag">Flat roof &middot; decks &amp; bulkheads</p>
+          <h3 class="bw-types__title">Roof Decks &amp; Condo Buildings</h3>
+          <p class="bw-types__text">Roofs with a deck, pavers, or a bulkhead on top. We plan the roof work around the finished space so it stays usable.</p>
+        </li>
+      </ul>
+      <p class="bw-swipe-hint" aria-hidden="true">&larr; Swipe to see more &rarr;</p>
+    </div>
+  </section>
+
+  <!-- ===== Areas (brooklyn.html .areas) ===== -->
+  <section class="bw-section bw-section--white" id="areas" aria-labelledby="bw-areas-title">
+    <div class="bw-container">
+      <div class="bw-head bw-head--split">
+        <div>
+          <p class="bw-eyebrow">Areas we serve</p>
+          <h2 class="bw-title" id="bw-areas-title">Neighborhoods We Serve</h2>
+        </div>
+        <p class="bw-lede">Bushwick Roofing is based on Knickerbocker Ave, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods, including these.</p>
+      </div>
+      <div class="bw-areas">
+        <ul class="bw-areas__list bw-slider" aria-label="Neighborhoods we serve">
+          <li class="bw-areas__item bw-areas__item--main"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Bushwick <small>Brooklyn &middot; home base</small></span></li>
+          <li class="bw-areas__item bw-areas__item--main"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Ridgewood <small>Queens</small></span></li>
+          <li class="bw-areas__item bw-areas__item--main"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Glendale <small>Queens</small></span></li>
+          <li class="bw-areas__item"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Bedford-Stuyvesant <small>Brooklyn</small></span></li>
+          <li class="bw-areas__item"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Williamsburg <small>Brooklyn</small></span></li>
+          <li class="bw-areas__item"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>East Williamsburg <small>Brooklyn</small></span></li>
+          <li class="bw-areas__item"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Greenpoint <small>Brooklyn</small></span></li>
+          <li class="bw-areas__item"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Maspeth <small>Queens</small></span></li>
+          <li class="bw-areas__item"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>Middle Village <small>Queens</small></span></li>
+        </ul>
+        <p class="bw-swipe-hint" aria-hidden="true">&larr; Swipe to see more &rarr;</p>
+        <div class="bw-areas__bar"><a class="bw-btn bw-btn--accent" href="contact-us.html">Get a Free Estimate</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Banner 2: 24/7 emergency (bronx photo banner .nb-banner) ===== -->
+  <section class="bw-banner" id="emergency" aria-labelledby="bw-emergency-title">
+    <img class="bw-banner__img" src="images/jobs/bw-job-aerial-crew-long-flat-roof.jpg" alt="Aerial view of a Bushwick Roofing crew working on a long flat roof" width="1600" height="1066" loading="lazy">
+    <div class="bw-container bw-banner__inner">
+      <p class="bw-eyebrow bw-eyebrow--light">Open 24/7</p>
+      <h2 class="bw-banner__title" id="bw-emergency-title">Roof Leaking Right Now?<br> <span class="bw-accent">Call Us Any Hour</span></h2>
+      <p class="bw-banner__text">Emergency roof repair for active leaks and storm damage, day or night, weekends included.</p>
+      <div class="bw-actions bw-actions--center bw-actions--pair">
+        <a class="bw-btn bw-btn--white" href="contact-us.html">Get a Free Estimate</a>
+        <a class="bw-btn bw-btn--call" href="tel:+17182857841"><svg class="bw-btn__icon" aria-hidden="true"><use href="#bw-i-phone"/></svg><span class="bw-tel">Call (718) 285-7841</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ (brooklyn.html .faq) ===== -->
+  <section class="bw-section bw-section--pale" id="faq" aria-labelledby="bw-faq-title">
+    <div class="bw-container bw-faq">
+      <div class="bw-faq__intro">
+        <p class="bw-eyebrow">FAQs</p>
+        <h2 class="bw-title" id="bw-faq-title">Frequently Asked Questions</h2>
+        <p class="bw-lede">Quick answers for property owners in Bushwick and nearby neighborhoods.</p>
+        <a class="bw-btn bw-btn--accent" href="contact-us.html">Get a Free Estimate</a>
+      </div>
+      <div class="bw-faq__list" data-accordion>
+        <details name="bw-faq-home"><summary>Do you repair flat roofs on row houses?</summary><p>Yes. Most of our work is on flat roofs, including row houses, brownstones, walk-ups, and storefronts in Bushwick and across Brooklyn.</p></details>
+        <details name="bw-faq-home"><summary>Are your estimates free?</summary><p>Yes. Bushwick Roofing gives free estimates. We look at the roof first and give you a price before any work starts.</p></details>
+        <details name="bw-faq-home"><summary>Can you come out for a leak at night or on a weekend?</summary><p>Yes. We&rsquo;re open 24 hours a day, 7 days a week for emergency roof repair. Call <a class="bw-tel" href="tel:+17182857841">(718) 285-7841</a> any time.</p></details>
+        <details name="bw-faq-home"><summary>Which neighborhoods do you serve?</summary><p>We serve Bushwick, across Brooklyn, and nearby Queens neighborhoods, including Ridgewood, Glendale, Maspeth, and Middle Village.</p></details>
+        <details name="bw-faq-home"><summary>Do you work on siding, gutters, and masonry?</summary><p>Yes. Along with roofing, Bushwick Roofing repairs siding, gutters, and masonry such as chimneys and parapet walls.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews (brooklyn.html .bk-reviews) + Trustindex fallback card ===== -->
+  <section class="bw-section bw-section--white bw-reviews" id="reviews" aria-labelledby="bw-reviews-title">
+    <div class="bw-container">
+      <div class="bw-reviews__head">
+        <div>
+          <p class="bw-eyebrow">Reviews</p>
+          <h2 class="bw-title" id="bw-reviews-title">What Bushwick Roofing Customers Say</h2>
+        </div>
+        <ul class="bw-reviews__badges" aria-label="Our ratings">
+          <li class="bw-rating"><svg class="bw-rating__logo" role="img" aria-label="Google"><use href="#bw-i-google"/></svg><span><strong>5.0</strong> <span class="bw-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Google rating</small></span></li>
+          <li class="bw-rating"><img class="bw-rating__logo" src="images/yelp-badge.png" alt="Yelp" width="540" height="539" loading="lazy"><span><strong>5.0</strong> <span class="bw-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Yelp rating</small></span></li>
         </ul>
       </div>
-    </section>
-
-
-    <!-- ================= 8. Banner 2: 24/7 emergency ================= -->
-    <section class="bw-banner bw-banner--alert" id="emergency" aria-labelledby="bw-emergency-title">
-      <img class="bw-banner__img" src="images/bw-flat-roof-deck.jpg" alt="A finished flat roof deck at sunset" width="1400" height="700" loading="lazy">
-      <div class="bw-container bw-banner__inner">
-        <p class="bw-eyebrow bw-eyebrow--light bw-banner__eyebrow"><span class="bw-pulse" aria-hidden="true"></span>24/7 emergency roof repair</p>
-        <h2 class="bw-banner__quote" id="bw-emergency-title">Leak at 2 a.m.? <em>We pick up at 2 a.m.</em></h2>
-        <p class="bw-banner__text">Bushwick Roofing is open 24 hours a day, 7 days a week. Call, and we&rsquo;ll help you stop the water first and sort out the repair after.</p>
-        <div class="bw-actions bw-actions--center">
-          <a class="bw-btn bw-btn--call bw-btn--xl" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
-        </div>
-        <a class="bw-banner__sublink" href="#contact-form">Not an emergency? Get a free estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
-    </section>
-
-
-    <!-- ================= 9. Reviews: Google + Yelp badges beside the Trustindex widget ================= -->
-    <section class="bw-section bw-section--white" id="reviews" aria-labelledby="bw-reviews-title">
-      <div class="bw-container">
-        <div class="bw-head bw-head--split">
+      <!-- Trustindex: live Google reviews widget (renders on the real domain only; the card below hides once it draws) -->
+      <div class="bw-ti-slot">
+        <script defer async src="https://cdn.trustindex.io/loader.js?50ce66e705e7488dfb2653fb0f8"></script>
+        <div class="bw-gcard">
+          <span class="bw-gcard__logo"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg></span>
           <div>
-            <p class="bw-eyebrow">Reviews</p>
-            <h2 class="bw-title" id="bw-reviews-title">What customers say about <span class="bw-hl">Bushwick Roofing</span></h2>
+            <p class="bw-gcard__title">5.0 <span class="bw-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> on Google</p>
+            <p class="bw-gcard__text">See what customers say about Bushwick Roofing on Google.</p>
           </div>
-          <div class="bw-head__side">
-            <p class="bw-lede">Real reviews from the people we&rsquo;ve worked for, pulled straight from Google.</p>
-          </div>
-        </div>
-
-        <div class="bw-reviews">
-          <ul class="bw-reviews__scores" aria-label="Ratings">
-            <li>
-              <a class="bw-score" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">
-                <span class="bw-score__logo"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg></span>
-                <span class="bw-score__body">
-                  <span class="bw-score__value"><span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span></span>
-                  <span class="bw-score__name">Google<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <span class="bw-score">
-                <span class="bw-score__logo bw-score__logo--yelp"><img src="images/yelp-badge.png" alt="Yelp" width="540" height="539" loading="lazy"></span>
-                <span class="bw-score__body">
-                  <span class="bw-score__value"><span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span></span>
-                  <span class="bw-score__name">Yelp</span>
-                </span>
-              </span>
-            </li>
-          </ul>
-
-          <!-- Trustindex widget (Google reviews) -->
-          <div class="bw-ti-slot" data-trustindex-id="50ce66e705e7488dfb2653fb0f8">
-            <script defer async src="https://cdn.trustindex.io/loader.js?50ce66e705e7488dfb2653fb0f8"></script>
-            <div class="bw-gcard">
-              <span class="bw-gcard__logo"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg></span>
-              <div>
-                <p class="bw-gcard__title"><span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span></p>
-                <p class="bw-gcard__text">See what customers say about Bushwick Roofing on Google.</p>
-              </div>
-              <a class="bw-btn bw-btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">Read our Google reviews<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </div>
+          <a class="bw-btn bw-btn--navy" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">Read our Google reviews</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-
-    <!-- ================= 10. Service area: chips + business map ================= -->
-    <section class="bw-section bw-section--pale" id="areas" aria-labelledby="bw-areas-title">
-      <div class="bw-container bw-areas">
-        <div class="bw-areas__info">
-          <p class="bw-eyebrow">Service area</p>
-          <h2 class="bw-title" id="bw-areas-title">Rooted in Bushwick. <span class="bw-hl">Working across Brooklyn.</span></h2>
-          <p class="bw-lede">Bushwick Roofing is based at 519 Knickerbocker Ave, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods.</p>
-
-          <div class="bw-areas__group">
-            <p class="bw-areas__label">Home base</p>
-            <ul class="bw-chips"><li class="bw-chip bw-chip--main">Bushwick</li></ul>
+  <!-- ===== Contact (brooklyn.html .contact--compact) ===== -->
+  <section class="bw-section bw-section--sky bw-contact" id="contact" aria-labelledby="bw-contact-title">
+    <div class="bw-container bw-contact__inner">
+      <div class="bw-contact__location">
+        <div class="bw-contact__details">
+          <h2 id="bw-contact-title">Get In Touch</h2>
+          <div class="bw-contact__info">
+            <a class="bw-contact__phone" href="tel:+17182857841"><svg aria-hidden="true"><use href="#bw-i-phone"/></svg><span class="bw-tel">(718) 285-7841</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg><span>519 Knickerbocker Ave, Brooklyn, NY 11221</span></a>
+            <div><svg aria-hidden="true"><use href="#bw-i-clock"/></svg><span>Open 24 hours, 7 days a week</span></div>
           </div>
-          <div class="bw-areas__group">
-            <p class="bw-areas__label">Across Brooklyn</p>
-            <ul class="bw-chips">
-              <li class="bw-chip">Bedford-Stuyvesant</li>
-              <li class="bw-chip">Williamsburg</li>
-              <li class="bw-chip">East Williamsburg</li>
-              <li class="bw-chip">Greenpoint</li>
-              <li class="bw-chip bw-chip--more">and more of Brooklyn</li>
-            </ul>
-          </div>
-          <div class="bw-areas__group">
-            <p class="bw-areas__label">Nearby Queens</p>
-            <ul class="bw-chips">
-              <li class="bw-chip bw-chip--main">Ridgewood</li>
-              <li class="bw-chip bw-chip--main">Glendale</li>
-              <li class="bw-chip">Maspeth</li>
-              <li class="bw-chip">Middle Village</li>
-            </ul>
-          </div>
-
-          <ul class="bw-contact-list bw-areas__contact">
-            <li><span class="bw-contact-list__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><span><small>Office</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">519 Knickerbocker Ave, Brooklyn, NY 11221</a></span></li>
-            <li><span class="bw-contact-list__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><span><small>Call us</small><a class="bw-tel" href="tel:+17182857841">(718) 285-7841</a></span></li>
-          </ul>
         </div>
-
-        <div class="bw-map bw-areas__map">
+        <div class="bw-contact__map">
           <iframe src="https://maps.google.com/maps?q=Bushwick%20Roofing%2C%20519%20Knickerbocker%20Ave%2C%20Brooklyn%2C%20NY%2011221&amp;t=m&amp;z=14&amp;output=embed&amp;iwloc=near" title="Bushwick Roofing on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <a class="bw-map__link" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>Open in Google Maps</a>
         </div>
       </div>
-    </section>
-
-
-    <!-- ================= 11. FAQs (one open at a time) ================= -->
-    <section class="bw-section bw-section--white" id="faqs" aria-labelledby="bw-faq-title">
-      <div class="bw-container bw-faqwrap">
-        <div class="bw-faqwrap__intro">
-          <p class="bw-eyebrow">FAQs</p>
-          <h2 class="bw-title" id="bw-faq-title">Straight answers to <span class="bw-hl">common roof questions</span></h2>
-          <p class="bw-lede">Quick answers for Bushwick and Brooklyn property owners. If yours isn&rsquo;t here, just ask.</p>
-          <div class="bw-helpcard">
-            <span class="bw-helpcard__icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
-            <p class="bw-helpcard__title">Still have a question?</p>
-            <p class="bw-helpcard__text">Call Bushwick Roofing any time, day or night.</p>
-            <a class="bw-btn bw-btn--call bw-btn--block" href="tel:+17182857841"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="bw-tel">Call (718) 285-7841</span></a>
+      <div class="bw-quote bw-quote--contact">
+        <h3 class="bw-quote__title">Get a Free Estimate</h3>
+        <form class="bw-form" action="#" method="post" novalidate data-bw-form>
+          <div class="bw-form__row">
+            <div class="bw-field"><label class="bw-field__label" for="cf-name">Name</label><input class="bw-field__input" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required><p class="bw-field__error" hidden></p></div>
+            <div class="bw-field"><label class="bw-field__label" for="cf-phone">Phone</label><input class="bw-field__input" id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 000-0000" required><p class="bw-field__error" hidden></p></div>
           </div>
+          <div class="bw-field"><label class="bw-field__label" for="cf-address">Address</label><input class="bw-field__input" id="cf-address" name="address" type="text" autocomplete="street-address" placeholder="Street address, Brooklyn or Queens" required><p class="bw-field__error" hidden></p></div>
+          <div class="bw-field bw-field--grow"><label class="bw-field__label" for="cf-message">How Can We Help?</label><textarea class="bw-field__input bw-field__input--area" id="cf-message" name="message" rows="3" placeholder="A few shingles blew off our house in Ridgewood. Can you fix them this week?" required></textarea><p class="bw-field__error" hidden></p></div>
+          <button class="bw-btn bw-btn--accent bw-btn--block" type="submit">Request My Free Estimate</button>
+          <p class="bw-form__note"><svg aria-hidden="true"><use href="#bw-i-phone"/></svg>We&rsquo;ll call you back within the hour</p>
+        </form>
+        <div class="bw-quote__done" role="status" tabindex="-1" hidden data-bw-form-done>
+          <span class="bw-quote__done-icon" aria-hidden="true"><svg><use href="#bw-i-check"/></svg></span>
+          <p class="bw-quote__done-title">Thanks, your request is in.</p>
+          <p class="bw-quote__done-text">We&rsquo;ll call you back within the hour. Water coming in right now? <a href="tel:+17182857841">Call <span class="bw-tel">(718) 285-7841</span></a>.</p>
         </div>
-
-        <div class="bw-faq">
-          <details class="bw-faq__item" name="bw-faq" open>
-            <summary class="bw-faq__q">Will someone really pick up if I call at night?<span class="bw-faq__icon" aria-hidden="true"></span></summary>
-            <div class="bw-faq__a"><p>Yes. Bushwick Roofing is open 24 hours a day, 7 days a week, nights and weekends included. Call <a class="bw-tel" href="tel:+17182857841">(718) 285-7841</a> whenever the problem shows up.</p></div>
-          </details>
-          <details class="bw-faq__item" name="bw-faq">
-            <summary class="bw-faq__q">How much does an estimate cost?<span class="bw-faq__icon" aria-hidden="true"></span></summary>
-            <div class="bw-faq__a"><p>Nothing. Estimates are free. We look at the roof, explain what we found, and give you a price before any work begins.</p></div>
-          </details>
-          <details class="bw-faq__item" name="bw-faq">
-            <summary class="bw-faq__q">Should I repair my roof or replace it?<span class="bw-faq__icon" aria-hidden="true"></span></summary>
-            <div class="bw-faq__a"><p>It depends on the roof&rsquo;s age, how widespread the damage is, and how many patches it already carries. We inspect first, then tell you plainly which option makes sense for your building and why.</p></div>
-          </details>
-          <details class="bw-faq__item" name="bw-faq">
-            <summary class="bw-faq__q">Are you licensed and insured?<span class="bw-faq__icon" aria-hidden="true"></span></summary>
-            <div class="bw-faq__a"><p>Yes. Bushwick Roofing is a licensed and insured roofing contractor.</p></div>
-          </details>
-          <details class="bw-faq__item" name="bw-faq">
-            <summary class="bw-faq__q">Which neighborhoods do you cover?<span class="bw-faq__icon" aria-hidden="true"></span></summary>
-            <div class="bw-faq__a"><p>We&rsquo;re based in Bushwick and work across Brooklyn, plus nearby Queens neighborhoods such as Ridgewood, Glendale, Maspeth, and Middle Village. Not sure if you&rsquo;re in range? Call and ask.</p></div>
-          </details>
-          <details class="bw-faq__item" name="bw-faq">
-            <summary class="bw-faq__q">My roof is leaking right now. What do I do first?<span class="bw-faq__icon" aria-hidden="true"></span></summary>
-            <div class="bw-faq__a"><p>Move furniture and electronics away from the drip, catch the water with a bucket or towels, and stay off the roof. Then call <a class="bw-tel" href="tel:+17182857841">(718) 285-7841</a>. We&rsquo;re open 24/7.</p></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= 12. Final CTA + contact form ================= -->
-    <section class="bw-section bw-section--pale" id="contact" aria-labelledby="bw-contact-title">
-      <div class="bw-container">
-        <div class="bw-contact" id="contact-form">
-          <div class="bw-contact__panel bw-on-dark">
-            <p class="bw-eyebrow bw-eyebrow--light">Free estimates</p>
-            <h2 class="bw-title bw-title--light" id="bw-contact-title">Tell us about <span class="bw-hl">your roof</span></h2>
-            <p class="bw-lede bw-lede--light">Send the form and we&rsquo;ll call you back within the hour. In a hurry? Call Bushwick Roofing directly, day or night.</p>
-            <ul class="bw-contact-list">
-              <li><span class="bw-contact-list__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><span><small>Call us</small><a class="bw-tel" href="tel:+17182857841">(718) 285-7841</a></span></li>
-              <li><span class="bw-contact-list__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><span><small>Office</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">519 Knickerbocker Ave, Brooklyn, NY 11221</a></span></li>
-              <li><span class="bw-contact-list__icon" aria-hidden="true"><i class="fa-regular fa-clock"></i></span><span><small>Hours</small><strong>Open 24 hours, 7 days a week</strong></span></li>
-            </ul>
-            <ul class="bw-badges bw-badges--on-dark bw-contact__badges" aria-label="Ratings and credentials">
-              <li><span class="bw-badge"><span class="bw-badge__logo"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg></span><span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span></span></li>
-              <li><span class="bw-badge"><span class="bw-badge__logo bw-badge__logo--yelp"><img src="images/yelp-badge.png" alt="Yelp" width="540" height="539" loading="lazy"></span><span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span></span></li>
-              <li><span class="bw-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Licensed &amp; Insured</span></li>
-            </ul>
-          </div>
-
-          <div class="bw-contact__form">
-            <div class="bw-quote bw-quote--flat">
-              <h2 class="bw-quote__title">Get a Free Estimate</h2>
-              <form class="bw-form" action="#" method="post" novalidate data-bw-form>
-                <div class="bw-form__grid">
-                  <div class="bw-field">
-                    <label class="bw-field__label" for="cf-name">Name</label>
-                    <input class="bw-field__input" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
-                    <p class="bw-field__error" hidden></p>
-                  </div>
-                  <div class="bw-field">
-                    <label class="bw-field__label" for="cf-phone">Phone</label>
-                    <input class="bw-field__input" id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(718) 555-0123" required>
-                    <p class="bw-field__error" hidden></p>
-                  </div>
-                  <div class="bw-field bw-field--full">
-                    <label class="bw-field__label" for="cf-address">Address</label>
-                    <input class="bw-field__input" id="cf-address" name="address" type="text" autocomplete="street-address" placeholder="Street address and neighborhood" required>
-                    <p class="bw-field__error" hidden></p>
-                  </div>
-                  <div class="bw-field bw-field--full">
-                    <label class="bw-field__label" for="cf-message">How can we help?</label>
-                    <textarea class="bw-field__input bw-field__input--area" id="cf-message" name="message" rows="3" placeholder="e.g. Shingles came loose on the back slope during the wind on Sunday." required></textarea>
-                    <p class="bw-field__error" hidden></p>
-                  </div>
-                </div>
-                <button class="bw-btn bw-btn--primary bw-btn--lg bw-btn--block bw-form__submit" type="submit">Request My Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                <p class="bw-form__note"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i>We&rsquo;ll call you back within the hour</p>
-              </form>
-              <div class="bw-quote__done" role="status" tabindex="-1" hidden data-bw-form-done>
-                <span class="bw-quote__done-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
-                <p class="bw-quote__done-title">Thanks, your request is in.</p>
-                <p class="bw-quote__done-text">We&rsquo;ll call you back within the hour. Water coming in right now? <a href="tel:+17182857841">Call (718) 285-7841</a>.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- ================= Footer ================= -->
-  <footer class="bw-footer">
-    <div class="bw-container bw-footer__top">
-      <div class="bw-footer__brand">
-        <a class="bw-footer__logo" href="index.html" aria-label="Bushwick Roofing home"><img src="images/bushwick-roofing-logo.png" alt="Bushwick Roofing" width="355" height="346" loading="lazy"></a>
-        <p class="bw-footer__about">Bushwick Roofing is a licensed and insured roofing contractor at 519 Knickerbocker Ave, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods. Open 24/7, with free estimates.</p>
-        <a class="bw-btn bw-btn--white" href="#contact-form">Get a Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
-      <nav class="bw-footer__col" aria-label="Services">
-        <h2 class="bw-footer__head">Services</h2>
-        <ul class="bw-footer__links">
-          <li><a href="#services">Flat Roofing</a></li>
-          <li><a href="#services">Roof Repair</a></li>
-          <li><a href="#services">Roof Replacement</a></li>
-          <li><a href="#services">Shingle Roofing</a></li>
-          <li><a href="#services">Commercial Roofing</a></li>
-          <li><a href="#services">Emergency Roof Repair</a></li>
-          <li><a href="#services">Siding, Gutters, and Masonry</a></li>
-        </ul>
-      </nav>
-      <nav class="bw-footer__col" aria-label="Company">
-        <h2 class="bw-footer__head">Company</h2>
-        <ul class="bw-footer__links">
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#process">How We Work</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#areas">Service Areas</a></li>
-          <li><a href="#faqs">FAQ</a></li>
-          <li><a href="#contact-form">Contact Us</a></li>
-        </ul>
-      </nav>
-      <div class="bw-footer__col bw-footer__contactcol">
-        <h2 class="bw-footer__head">Contact</h2>
-        <ul class="bw-footer__contact">
-          <li><span class="bw-footer__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><span><small>Call us</small><a class="bw-tel" href="tel:+17182857841">(718) 285-7841</a></span></li>
-          <li><span class="bw-footer__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><span><small>Office</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">519 Knickerbocker Ave<br>Brooklyn, NY 11221</a></span></li>
-          <li><span class="bw-footer__icon" aria-hidden="true"><i class="fa-regular fa-clock"></i></span><span><small>Hours</small><strong>Open 24/7</strong></span></li>
-        </ul>
-        <ul class="bw-footer__social">
-          <li><a href="https://www.facebook.com/bushwickroofing" target="_blank" rel="noopener" aria-label="Bushwick Roofing on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
-          <li><a href="https://www.instagram.com/bushwick_roofing" target="_blank" rel="noopener" aria-label="Bushwick Roofing on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-          <li><a href="https://x.com/BushwickRoofing" target="_blank" rel="noopener" aria-label="Bushwick Roofing on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
-        </ul>
       </div>
     </div>
-    <div class="bw-footer__base">
-      <div class="bw-container bw-footer__base-inner">
-        <ul class="bw-badges bw-badges--on-dark" aria-label="Ratings and credentials">
-          <li>
-            <a class="bw-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">
-              <span class="bw-badge__logo"><svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg></span>
-              <span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span>
-            </a>
-          </li>
-          <li>
-            <span class="bw-badge">
-              <span class="bw-badge__logo bw-badge__logo--yelp"><img src="images/yelp-badge.png" alt="Yelp" width="540" height="539" loading="lazy"></span>
-              <span class="bw-rating"><span class="bw-rating__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="bw-rating__label">Reviews</span></span>
-            </span>
-          </li>
-          <li><span class="bw-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Licensed &amp; Insured</span></li>
-          <li><span class="bw-badge"><i class="fa-regular fa-clock" aria-hidden="true"></i>Open 24/7</span></li>
-        </ul>
-        <p>&copy; 2026 Bushwick Roofing. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+  </section>
 
-  <script src="js/bushwick.js?v=1" defer></script>
+</main>
+
+<!-- ===== SHARED: footer (copy verbatim to every page) ===== -->
+<footer class="bw-footer" id="footer">
+  <div class="bw-container bw-footer__top">
+    <div class="bw-footer__brand">
+      <a class="bw-footer__logo" href="index.html" aria-label="Bushwick Roofing home"><img src="images/bushwick-roofing-logo.png" alt="Bushwick Roofing" width="355" height="346" loading="lazy"></a>
+      <p class="bw-footer__about">Bushwick Roofing repairs and replaces flat and shingle roofs on row houses, brownstones, and storefronts, serving Bushwick, across Brooklyn, and nearby Queens neighborhoods. Licensed and insured, open 24/7.</p>
+      <a class="bw-btn bw-btn--accent bw-footer__cta" href="contact-us.html">Get a Free Estimate</a>
+    </div>
+
+    <nav class="bw-footer__col" aria-label="Roofing">
+      <h2 class="bw-footer__heading">Roofing</h2>
+      <ul class="bw-footer__links">
+        <li><a href="flat-roofing.html">Flat Roofing</a></li>
+        <li><a href="index.html#services">Shingle Roofing</a></li>
+        <li><a href="index.html#services">Roof Repair</a></li>
+        <li><a href="index.html#services">Roof Replacement</a></li>
+        <li><a href="index.html#services">Commercial Roofing</a></li>
+        <li><a href="index.html#services">Emergency Roof Repair</a></li>
+      </ul>
+    </nav>
+
+    <nav class="bw-footer__col" aria-label="Services">
+      <h2 class="bw-footer__heading">Services</h2>
+      <ul class="bw-footer__links">
+        <li><a href="index.html#services">Siding</a></li>
+        <li><a href="index.html#services">Gutters</a></li>
+        <li><a href="index.html#services">Masonry</a></li>
+        <li><a href="index.html#services">Roof Inspection</a></li>
+        <li><a href="index.html#areas">Neighborhoods We Serve</a></li>
+      </ul>
+    </nav>
+
+    <nav class="bw-footer__col" aria-label="Company">
+      <h2 class="bw-footer__heading">Company</h2>
+      <ul class="bw-footer__links">
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="bw-footer__contactbar">
+    <div class="bw-container bw-footer__midrow">
+      <ul class="bw-footer__badges" aria-label="Customer ratings">
+        <li class="bw-footer__rating">
+          <svg role="img" aria-label="Google"><use href="#bw-i-google"/></svg>
+          <a class="bw-footer__score" href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener"><strong>5.0</strong> <span class="bw-footer__star" aria-hidden="true">&#9733;</span> <strong class="bw-footer__source">Google</strong><span class="bw-sr"> rating, 5.0 out of 5</span></a>
+        </li>
+        <li class="bw-footer__yelp">
+          <img src="images/yelp-badge.png" alt="People love us on Yelp, 5.0 rating" width="540" height="539" loading="lazy" decoding="async">
+        </li>
+        <li class="bw-footer__licensed">
+          <span class="bw-footer__shield"><svg aria-hidden="true"><use href="#bw-i-shield"/></svg></span>
+          <span>Licensed &amp; Insured</span>
+        </li>
+      </ul>
+
+      <ul class="bw-footer__contacts">
+        <li>
+          <span class="bw-footer__icon"><svg aria-hidden="true"><use href="#bw-i-phone"/></svg></span>
+          <div>
+            <p class="bw-footer__label">Call Us</p>
+            <p class="bw-footer__value"><a href="tel:+17182857841">(718) 285-7841</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="bw-footer__icon"><svg aria-hidden="true"><use href="#bw-i-pin"/></svg></span>
+          <div>
+            <p class="bw-footer__label">Office Address</p>
+            <p class="bw-footer__value"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bushwick+Roofing+519+Knickerbocker+Ave+Brooklyn" target="_blank" rel="noopener">519 Knickerbocker Ave<br>Brooklyn, NY 11221</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="bw-footer__icon"><svg aria-hidden="true"><use href="#bw-i-clock"/></svg></span>
+          <div>
+            <p class="bw-footer__label">Hours</p>
+            <p class="bw-footer__value">Open 24/7</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bw-container bw-footer__bottom">
+    <ul class="bw-footer__socials" aria-label="Bushwick Roofing on social media">
+      <li><a href="https://www.facebook.com/bushwickroofing" target="_blank" rel="noopener" aria-label="Facebook"><svg class="bw-footer__fb" aria-hidden="true"><use href="#bw-i-fb"/></svg></a></li>
+      <li><a href="https://www.instagram.com/bushwick_roofing" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#bw-i-ig"/></svg></a></li>
+      <li><a href="https://x.com/BushwickRoofing" target="_blank" rel="noopener" aria-label="X"><svg aria-hidden="true"><use href="#bw-i-x"/></svg></a></li>
+    </ul>
+    <p class="bw-footer__copy">&copy; 2026 Bushwick Roofing. All rights reserved.</p>
+    <a class="bw-footer__totop" href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#bw-i-up"/></svg></a>
+  </div>
+</footer>
+<!-- ===== /SHARED: footer ===== -->
+
+<script src="js/bushwick.js?v=2" defer></script>
 </body>
 </html>

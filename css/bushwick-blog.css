@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Bushwick Roofing: blog.html
+   Loads after css/bushwick.css (tokens, buttons, eyebrows, page hero, swipe
+   rows, header, footer). This file adds the blog parts. Prefix bw-bl-.
+
+    1. Meta row + topic tag
+    2. Topic filter strip
+    3. Featured post
+    4. Post grid
+    5. CTA banner: kit .bw-splitcta (no page rules)
+    6. Responsive
+   ========================================================================== */
+
+
+/* 1. Meta row + topic tag ---------------------------------------------------- */
+.bw-bl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; color: var(--bw-text); font-size: .8125rem; font-weight: 500; line-height: 1.2; }
+.bw-bl-tag { display: inline-flex; align-items: center; padding: .22rem .5rem; border-radius: 4px; background: var(--bw-orange-wash); color: var(--bw-orange-700); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+
+/* 2. Topic filter strip ------------------------------------------------------ */
+.bw-bl-topics { border-bottom: 1px solid var(--bw-line); background: #fff; }
+.bw-bl-topics__inner { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding-block: .9rem; }
+.bw-bl-topics__label { color: var(--bw-text); font-size: clamp(.75rem, .71rem + .16vw, .8125rem); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bw-bl-topics__chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bw-bl-chip {
+  min-height: 2.75rem; padding: .5rem 1.1rem;
+  border: 1px solid var(--bw-line); border-radius: 6px; background: #fff; cursor: pointer;
+  color: var(--bw-navy); font-size: .9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.bw-bl-chip:hover { border-color: var(--bw-orange); color: var(--bw-orange-700); }
+.bw-bl-chip[aria-pressed="true"] { border-color: var(--bw-navy); background: var(--bw-navy); color: #fff; }
+.bw-bl-topics__count { margin-left: auto; color: var(--bw-text); font-size: .875rem; }
+.bw-bl-topics .bw-swipe-hint { margin: 0; }
+
+
+/* 3. Featured post ----------------------------------------------------------- */
+.bw-bl-featured[hidden] { display: none; }
+.bw-bl-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; box-shadow: 0 14px 40px rgba(0, 31, 61, .06); }
+.bw-bl-feature__media { position: relative; min-height: 0; aspect-ratio: 16 / 9; max-height: 25rem; overflow: hidden; background: var(--bw-navy); }
+.bw-bl-feature__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.bw-bl-feature__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .85rem; min-width: 0; padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+.bw-bl-feature__body .bw-eyebrow { margin-bottom: 0; }
+.bw-bl-feature__title { font-size: clamp(1.5rem, 1.15rem + .9vw, 2rem); line-height: 1.2; letter-spacing: -.02em; }
+.bw-bl-feature__excerpt { max-width: 56ch; color: var(--bw-text); font-size: 1rem; line-height: 1.6; }
+.bw-bl-feature__btn { margin-top: .35rem; }
+
+
+/* 4. Post grid --------------------------------------------------------------- */
+.bw-bl-list .bw-head { margin-bottom: .875rem; }
+.bw-bl-list .bw-title { max-width: none; }
+.bw-bl-list .bw-head--split .bw-lede { max-width: 48ch; }
+.bw-bl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.bw-bl-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, .38fr) minmax(0, .62fr);
+  min-width: 0; overflow: hidden;
+  border: 1px solid var(--bw-line); border-radius: 8px; background: #fff;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.bw-bl-card:hover, .bw-bl-card:focus-within { transform: translateY(-3px); border-color: var(--bw-line-strong); box-shadow: 0 16px 34px rgba(0, 31, 61, .1); }
+.bw-bl-card:focus-within { outline: 3px solid var(--bw-orange); outline-offset: 3px; }
+.bw-bl-card__media { position: relative; min-height: 0; overflow: hidden; background: var(--bw-navy); }
+.bw-bl-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.bw-bl-card:hover .bw-bl-card__media img { transform: scale(1.04); }
+.bw-bl-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 0; padding: .6rem 1.25rem .65rem; }
+/* Title: a three-line slot (the real post titles run long); excerpt: three
+   lines, so every card is the same height. The clamps are only a safety net. */
+.bw-bl-card__title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  min-height: calc(3 * 1.25em);
+  font-size: 1rem; line-height: 1.25; letter-spacing: -.01em;
+}
+.bw-bl-card__excerpt {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  min-height: calc(3 * 1.45em);
+  color: var(--bw-text); font-size: .875rem; line-height: 1.45;
+}
+.bw-bl-card__link { display: inline-flex; align-items: center; gap: .45rem; margin-top: auto; color: var(--bw-orange-700); font-size: .875rem; font-weight: 700; text-decoration: none; }
+.bw-bl-card__link::after { content: ""; position: absolute; z-index: 2; inset: 0; }
+.bw-bl-card__link svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform .2s ease; }
+.bw-bl-card:hover .bw-bl-card__link svg { transform: translateX(3px); }
+.bw-bl-card:focus-within .bw-bl-card__link:focus-visible { outline: none; }
+.bw-bl-card--ask .bw-bl-card__media::after { content: ""; position: absolute; inset: 0; background: rgba(0, 31, 61, .25); }
+.bw-bl-card--ask .bw-bl-tag { background: var(--bw-navy); color: #fff; }
+.bw-bl-list .bw-title:focus { outline: none; }
+
+/* Pager: six posts a page. Current page orange, the rest navy outline. */
+.bw-bl-pager { display: flex; align-items: center; justify-content: center; gap: .375rem; margin-top: 1.25rem; }
+.bw-bl-pager__list { display: flex; align-items: center; gap: .375rem; }
+.bw-bl-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-width: 2.75rem; height: 2.75rem; margin: 0; padding: 0 .8rem;
+  border: 2px solid var(--bw-navy); border-radius: 6px; background: #fff; cursor: pointer;
+  color: var(--bw-navy); font-family: inherit; font-size: .9375rem; font-weight: 700; line-height: 1;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.bw-bl-pager__btn span[aria-hidden] { font-size: 1.25rem; line-height: 1; }
+.bw-bl-pager__btn:hover:not(:disabled):not([aria-current="page"]) { background: var(--bw-navy); color: #fff; }
+.bw-bl-pager__btn[aria-current="page"] { border-color: var(--bw-orange); background: var(--bw-orange); color: var(--bw-ink); cursor: default; }
+.bw-bl-pager__btn:disabled { opacity: .4; cursor: not-allowed; }
+.bw-bl-pager__gap { min-width: 1.25rem; color: var(--bw-navy); font-weight: 700; text-align: center; }
+/* "Ask the team" below the pager when the last page is already full: one card, one column wide, centred. */
+.bw-bl-after { display: grid; grid-template-columns: minmax(0, calc((100% - .75rem) / 2)); justify-content: center; margin-top: 1.25rem; }
+
+
+
+/* 6. Responsive -------------------------------------------------------------- */
+@media (max-width: 64rem) {
+  .bw-bl-feature { grid-template-columns: 1fr; }
+  .bw-bl-feature__media { aspect-ratio: 16 / 7; max-height: none; }
+  .bw-bl-grid { grid-template-columns: 1fr; }
+  .bw-bl-after { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .bw-bl-topics__count { margin-left: 0; flex-basis: 100%; }
+}
+@media (max-width: 40rem) {
+  /* Topic chips scroll sideways instead of wrapping into rows; the hint says so. */
+  .bw-bl-topics__inner { gap: .5rem; padding-block: .75rem; }
+  .bw-bl-topics__chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 2 * var(--bw-edge)); margin-inline: calc(-1 * var(--bw-edge)); padding-inline: var(--bw-edge); scrollbar-width: none; }
+  .bw-bl-topics__chips::-webkit-scrollbar { display: none; }
+  .bw-bl-topics__hint { flex-basis: 100%; }
+  .bw-bl-feature__media { aspect-ratio: 16 / 10; }
+  .bw-bl-feature__body { padding: 1.25rem; gap: .7rem; }
+  .bw-bl-feature__btn { width: 100%; }
+  /* Post cards stack as vertical cards, six a page with the pager (no swipe row). */
+  .bw-bl-card { grid-template-columns: 1fr; }
+  .bw-bl-card__media { aspect-ratio: 16 / 9; }
+  /* Pager fits at 375: arrows only, 40px buttons. */
+  .bw-bl-pager, .bw-bl-pager__list { gap: .3rem; }
+  .bw-bl-pager__btn { min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; }
+  .bw-bl-pager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bw-bl-pager__btn--near { display: none; }
+  .bw-bl-card__body { padding: 1rem 1.1rem 1.15rem; }
+  .bw-bl-card:hover, .bw-bl-card:focus-within { transform: none; }
+}
+@media (max-width: 22rem) {
+  .bw-bl-pager, .bw-bl-pager__list { gap: .25rem; }
+  .bw-bl-pager__btn { min-width: 2.25rem; height: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bw-bl-card,.bw-bl-card__media img, .bw-bl-card__link svg, .bw-bl-chip, .bw-bl-pager__btn { transition: none; }
+  .bw-bl-card:hover, .bw-bl-card:focus-within, .bw-bl-card:hover .bw-bl-card__media img { transform: none; }
+}

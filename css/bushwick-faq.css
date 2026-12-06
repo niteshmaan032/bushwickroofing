@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Bushwick Roofing: faq.html
+   Loads after css/bushwick.css. The accordions reuse the kit's .bw-faq__list;
+   this file adds the hero search, the topic rail, the topic groups and the
+   "Still have questions?" block. Prefix bw-fq-.
+   ========================================================================== */
+
+/* Hero: copy left, search right -------------------------------------------- */
+.bw-fq-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: end; gap: 1.5rem clamp(2rem, 4vw, 5rem); }
+.bw-fq-search { padding: 1rem 1.1rem .85rem; border: 1px solid var(--bw-line-dark); border-left: 3px solid var(--bw-orange); border-radius: 8px; background: rgba(255, 255, 255, .06); }
+.bw-fq-search__label { display: block; margin-bottom: .5rem; color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bw-fq-search__field { position: relative; }
+.bw-fq-search__field svg { position: absolute; left: .9rem; top: 50%; width: 1.15rem; height: 1.15rem; transform: translateY(-50%); fill: none; stroke: var(--bw-navy); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
+.bw-fq-search__field input {
+  width: 100%; min-height: 3.25rem; padding: .7rem 1rem .7rem 2.75rem;
+  border: 2px solid transparent; border-radius: 6px; background: #fff;
+  font: inherit; font-size: 1rem; font-weight: 500; color: var(--bw-text);
+}
+.bw-fq-search__field input::placeholder { color: #6B7480; }
+.bw-fq-search__field input:focus { outline: none; border-color: var(--bw-orange); }
+.bw-fq-search__status { min-height: 1.3em; margin-top: .5rem; color: var(--bw-on-dark); font-size: .8125rem; line-height: 1.3; }
+
+/* Body: sticky topic rail + grouped accordions ----------------------------- */
+.bw-fq-body { padding-block: var(--bw-pad) calc(var(--bw-pad) + 1rem); background: var(--bw-pale); }
+.bw-fq-body__inner { display: grid; grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); align-items: start; }
+.bw-fq-rail { position: sticky; top: calc(var(--bw-header-h) + 1.25rem); min-width: 0; }
+.bw-fq-rail__title { margin-bottom: .6rem; color: var(--bw-navy); font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bw-fq-rail__list { display: grid; gap: .3rem; }
+.bw-fq-rail__list a {
+  display: grid; grid-template-columns: 1.85rem minmax(0, 1fr) auto; align-items: center; gap: .7rem;
+  min-height: 3rem; padding: .45rem .75rem .45rem .5rem;
+  border: 1px solid transparent; border-left: 3px solid transparent; border-radius: 6px;
+  color: var(--bw-navy); font-size: .9688rem; font-weight: 700; line-height: 1.25; text-decoration: none;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.bw-fq-rail__list a:hover { background: #fff; border-color: var(--bw-line); }
+.bw-fq-rail__list a.is-active { background: #fff; border-color: var(--bw-line); border-left-color: var(--bw-orange); box-shadow: 0 8px 22px rgba(0, 31, 61, .06); }
+.bw-fq-rail__num { display: inline-flex; align-items: center; justify-content: center; width: 1.85rem; height: 1.85rem; border-radius: 6px; background: var(--bw-sky); color: var(--bw-navy); font-size: .875rem; }
+.bw-fq-rail__list a.is-active .bw-fq-rail__num { background: var(--bw-orange); color: var(--bw-ink); }
+.bw-fq-rail__count { color: var(--bw-text); font-size: .8125rem; font-weight: 500; }
+.bw-fq-rail__list li.is-empty a { opacity: .45; }
+.bw-fq-rail__help { display: grid; gap: .75rem; margin-top: 1.25rem; padding: 1.1rem; border-radius: 8px; background: var(--bw-navy); color: var(--bw-on-dark); font-size: .9063rem; line-height: 1.45; }
+.bw-fq-rail__help strong { display: block; margin-bottom: .15rem; color: #fff; font-size: 1rem; }
+.bw-fq-rail__help .bw-btn { --h: #fff; --h-ink: var(--bw-navy); min-height: 2.9rem; padding-inline: 1rem; font-size: 1rem; }
+/* Ten topics: on short laptop screens the rail scrolls inside itself so the help card stays reachable. */
+@media (min-width: 60.0625rem) and (max-height: 56rem) {
+  .bw-fq-rail { max-height: calc(100vh - var(--bw-header-h) - 2.5rem); overflow-y: auto; scrollbar-width: thin; }
+}
+
+.bw-fq-groups { display: grid; gap: 2rem; min-width: 0; }
+/* section.… beats the kit's section[id] scroll margin. */
+section.bw-fq-group { scroll-margin-top: calc(var(--bw-header-h) + 1.25rem); }
+.bw-fq-group__title { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .9rem; padding-bottom: .65rem; border-bottom: 2px solid var(--bw-navy); font-size: clamp(1.4rem, 1.15rem + .7vw, 1.75rem); letter-spacing: -.02em; }
+.bw-fq-group__num { color: var(--bw-orange-600); }
+.bw-fq-group .bw-faq__list { gap: .55rem; }
+.bw-fq-group .bw-faq__list summary { min-height: 3.5rem; padding: .75rem 1.1rem; }
+.bw-fq-group .bw-faq__list details p { padding: 0 3.5rem 1.1rem 1.1rem; font-size: .9688rem; }
+.bw-fq-group .bw-faq__list details p a { color: var(--bw-orange-700); font-weight: 700; }
+.bw-fq-empty { padding: 1.5rem; border: 1px dashed var(--bw-line-strong); border-radius: 8px; background: #fff; color: var(--bw-text); }
+.bw-fq-empty strong { color: var(--bw-navy); }
+.bw-fq-empty a, .bw-fq-empty__clear { color: var(--bw-orange-700); font-weight: 700; }
+.bw-fq-empty__clear { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+/* The swipe hint only shows while the rail is a row of chips (below 960px). */
+.bw-fq-hint { display: none; }
+
+/* Still have questions: navy panel + estimate form ------------------------- */
+.bw-fq-ask__inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.25rem; align-items: stretch; }
+.bw-fq-ask__panel { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); border-radius: 8px; background: var(--bw-navy); color: #fff; }
+.bw-fq-ask__panel .bw-title { color: #fff; }
+.bw-fq-ask__lede { max-width: 50ch; margin-top: .75rem; color: var(--bw-on-dark); font-size: 1.0625rem; }
+.bw-fq-ask__panel .bw-contact__info { width: 100%; margin-top: auto; padding-top: 1.5rem; }
+.bw-fq-ask__panel .bw-contact__info > a, .bw-fq-ask__panel .bw-contact__info > div { min-height: 3.2rem; padding: .7rem 0; }
+.bw-fq-ask__panel .bw-contact__info svg { width: 2.35rem; height: 2.35rem; padding: .55rem; }
+
+/* Responsive --------------------------------------------------------------- */
+@media (max-width: 64rem) {
+  .bw-fq-hero__inner { grid-template-columns: 1fr; }
+  .bw-fq-search { max-width: 34rem; }
+}
+@media (max-width: 60rem) {
+  /* The rail becomes a row of numbered topic chips that sticks under the header. */
+  .bw-fq-body { padding-top: 0; }
+  .bw-fq-body__inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .bw-fq-rail { top: var(--bw-header-h); z-index: 5; margin-inline: calc(-1 * var(--bw-edge)); padding: .6rem 0; background: var(--bw-pale); border-bottom: 1px solid var(--bw-line); }
+  .bw-fq-rail__title, .bw-fq-rail__help { display: none; }
+  .bw-fq-rail__list { display: flex; gap: .5rem; overflow-x: auto; padding-inline: var(--bw-edge); scrollbar-width: none; scroll-padding-inline: var(--bw-edge); }
+  .bw-fq-rail__list::-webkit-scrollbar { display: none; }
+  .bw-fq-rail__list li { flex: none; }
+  .bw-fq-rail__list a { grid-template-columns: auto auto; gap: .5rem; min-height: 2.75rem; padding: .35rem .85rem .35rem .4rem; border: 1px solid var(--bw-line); border-radius: 6px; background: #fff; font-size: .9375rem; white-space: nowrap; }
+  .bw-fq-rail__list a.is-active { border-color: var(--bw-navy); background: var(--bw-navy); color: #fff; box-shadow: none; }
+  .bw-fq-rail__num { width: 1.6rem; height: 1.6rem; font-size: .8125rem; }
+  .bw-fq-rail__count { display: none; }
+  /* Ten chips never fit on a phone or tablet, so say so under the row. */
+  .bw-fq-hint { display: block; margin: -.85rem 0 -.4rem; }
+  section.bw-fq-group { scroll-margin-top: calc(var(--bw-header-h) + 4.75rem); }
+  .bw-fq-ask__inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .bw-fq-hero__inner { gap: 1rem; }
+  .bw-fq-search { padding: .85rem; }
+  .bw-fq-groups { gap: 1.5rem; }
+  .bw-fq-group .bw-faq__list summary { padding: .7rem .9rem; font-size: 1rem; }
+  .bw-fq-group .bw-faq__list details p { padding: 0 .9rem 1rem; font-size: 1rem; }
+  .bw-fq-ask__panel { padding: 1.5rem; }
+}
