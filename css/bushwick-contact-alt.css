@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Bushwick Roofing: contact page, two alternative tops for Sean (Dec 7)
+   contact-us-v2.html and contact-us-v3.html (noindex, not in the menu).
+   Loads after css/bushwick.css and css/bushwick-contact.css; the sections
+   below the top (reviews, Get In Touch, FAQs) keep those styles. Prefix bw-cv-.
+   Both tops are ports of approved contact pages, in Bushwick colours and
+   with no pattern backgrounds:
+     1. Band: H1 + text left, Google / Yelp / Licensed box right
+        (approved contact page layouts v1 and v2)
+     2. Option 2 main row: crew photo + call/hours cards left, the coloured
+        estimate form right (approved contact v2: brand-colour form card,
+        framed title, dark pill submit)
+     3. Option 3 main row: kit Get In Touch (navy details + map) left, the
+        estimate form right (approved contact v1 / homepage contact block)
+   The form contents are the approved contact form, unchanged.
+   ========================================================================== */
+
+
+/* 1. Band ------------------------------------------------------------------ */
+.bw-cv-band {
+  padding-block: clamp(1rem, .8rem + .8vw, 1.5rem);
+  background-color: var(--bw-navy-900);
+  background-image: linear-gradient(90deg, var(--bw-navy-900) 0%, #0B3361 100%);
+  border-bottom: 3px solid var(--bw-orange);
+  color: #fff;
+}
+.bw-cv-band :focus-visible { outline-color: #fff; }
+.bw-cv-band__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem clamp(2rem, 4vw, 4rem); align-items: center; }
+.bw-cv-band__copy { min-width: 0; }
+.bw-cv-band h1 { color: #fff; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.875rem); line-height: 1.12; letter-spacing: -.03em; }
+.bw-cv-band__copy p { max-width: 58ch; margin-top: .6rem; color: #fff; font-size: 1.0625rem; line-height: 1.5; }
+.bw-cv-band__copy p a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; white-space: nowrap; }
+.bw-cv-band__copy p a:hover { text-decoration-color: var(--bw-orange); }
+.bw-cv-band__aside { display: grid; justify-items: end; gap: .875rem; min-width: 0; }
+
+/* Proof box: Google | Yelp | Licensed & Insured, orange left edge. */
+.bw-cv-proof {
+  display: grid; grid-template-columns: repeat(3, auto); width: fit-content; max-width: 100%;
+  padding: .5rem .2rem; border: 1px solid var(--bw-line-dark); border-left: 3px solid var(--bw-orange); border-radius: 8px;
+  background: rgba(255, 255, 255, .06);
+}
+.bw-cv-proof li { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; min-width: 0; padding: .2rem 1rem; }
+.bw-cv-proof li + li { border-left: 1px solid var(--bw-line-dark); }
+.bw-cv-proof__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; }
+.bw-cv-proof__icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--bw-orange-600); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bw-cv-proof__icon svg[role="img"] { stroke: none; }
+.bw-cv-proof__icon img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.bw-cv-proof strong { display: block; color: #fff; font-size: .9375rem; line-height: 1.2; white-space: nowrap; }
+.bw-cv-proof small { display: block; margin-top: .15rem; color: var(--bw-star); font-size: .75rem; letter-spacing: .05em; line-height: 1.2; }
+.bw-cv-band .bw-btn--call { --h: #fff; --h-ink: var(--bw-navy); }
+/* Option 2: the header already has a call button on desktop, so the band's shows on phones only. */
+.bw-cv-band--v2 .bw-cv-band__call { display: none; }
+
+
+/* 2. Option 2: photo + cards | coloured form -------------------------------- */
+.bw-cv-main { padding-block: clamp(.875rem, .7rem + .6vw, 1.25rem) clamp(1.5rem, 1rem + 1.4vw, 2.5rem); background: #fff; }
+.bw-cv-main__grid { display: grid; grid-template-columns: minmax(0, 1fr) calc((100% - 3rem) * .45); column-gap: 3rem; row-gap: 1rem; align-items: stretch; }
+.bw-cv-main__left { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.bw-cv-photo { position: relative; flex: 1 1 auto; min-height: 16rem; margin: 0; overflow: hidden; border-radius: 12px; background: var(--bw-sky); box-shadow: 0 24px 44px -30px rgba(0, 0, 0, .5); }
+.bw-cv-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.bw-cv-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--bw-orange); }
+
+/* The orange form card: navy frame, white framed title, white inputs, black
+   text on orange (7.9:1), navy pill submit with an orange pip. */
+.bw-cv-form {
+  gap: .5rem; padding: .875rem clamp(1rem, .6rem + 1.2vw, 1.75rem) 1rem;
+  border: 2px solid var(--bw-navy); border-radius: 12px; background: var(--bw-orange); color: var(--bw-ink); box-shadow: none;
+}
+.bw-cv-form__head { padding: .3rem 0 .7rem; border-bottom: 1px solid rgba(11, 15, 20, .3); text-align: center; }
+.bw-cv-form .bw-quote__title {
+  display: inline-block; padding: .25rem 1rem; border: 0; border-radius: 4px; background: #fff;
+  outline: 2px solid var(--bw-ink); outline-offset: 3px;
+  color: var(--bw-navy); font-size: clamp(1.375rem, 1.2rem + .6vw, 1.625rem); letter-spacing: -.02em;
+}
+.bw-cv-form .bw-form { gap: .65rem; }
+.bw-cv-form .bw-form__row { gap: .65rem 1rem; }
+.bw-cv-form .bw-field__label { color: var(--bw-ink); font-size: .75rem; letter-spacing: .1em; }
+.bw-cv-form .bw-field__input { border-color: rgba(0, 0, 0, .28); background: #fff; }
+.bw-cv-form .bw-field__input:focus { outline: 0; border-color: var(--bw-navy); box-shadow: 0 0 0 3px var(--bw-ink); }
+.bw-cv-form .bw-field__input--area { height: 4.5rem; min-height: 3.5rem; }
+.bw-cv-form .bw-field__error { justify-self: start; padding: .15rem .5rem; border-radius: 4px; background: #fff; color: #8A0210; }
+.bw-cv-submit {
+  display: flex; align-items: center; justify-content: center; gap: .75rem;
+  width: min(100%, 29rem); min-height: 3rem; margin: .5rem auto 0; padding: .375rem 1.75rem .375rem .375rem;
+  border: 2px solid var(--bw-navy); border-radius: 999px; background: var(--bw-navy); color: #fff;
+  font: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.bw-cv-submit__pip { display: grid; place-items: center; flex: none; width: 2.125rem; height: 2.125rem; border-radius: 50%; background: var(--bw-orange); color: var(--bw-ink); transition: transform .15s ease; }
+.bw-cv-submit__pip svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-cv-submit:hover, .bw-cv-submit:focus-visible { background: #fff; color: var(--bw-navy); }
+.bw-cv-submit:hover .bw-cv-submit__pip, .bw-cv-submit:focus-visible .bw-cv-submit__pip { transform: translateX(2px); }
+.bw-cv-submit:focus-visible { outline: 3px solid var(--bw-ink); outline-offset: 3px; }
+.bw-cv-form .bw-ct-form__callback, .bw-cv-form .bw-ct-form__private { color: var(--bw-ink); }
+.bw-cv-form .bw-ct-form__callback { margin-top: 0; }
+.bw-cv-form .bw-ct-form__private { margin-top: -.35rem; }
+.bw-cv-form .bw-ct-form__callback svg, .bw-cv-form .bw-ct-form__private svg { stroke: var(--bw-ink); }
+.bw-cv-form .bw-quote__done-text a { color: var(--bw-navy); }
+.bw-cv-main .bw-ct-google { margin-top: .85rem; }
+
+
+/* 3. Option 3: Get In Touch (details + map) | form --------------------------- */
+.bw-cv3-main { padding-block: clamp(1rem, .8rem + .8vw, 1.5rem) clamp(1.5rem, 1rem + 1.4vw, 2.5rem); background: #fff; }
+.bw-cv3-main .bw-contact__inner { gap: clamp(1rem, .75rem + 1vw, 1.5rem); }
+.bw-cv3-main .bw-contact__location { box-shadow: 0 14px 40px rgba(0, 31, 61, .06); }
+.bw-cv3-main .bw-contact__details { padding: 1.25rem clamp(1.5rem, 1.1rem + 1vw, 2rem); }
+.bw-cv3-main .bw-contact__details h2 { margin-bottom: .75rem; font-size: clamp(1.625rem, 1.25rem + .9vw, 2rem); }
+.bw-cv3-main .bw-contact__info > a, .bw-cv3-main .bw-contact__info > div { min-height: 3rem; padding: .55rem 0; }
+/* The form sets the row height and the map flexes to match, so the form card
+   doesn't end in empty space (same fix as the approved source page). */
+.bw-cv3-main .bw-contact__map { min-height: 19rem; }
+
+
+/* Responsive ----------------------------------------------------------------- */
+@media (max-width: 61.99rem) {
+  .bw-cv-main__grid { grid-template-columns: minmax(0, 1fr); }
+  .bw-cv-main .bw-ct-side { order: -1; }          /* the form comes first */
+  .bw-cv-photo { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 48rem) {
+  .bw-cv-band__inner { grid-template-columns: minmax(0, 1fr); }
+  .bw-cv-band__aside { justify-items: stretch; }
+  .bw-cv-band__copy p { font-size: 1rem; }
+  .bw-cv-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; padding: .45rem .15rem; }
+  .bw-cv-proof li { align-items: center; padding-inline: .5rem; text-align: center; }
+  .bw-cv-band--v2 .bw-cv-band__call { display: flex; }
+  .bw-cv-band__call { width: 100%; }
+  .bw-cv3-main .bw-ct-side { order: -1; }         /* phones: the form first, then Get In Touch + map */
+}
+@media (max-width: 40rem) {
+  .bw-cv-proof li { padding-inline: .35rem; }
+  .bw-cv-proof strong { font-size: .75rem; white-space: normal; }
+  .bw-cv-proof small { font-size: .65rem; }
+  .bw-cv-proof__icon { width: 2rem; height: 2rem; }
+  .bw-cv-proof__icon svg { width: 1.2rem; height: 1.2rem; }
+  .bw-cv-proof__icon img { width: 2rem; height: 2rem; }
+  .bw-cv-form { padding: .75rem .875rem; }
+  .bw-cv-form .bw-form__row.bw-ct-form__row-addr { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bw-cv-submit, .bw-cv-submit__pip { transition: none; }
+}

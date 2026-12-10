@@ -5,7 +5,7 @@
    adds the service-page sections. Prefix bw-fr-.
 
     0. Header: current page inside the Services dropdown
-    1. Hero: copy left, photo right
+    1. Hero: kit .bw-photohero (full photo behind the copy)
     2. Services: photo cards + help bar
     3. Homes & businesses overview
     4. Flat roof systems: four cards
@@ -13,7 +13,8 @@
     6. Why choose us: numbered grid
     7. Repair & maintenance: copy left, photo right
     8. Process: four steps on navy
-    9. CTA banner: kit .bw-splitcta (no page rules)
+    9. Keyword section: Flat roofing in Bushwick (intro left, articles right)
+       CTA banner: kit .bw-splitcta (no page rules)
    10. FAQ intro actions, form call-back line
    11. Responsive
    ========================================================================== */
@@ -30,44 +31,26 @@
 
 
 
-/* 1. Hero: copy left, photo right, no form --------------------------------- */
-.bw-fr-hero {
-  padding: 2rem 0 2.25rem;
-  background-color: var(--bw-navy-900);
-  background-image: linear-gradient(90deg, var(--bw-navy-900) 0%, #0B3361 100%);
-  color: #fff;
-}
-.bw-fr-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: clamp(2rem, 1rem + 3vw, 4.5rem); }
-.bw-fr-hero__crumbs ol { margin-bottom: .85rem; }
-.bw-fr-hero h1 { color: #fff; font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; }
-.bw-fr-hero h1::after { content: ""; display: block; width: 4.5rem; height: 4px; margin-top: 1rem; background: var(--bw-orange); }
-.bw-fr-hero__lede { max-width: 54ch; margin-top: 1rem; color: var(--bw-on-dark); font-size: 1.0625rem; line-height: 1.6; }
-.bw-fr-hero__actions { margin-top: 1.5rem; }
-.bw-fr-hero .bw-btn--call { --h: #fff; --h-ink: var(--bw-navy); }
-.bw-fr-hero__proof { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--bw-line-dark); }
-.bw-fr-hero__proof .bw-rating { padding: .35rem .65rem; }
-.bw-fr-hero__stat { display: flex; flex-direction: column; padding-left: 1rem; border-left: 1px solid var(--bw-line-dark); line-height: 1.1; }
-.bw-fr-hero__stat strong { color: #fff; font-size: 1.25rem; }
-.bw-fr-hero__stat small { margin-top: .15rem; color: var(--bw-on-dark); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.bw-fr-hero__media { position: relative; height: clamp(18rem, 26vw, 25rem); margin: 0; overflow: hidden; border-radius: 8px; background: var(--bw-navy); box-shadow: 0 22px 60px rgba(0, 0, 0, .3); }
-.bw-fr-hero__media::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 30%; height: 5px; background: var(--bw-orange); }
-.bw-fr-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.bw-fr-hero__media figcaption { position: absolute; left: 0; bottom: 0; display: grid; gap: .1rem; padding: .75rem 1.1rem; border-top-right-radius: 6px; background: #fff; color: var(--bw-navy); }
-.bw-fr-hero__media figcaption span { color: var(--bw-orange-700); font-size: .6875rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.bw-fr-hero__media figcaption strong { font-size: 1rem; }
+/* 1. Hero: kit .bw-photohero (full job photo behind the copy, Sean Dec 7).
+   The crew stands on the right half of this photo, clear of the copy. */
+.bw-fr-hero { --bw-photohero-pos: 72% 50%; }
 
 
 /* 2. Services: photo cards + help bar -------------------------------------- */
 .bw-fr-svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.bw-fr-svc { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
-.bw-fr-svc:hover { transform: translateY(-3px); border-color: var(--bw-line-strong); box-shadow: 0 14px 30px rgba(0, 31, 61, .09); }
+/* Two links per card (Sean, Dec 7): the name goes to the service's page and
+   the orange Free Estimate button to Contact Us; the card itself is not a link. */
+.bw-fr-svc { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; }
 .bw-fr-svc__media { aspect-ratio: 16 / 9; max-height: 11rem; overflow: hidden; background: var(--bw-navy); }
 .bw-fr-svc__media img { width: 100%; height: 100%; object-fit: cover; }
 .bw-fr-svc:nth-child(2) .bw-fr-svc__media img { object-position: 50% 62%; }
-.bw-fr-svc__body { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.25rem 1.25rem; }
+.bw-fr-svc__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.1rem 1.25rem 1.25rem; }
 .bw-fr-svc h3 { font-size: 1.1875rem; letter-spacing: -.015em; }
+.bw-fr-svc h3 a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .2em; transition: color .2s, text-decoration-color .2s; }
+.bw-fr-svc h3 a:hover, .bw-fr-svc h3 a:focus-visible { color: var(--bw-orange-700); text-decoration-color: currentColor; }
+.bw-fr-svc__cta { min-height: 2.75rem; margin-top: auto; padding: .55rem 1.4rem; font-size: 1rem; }
 .bw-fr-svc p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: calc(3 * 1.5em); color: var(--bw-text); font-size: .9375rem; line-height: 1.5; }
-.bw-fr-svc ul { display: grid; gap: .35rem; margin-top: .25rem; padding-top: .75rem; border-top: 1px solid var(--bw-line); }
+.bw-fr-svc ul { display: grid; gap: .35rem; width: 100%; margin: .25rem 0 .5rem; padding-top: .75rem; border-top: 1px solid var(--bw-line); }
 .bw-fr-svc li { display: flex; align-items: center; gap: .5rem; color: var(--bw-navy); font-size: .875rem; font-weight: 500; line-height: 1.35; }
 .bw-fr-svc li::before { content: ""; width: .45rem; height: .45rem; flex: none; border-radius: 50%; background: var(--bw-orange); }
 .bw-fr-svcbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1rem; padding: .9rem 1.5rem; border-radius: 8px; background: var(--bw-navy); color: var(--bw-on-dark); }
@@ -161,6 +144,18 @@
 
 
 
+/* 9. Keyword section: intro left (stays in view), articles right ----------- */
+.bw-fr-seo__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 1rem + 3vw, 4.5rem); align-items: start; }
+.bw-fr-seo__intro { position: sticky; top: calc(var(--bw-header-h) + 1.5rem); }
+.bw-fr-seo__intro .bw-title { max-width: 18ch; }
+.bw-fr-seo__intro .bw-lede { margin-top: 1rem; }
+.bw-fr-seo__body { display: grid; gap: 1.5rem; }
+.bw-fr-seo__body article { padding-top: 1.1rem; border-top: 2px solid var(--bw-orange); }
+.bw-fr-seo__body h3 { font-size: clamp(1.2rem, 1.05rem + .45vw, 1.45rem); letter-spacing: -.015em; }
+.bw-fr-seo__body p { max-width: 72ch; margin-top: .6rem; color: var(--bw-text); font-size: 1rem; line-height: 1.7; }
+.bw-fr-seo__body a { color: var(--bw-orange-700); font-weight: 700; }
+
+
 /* 10. FAQ intro actions, form call-back line -------------------------------- */
 .bw-fr-faq__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.5rem; }
 .bw-faq__intro .bw-fr-faq__actions .bw-btn { margin-top: 0; }
@@ -178,19 +173,13 @@
   .bw-fr-steps li::after { display: none; }
 }
 @media (max-width: 60rem) {
-  .bw-fr-hero__inner, .bw-fr-overview__inner, .bw-fr-replace__inner, .bw-fr-repair__inner { grid-template-columns: 1fr; }
-  .bw-fr-hero__media { height: clamp(15rem, 45vw, 22rem); }
+  .bw-fr-overview__inner, .bw-fr-replace__inner, .bw-fr-repair__inner, .bw-fr-seo__grid { grid-template-columns: 1fr; }
+  .bw-fr-seo__intro { position: static; }
   .bw-fr-overview__media { height: auto; aspect-ratio: 16 / 9; }
   .bw-fr-repair__media { min-height: 0; aspect-ratio: 16 / 10; }
   .bw-fr-replace__card figure { height: 13rem; }
 }
 @media (max-width: 40rem) {
-  .bw-fr-hero { padding: 1.25rem 0 1.75rem; background-size: 90% 100%, 100% 100%; }
-  .bw-fr-hero__lede { font-size: 1rem; }
-  .bw-fr-hero__proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-  .bw-fr-hero__proof .bw-rating { justify-content: center; }
-  .bw-fr-hero__stat { align-items: center; justify-content: center; min-height: 3.35rem; padding: .35rem .65rem; border: 1px solid var(--bw-line-dark); border-radius: 10px; background: rgba(255, 255, 255, .08); }
-  .bw-fr-hero__media { height: 14rem; }
   .bw-fr-svcbar { padding: 1rem; }
   .bw-fr-overview__list { grid-template-columns: 1fr; }
   .bw-fr-signs { grid-template-columns: 1fr; }
@@ -206,12 +195,10 @@
   .bw-fr-sys-grid.bw-slider > * { flex: 0 0 84%; }
   .bw-fr-why__grid.bw-slider { border: 0; gap: .75rem; }
   .bw-fr-why__grid.bw-slider > * { flex: 0 0 80%; border: 1px solid var(--bw-line); border-radius: 8px; }
-  .bw-fr-svc:hover { transform: none; }
   .bw-fr-faq__actions .bw-btn { flex: 1 1 12rem; }
   /* Narrow slider cards: show the full text; the flex row keeps them equal height. */
   .bw-fr-svc p, .bw-fr-sys__text, .bw-fr-why__item p { display: block; -webkit-line-clamp: unset; min-height: 0; overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bw-fr-svc, .bw-fr-why__item { transition: none; }
-  .bw-fr-svc:hover { transform: none; }
+  .bw-fr-svc h3 a, .bw-fr-why__item { transition: none; }
 }

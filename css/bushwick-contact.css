@@ -6,7 +6,7 @@
     1. Navy band: centred heading + text, rating badges under it
     2. Photo + call/hours cards | estimate form (+ privacy line, Google 5-Stars)
     3. Orange 3-step strip
-    4. Get In Touch + map in a row
+    4. Get In Touch: map left, navy card right, white space between
     5. Responsive
    Reviews and FAQs use the kit blocks (.bw-reviews, .bw-faq) unchanged.
    ========================================================================== */
@@ -103,14 +103,16 @@ a.bw-ct-cards__value:hover { color: var(--bw-orange-700); text-decoration: under
 .bw-ct-steps__num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none; border: 2px solid var(--bw-ink); border-radius: 50%; font-size: 1.0625rem; font-weight: 700; line-height: 1; }
 
 
-/* 4. Get In Touch + map ---------------------------------------------------------- */
-.bw-ct-visit__card { flex-direction: row; box-shadow: 0 14px 40px rgba(0, 31, 61, .06); }
-.bw-ct-visit__card .bw-contact__details { flex: 0 0 min(27rem, 40%); padding: 1.5rem clamp(1.5rem, 1.1rem + 1vw, 2rem); }
-.bw-ct-visit__card .bw-contact__details h2 { margin-bottom: 1rem; font-size: clamp(1.625rem, 1.25rem + .9vw, 2rem); }
+/* 4. Get In Touch: map left, navy card right ------------------------------------
+   Sean (Dec 7): map on the left at about half its old size (it was ~890 x 400
+   at 1440 wide, now ~500 x 380), the card on the right, white space between.
+   The business-name map stays 380px tall so Google's place card shows. */
+.bw-ct-visit__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 1rem + 2vw, 3rem); max-width: 66rem; margin-inline: auto; align-items: stretch; }
+.bw-ct-visit__map { flex: none; min-height: 23.75rem; overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; box-shadow: 0 14px 40px rgba(0, 31, 61, .06); }
+.bw-ct-visit__card { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem clamp(1.5rem, 1.1rem + 1vw, 2.25rem); border-radius: 8px; box-shadow: 0 14px 40px rgba(0, 31, 61, .08); }
+.bw-ct-visit__card h2 { margin-bottom: 1rem; font-size: clamp(1.625rem, 1.25rem + .9vw, 2rem); }
 .bw-ct-visit__card .bw-contact__info > a, .bw-ct-visit__card .bw-contact__info > div { min-height: 3.2rem; padding: .7rem 0; }
 .bw-ct-visit__card .bw-contact__info svg { width: 2.35rem; height: 2.35rem; padding: .55rem; }
-/* Business-name map, 400px tall so Google's place card shows. */
-.bw-ct-visit__card .bw-contact__map { flex: 1; min-height: 25rem; }
 
 
 /* 5. Responsive -------------------------------------------------------------------- */
@@ -141,9 +143,10 @@ a.bw-ct-cards__value:hover { color: var(--bw-orange-700); text-decoration: under
   .bw-ct-steps__list li { flex-direction: column; gap: .4rem; padding: .2rem .4rem; font-size: .875rem; text-align: center; }
   .bw-ct-steps__num { width: 2.1rem; height: 2.1rem; font-size: .9375rem; }
 
-  .bw-ct-visit__card { flex-direction: column; }
-  .bw-ct-visit__card .bw-contact__details { flex: none; padding: 1.5rem; }
-  .bw-ct-visit__card .bw-contact__map { flex: none; height: 25rem; min-height: 0; }
+  /* Phones: the card (phone number first), then the map, full width. */
+  .bw-ct-visit__row { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .bw-ct-visit__card { order: -1; padding: 1.5rem; }
+  .bw-ct-visit__map { height: 23.75rem; }
 }
 @media (max-width: 40rem) {
   .bw-ct-cards { grid-template-columns: minmax(0, 1fr); gap: .65rem; }

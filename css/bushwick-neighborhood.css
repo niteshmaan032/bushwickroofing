@@ -202,33 +202,25 @@
   --svx-media: 9.5rem;
   display: grid; grid-template-columns: minmax(0, 1.32fr) repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1.25rem;
 }
+/* Two links per card (Sean, Dec 7): the service name goes to its page, the
+   orange Free Estimate button to Contact Us; the card itself is not a link. */
 .bw-nb-svx__card {
   position: relative; display: flex; flex-direction: column; min-width: 0;
   overflow: hidden; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff;
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.bw-nb-svx__card:hover { transform: translateY(-3px); border-color: var(--bw-line-strong); box-shadow: var(--bw-nb-shadow-card); }
-.bw-nb-svx__card:has(.bw-nb-svx__go:focus-visible) { outline: 3px solid var(--bw-orange); outline-offset: 2px; }
-.bw-nb-svx__go:focus-visible { outline: 0; }
 .bw-nb-svx__media { position: relative; flex: none; height: var(--svx-media); overflow: hidden; background: var(--bw-sky); }
-.bw-nb-svx__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.bw-nb-svx__card:hover .bw-nb-svx__media img { transform: scale(1.05); }
+.bw-nb-svx__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .bw-nb-svx__body {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: .35rem .75rem; flex: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; flex: 1;
   padding: .85rem 1rem 1rem 1.1rem; border-top: 3px solid var(--bw-orange);
 }
 .bw-nb-svx__no { color: var(--bw-orange-700); font-size: .75rem; font-weight: 700; letter-spacing: .14em; line-height: 1; }
 .bw-nb-svx__card:not(.bw-nb-svx__card--feature) .bw-nb-svx__no { position: absolute; z-index: 1; top: calc(var(--svx-media) - 1.85rem); left: .75rem; padding: .3rem .45rem; border-radius: 3px; background: #fff; color: var(--bw-navy); }
-.bw-nb-svx__title { grid-column: 1; align-self: center; min-width: 0; font-size: 1.1875rem; line-height: 1.2; white-space: nowrap; }
-.bw-nb-svx__text { grid-column: 1 / -1; color: var(--bw-text); font-size: .9375rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.bw-nb-svx__go {
-  grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; justify-content: center;
-  width: 2.25rem; height: 2.25rem; border: 1.5px solid var(--bw-navy); border-radius: 6px; color: var(--bw-navy);
-  transition: background-color .2s ease, color .2s ease;
-}
-.bw-nb-svx__go::before { content: ""; position: absolute; z-index: 2; inset: 0; }   /* whole card is clickable */
-.bw-nb-svx__go svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.bw-nb-svx__card:hover .bw-nb-svx__go { background: var(--bw-navy); color: #fff; }
+.bw-nb-svx__title { min-width: 0; font-size: 1.1875rem; line-height: 1.2; white-space: nowrap; }
+.bw-nb-svx__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .2em; transition: color .2s, text-decoration-color .2s; }
+.bw-nb-svx__title a:hover, .bw-nb-svx__title a:focus-visible { color: var(--bw-orange-700); text-decoration-color: currentColor; }
+.bw-nb-svx__text { color: var(--bw-text); font-size: .9375rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bw-nb-svx__cta { min-height: 2.5rem; margin-top: auto; padding: .45rem 1.1rem; font-size: .9375rem; }
 
 /* Featured card: photo fills the free height; bigger title, 3-line text,
    a button, and a large faded "01" in the bottom-right corner. */
@@ -373,6 +365,5 @@
 
 /* 8. Reduced motion -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .bw-nb-svx__card, .bw-nb-svx__media img { transition: none; }
-  .bw-nb-svx__card:hover, .bw-nb-svx__card:hover .bw-nb-svx__media img { transform: none; }
+  .bw-nb-svx__title a { transition: none; }
 }

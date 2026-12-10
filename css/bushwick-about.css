@@ -5,7 +5,7 @@
    BUILD-NOTES.md); only colours, photos and copy changed.
 
     1. Shared bits: kicker, headings, figure captions
-    2. Hero: navy band, copy left, photo right
+    2. Hero: kit .bw-photohero (full photo behind the copy)
     3. Who we are: photo + copy
     4. Building types: three cards + navy bar
     5. What we do: feature card + two cards
@@ -33,36 +33,14 @@ main h3 { font-size: clamp(1.22rem, 1.1rem + .4vw, 1.55rem); line-height: 1.2; }
 main figcaption { font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
 
 /* Orange buttons on navy sweep to white, not into the navy behind them. */
-.bw-ab-hero .bw-btn--call,
+.bw-ab-process .bw-btn--call,
 .bw-ab-buildings__cta .bw-btn { --h: #fff; --h-ink: var(--bw-navy); }
 
 
-/* 2. Hero ------------------------------------------------------------------- */
-.bw-ab-hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  padding-block: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem);
-  background: var(--bw-navy-900); color: var(--bw-on-dark);
-}
-.bw-ab-hero::after { content: ""; position: absolute; left: 0; bottom: 0; width: min(18rem, 40%); height: 4px; background: var(--bw-orange); }
-.bw-ab-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); gap: 1.5rem clamp(2rem, 1rem + 3vw, 4.5rem); align-items: center; }
-.bw-ab-hero :focus-visible { outline-color: #fff; }
-.bw-ab-hero h1 { max-width: none; margin-top: .75rem; color: #fff; font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); line-height: 1.12; letter-spacing: -.028em; }
-.bw-ab-hero__copy > p { max-width: 56ch; margin-top: .75rem; color: #fff; font-size: clamp(1rem, .95rem + .2vw, 1.125rem); }
-.bw-ab-hero__facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
-.bw-ab-hero__facts li { display: inline-flex; align-items: center; gap: .5rem; color: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.3; }
-.bw-ab-hero__facts svg { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: var(--bw-orange-300); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.bw-ab-hero__actions { margin-top: 1.5rem; }
-
-.bw-ab-hero__media { position: relative; justify-self: stretch; margin: 0; }
-.bw-ab-hero__media img { display: block; width: 100%; height: clamp(15rem, 44vh, 22rem); object-fit: cover; object-position: center 40%; border-radius: var(--bw-radius); box-shadow: 0 24px 60px rgba(0, 21, 43, .35); }
-.bw-ab-hero__media figcaption {
-  position: absolute; left: -1.25rem; bottom: 1.25rem;
-  display: grid; gap: .15rem; padding: .7rem 1.1rem .75rem 1rem;
-  border-left: 4px solid var(--bw-orange); border-radius: 4px; background: #fff; box-shadow: 0 20px 55px rgba(0, 21, 43, .12);
-  color: var(--bw-text); font-size: .8125rem; font-weight: 500; letter-spacing: 0; line-height: 1.35;
-}
-.bw-ab-hero__media figcaption strong { display: flex; align-items: center; gap: .5rem; color: var(--bw-navy); font-size: 1.25rem; line-height: 1.1; letter-spacing: -.015em; }
-.bw-ab-hero__media figcaption .bw-stars { font-size: .95rem; letter-spacing: .04em; }
+/* 2. Hero ------------------------------------------------------------------
+   Kit .bw-photohero (full crew photo behind the copy, Sean Dec 7). The crew
+   sits in the middle of this photo, so it is nudged to the right of the copy. */
+.bw-ab-hero { --bw-photohero-pos: 62% 50%; }
 
 
 /* 3. Who we are ------------------------------------------------------------- */
@@ -139,17 +117,20 @@ main figcaption { font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
 
 
 /* 7. How we work ------------------------------------------------------------ */
-.bw-ab-process { padding-block: var(--bw-pad); background: var(--bw-navy-900); color: #fff; }
+.bw-ab-process { padding-block: var(--bw-pad) calc(var(--bw-pad) + .75rem); background: var(--bw-navy-900); color: #fff; }
 .bw-ab-process__grid { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
 .bw-ab-process h2, .bw-ab-process h3 { color: #fff; }
 .bw-ab-process__intro > p:not(.bw-ab-kicker) { max-width: 48ch; margin-top: 1rem; color: var(--bw-on-dark); }
 .bw-ab-process__intro figure { position: relative; height: clamp(11rem, 15vw, 15rem); margin-top: 1.5rem; overflow: hidden; }
-.bw-ab-process__intro figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.bw-ab-process__intro figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .bw-ab-process__intro figcaption { position: absolute; right: 0; bottom: 0; padding: .55rem .8rem; background: #fff; color: var(--bw-navy); }
 .bw-ab-process__steps { display: grid; border-top: 1px solid var(--bw-line-dark); }
 .bw-ab-process__steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--bw-line-dark); }
 .bw-ab-process__steps li > span { color: var(--bw-orange-300); font-size: .85rem; font-weight: 700; letter-spacing: .1em; }
 .bw-ab-process__steps p { max-width: 55ch; margin-top: .35rem; color: var(--bw-on-dark); font-size: .94rem; }
+/* Free Estimate + Call under the steps, on the right, same size (Sean, Dec 7). */
+.bw-ab-process__side { min-width: 0; }
+.bw-ab-process__actions { margin: 1.5rem 0 .25rem auto; }
 
 
 /* 8. Planning --------------------------------------------------------------- */
@@ -179,27 +160,14 @@ main figcaption { font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
 .bw-ab-areas__directory li { display: flex; align-items: center; gap: .7rem; min-width: 0; min-height: 3.2rem; padding: .7rem 0; border-bottom: 1px solid var(--bw-line); color: var(--bw-navy); font-size: clamp(.95rem, .9rem + .2vw, 1.1rem); font-weight: 700; line-height: 1.3; }
 .bw-ab-areas__directory li::before { content: ""; width: .45rem; height: .45rem; flex: none; background: var(--bw-orange); transform: rotate(45deg); }
 .bw-ab-areas__directory > span { margin-top: 1.1rem; color: var(--bw-text); font-size: .84rem; }
+.bw-ab-areas__directory > span a { color: var(--bw-orange-700); font-weight: 700; text-underline-offset: .2em; }
 
 
 /* Buttons on orange: navy estimate, white call; both sweep to the other, never to orange. */
 
 
 /* 11. Responsive ------------------------------------------------------------ */
-/* Short desktop screens (e.g. 1366 x 650): the hero stays on one screen. */
-@media (min-width: 60.01rem) and (max-height: 780px) {
-  .bw-ab-hero { padding-top: 2.25rem; padding-bottom: 1.75rem; }
-  .bw-ab-hero__media img { height: clamp(14rem, 50vh, 20rem); }
-  .bw-ab-hero__facts, .bw-ab-hero__actions { margin-top: 1rem; }
-}
-@media (max-width: 75rem) {
-  .bw-ab-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
-}
 @media (max-width: 60rem) {
-  .bw-ab-hero__inner { grid-template-columns: minmax(0, 1fr); }
-  .bw-ab-hero__media { width: 100%; max-width: 40rem; justify-self: start; }
-  .bw-ab-hero__media img { height: auto; aspect-ratio: 16 / 9; }
-  .bw-ab-hero__media figcaption { left: .75rem; bottom: .75rem; }
-
   .bw-ab-intro__grid, .bw-ab-buildings__head, .bw-ab-scope__head, .bw-ab-details__grid,
   .bw-ab-process__grid, .bw-ab-planning__head, .bw-ab-areas__panel { grid-template-columns: 1fr; }
   .bw-ab-buildings__head { gap: .75rem; }
@@ -223,10 +191,9 @@ main figcaption { font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
   .bw-ab-areas__directory ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 40rem) {
-  .bw-ab-hero__facts { gap: .5rem 1rem; }
-  .bw-ab-hero__media figcaption strong { font-size: 1.0625rem; }
   .bw-ab-intro__media { aspect-ratio: 4 / 3; }
   .bw-ab-process__steps li { grid-template-columns: 2.4rem minmax(0, 1fr); gap: .7rem; }
+  .bw-ab-process__actions { margin-left: 0; }
   /* The three building cards become a swipe row (kit .bw-slider). */
   .bw-ab-buildings__cards.bw-slider { gap: .85rem; padding-block: .25rem 1.25rem; }
   .bw-ab-buildings__cards.bw-slider > article { flex: 0 0 84%; min-height: 0; }

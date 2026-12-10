@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Bushwick Roofing: portal pages (Dec 7 call)
+   all-other-roofing.html and neighborhoods-we-serve.html.
+   Loads after css/bushwick.css (and, on the neighborhoods page, after
+   css/bushwick-neighborhood.css, whose zone and street blocks it reuses).
+   Both pages are built from approved Bushwick sections only:
+     hero          kit .bw-photohero (the About and service-page hero)
+     service cards kit .bw-svccards (homepage), two links per card
+     detail cards  kit .bw-types (homepage building types) + Free Estimate
+     areas         neighborhood page .bw-nb-zones and .bw-nb-areas
+     closing CTA   kit .bw-splitcta (About page)
+   This file only adds what those blocks need here. Prefix bw-pt-.
+   ========================================================================== */
+
+/* Section heads: titles run the full width of their column. */
+.bw-pt .bw-head .bw-title { max-width: none; }
+
+/* Detail cards (homepage building types) with a linked name and an orange
+   Free Estimate button at the foot, like the service cards. */
+.bw-pt-cards .bw-types__card { height: 100%; }
+.bw-pt-cards .bw-types__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .2em; transition: color .2s, text-decoration-color .2s; }
+.bw-pt-cards .bw-types__title a:hover, .bw-pt-cards .bw-types__title a:focus-visible { color: var(--bw-orange-700); text-decoration-color: currentColor; }
+.bw-pt-cards .bw-types__text { flex: 1; }
+.bw-pt-card__cta { min-height: 2.75rem; margin-top: .5rem; padding: .55rem 1.4rem; font-size: 1rem; }
+
+/* Help line under a card grid: phone prompt left, estimate button right. */
+.bw-pt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--bw-line); }
+.bw-pt-foot p { display: flex; align-items: center; gap: .6rem; color: var(--bw-navy); font-size: .9375rem; font-weight: 500; }
+.bw-pt-foot svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--bw-orange-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-pt-foot a:not(.bw-btn) { color: inherit; font-weight: 700; text-decoration: none; }
+.bw-pt-foot a:not(.bw-btn):hover { color: var(--bw-orange-700); text-decoration: underline; text-underline-offset: .2em; }
+
+/* Neighborhoods: the main three (Bushwick, Ridgewood, Glendale) stand out in
+   the zone lists, and Bushwick links to its own page. */
+.bw-pt-zones .bw-nb-zone__list li.is-main { color: var(--bw-navy); }
+.bw-pt-zones .bw-nb-zone__list li.is-main svg { stroke: var(--bw-orange-600); }
+.bw-pt-zones .bw-nb-zone__list small { margin-left: .25rem; color: var(--bw-orange-700); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.bw-pt-areas__more { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; margin-top: 1rem; color: var(--bw-navy); font-size: .9375rem; font-weight: 700; text-decoration: none; }
+.bw-pt-areas__more svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.bw-pt-areas__more:hover { color: var(--bw-orange-700); }
+.bw-pt-areas__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: 1.25rem; }
+.bw-pt-areas__actions .bw-nb-areas__cta, .bw-pt-areas__actions .bw-pt-areas__more { margin-top: 0; }
+
+@media (max-width: 40rem) {
+  .bw-pt-foot .bw-btn { width: 100%; }
+  .bw-pt-areas__actions .bw-btn { width: 100%; }
+}
+
+/* Hero photo focus points (the crew sits right of the copy). */
+.bw-pt-hero--services { --bw-photohero-pos: 60% 55%; }
+.bw-pt-hero--areas { --bw-photohero-pos: 55% 50%; }
